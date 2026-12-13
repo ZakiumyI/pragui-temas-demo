@@ -7,7 +7,7 @@ Description: Tema base de Pragui para pymes. Un solo tema con variaciones de est
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 0.2.1
+Version: 0.3.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: pragui
@@ -273,3 +273,113 @@ body.pragui-vista-patron .pragui-demo { display: none; }
 	border-radius: min(var(--wp--custom--radio), 10px);
 }
 .wp-site-blocks select option { background: var(--wp--preset--color--base); color: var(--wp--preset--color--contraste); }
+
+/* =========================================================
+   Tienda (WooCommerce)
+   ========================================================= */
+
+/* Portada: collage de tres fotos */
+.hero-tienda .collage {
+	display: grid;
+	grid-template-columns: 1.15fr 1fr;
+	grid-template-rows: 1fr 1fr;
+	gap: 0.75rem;
+	aspect-ratio: 6 / 5;
+}
+.hero-tienda .collage > * { margin: 0 !important; }
+.hero-tienda .collage .wp-block-image img { width: 100%; height: 100%; object-fit: cover; }
+.hero-tienda .collage-1 { grid-row: span 2; }
+.hero-tienda .collage .wp-block-image { height: 100%; min-height: 0; overflow: hidden; }
+
+/* Categorías */
+.tarjeta-categoria { gap: 0; }
+.tarjeta-categoria > * { margin-block: 0; }
+.tarjeta-categoria .wp-block-image { overflow: hidden; border-radius: var(--wp--custom--radio-foto); }
+.tarjeta-categoria .wp-block-image img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; transition: transform 0.4s ease; }
+.tarjeta-categoria:hover .wp-block-image img { transform: scale(1.03); }
+.tarjeta-categoria .nombre-categoria { margin-top: 0.7rem; font-weight: 600; }
+.tarjeta-categoria .nombre-categoria a { text-decoration: none; }
+.tarjeta-categoria .nombre-categoria a::after { content: " →"; }
+
+/* Tarjetas de producto (inicio, catálogo, relacionados) */
+.wc-block-product .wp-block-woocommerce-product-image img,
+.wc-block-product .wc-block-components-product-image img { aspect-ratio: 4 / 5; object-fit: cover; }
+.wc-block-product .wp-block-post-title { text-align: left; }
+.wc-block-product .wp-block-woocommerce-product-price { text-align: left; color: var(--wp--preset--color--apagado); }
+.wc-block-product ins { text-decoration: none; color: var(--wp--preset--color--destaque); font-weight: 600; }
+.wc-block-components-product-sale-badge {
+	background: var(--wp--preset--color--destaque) !important;
+	color: #fff !important;
+	border: 0 !important;
+	border-radius: 2px !important;
+	font-size: 0.75rem !important;
+	font-weight: 600;
+	text-transform: none !important;
+}
+
+/* Catálogo */
+.catalogo .wp-block-query-title { margin-top: var(--wp--preset--spacing--20); }
+.chips-categorias .wc-block-product-categories-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.chips-categorias .wc-block-product-categories-list-item { margin: 0; }
+.chips-categorias .wc-block-product-categories-list-item a {
+	display: inline-block;
+	padding: 0.45rem 0.95rem;
+	border: 1px solid var(--wp--preset--color--borde);
+	border-radius: 999px;
+	text-decoration: none;
+	font-size: 0.9rem;
+}
+.chips-categorias .wc-block-product-categories-list-item a:hover { border-color: var(--wp--preset--color--contraste); }
+.catalogo-barra { font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--apagado); }
+.catalogo-barra select { padding: 0.4rem 0.6rem; }
+
+/* Página de producto */
+.producto-columnas { align-items: flex-start; }
+@media (min-width: 782px) {
+	.producto-compra { position: sticky; top: 6rem; }
+}
+.producto-fotos .woocommerce-product-gallery { margin: 0; width: 100% !important; float: none !important; }
+.producto-fotos .woocommerce-product-gallery__image img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.producto-fotos .flex-control-thumbs { display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-top: 0.5rem !important; }
+.producto-fotos .flex-control-thumbs li { width: auto !important; margin: 0 !important; }
+.producto-fotos .flex-control-thumbs img { aspect-ratio: 1; object-fit: cover; opacity: 0.6; }
+.producto-fotos .flex-control-thumbs img.flex-active,
+.producto-fotos .flex-control-thumbs img:hover { opacity: 1; }
+.producto-compra > * { margin-block-start: 0.9rem; }
+.producto-compra .producto-categoria { margin: 0; font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--apagado); }
+.producto-compra .producto-categoria a { color: inherit; }
+.producto-compra .producto-titulo { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-top: 0.3rem; }
+.producto-compra .producto-precio { font-size: 1.35rem; }
+.producto-compra .producto-precio ins { text-decoration: none; color: var(--wp--preset--color--destaque); }
+.producto-compra .producto-resumen { color: var(--wp--preset--color--apagado); }
+
+/* Selectores de talla y color en botones */
+.producto-compra .wc-block-product-filter-chips__items { gap: 0.45rem; }
+.producto-compra .wc-block-product-filter-chips__item {
+	min-width: 2.9rem;
+	justify-content: center;
+	border-radius: var(--wp--custom--radio) !important;
+	border: 1px solid var(--wp--preset--color--borde) !important;
+	background: var(--wp--preset--color--base) !important;
+	color: var(--wp--preset--color--contraste) !important;
+}
+.producto-compra .wc-block-product-filter-chips__item[aria-checked="true"] {
+	border-color: var(--wp--preset--color--contraste) !important;
+	background: var(--wp--preset--color--contraste) !important;
+	color: var(--wp--preset--color--base) !important;
+}
+.producto-compra .wp-block-woocommerce-add-to-cart-with-options .wp-block-button__link,
+.producto-compra .wp-block-woocommerce-product-button .wp-element-button { min-width: 14rem; }
+.relacionados { margin-top: var(--wp--preset--spacing--50); }
+.producto-fotos .wp-block-woocommerce-product-image-gallery { max-width: none !important; }
+@media (max-width: 600px) {
+	.tienda-categorias .wp-block-group.is-layout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.9rem; }
+	.tarjeta-categoria .nombre-categoria { font-size: 0.92rem; }
+}

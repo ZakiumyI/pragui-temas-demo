@@ -13,11 +13,13 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/carta.php';
 require_once __DIR__ . '/inc/demo.php';
+require_once __DIR__ . '/inc/tienda.php';
 
 const PRAGUI_ESTILOS = array(
 	'clasico'  => 'Clásico',
 	'moderno'  => 'Moderno',
 	'nocturno' => 'Nocturno',
+	'minimal'  => 'Minimal',
 );
 
 add_action(
@@ -83,6 +85,10 @@ function pragui_estilo_activo() {
 		}
 	} elseif ( isset( $_COOKIE['pragui_estilo'] ) && isset( PRAGUI_ESTILOS[ sanitize_key( $_COOKIE['pragui_estilo'] ) ] ) ) {
 		$estilo = sanitize_key( $_COOKIE['pragui_estilo'] );
+	} else {
+		// Estilo con que abre cada demo (por ejemplo, la tienda abre en Minimal).
+		$defecto = sanitize_key( (string) get_option( 'pragui_estilo_defecto', '' ) );
+		$estilo  = isset( PRAGUI_ESTILOS[ $defecto ] ) ? $defecto : '';
 	}
 	return $estilo;
 }
@@ -91,7 +97,7 @@ add_filter(
 	'wp_theme_json_data_user',
 	function ( $theme_json ) {
 		$estilo = pragui_estilo_activo();
-		if ( ! $estilo || 'clasico' === $estilo ) {
+		if ( ! $estilo ) {
 			return $theme_json;
 		}
 		$archivo = get_theme_file_path( "styles/{$estilo}.json" );

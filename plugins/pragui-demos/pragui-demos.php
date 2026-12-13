@@ -75,9 +75,22 @@ function pragui_demo_pagina( $slug, $titulo, $contenido, $plantilla = 'lienzo', 
 	return $id;
 }
 
-/** Contenido de varios patrones del tema, uno tras otro. */
+/**
+ * Contenido de varios patrones del tema, uno tras otro.
+ * Se leen los archivos en este momento (no la copia que WordPress registró al cargar),
+ * para que los enlaces salgan con las direcciones que la demo acaba de configurar.
+ */
 function pragui_demo_patrones( $slugs ) {
-	return function_exists( 'pragui_contenido_patrones' ) ? pragui_contenido_patrones( $slugs ) : '';
+	$html = '';
+	foreach ( $slugs as $slug ) {
+		$archivo = get_theme_file_path( 'patterns/' . $slug . '.php' );
+		if ( file_exists( $archivo ) ) {
+			ob_start();
+			include $archivo;
+			$html .= trim( ob_get_clean() ) . "\n\n";
+		}
+	}
+	return $html;
 }
 
 /** Guarda un encabezado propio para este sitio (como si se hubiera editado en el editor del sitio). */

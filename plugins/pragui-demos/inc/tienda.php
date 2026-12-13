@@ -11,16 +11,16 @@ function pragui_demo_tienda_datos() {
 	return array(
 		'categorias' => array( 'Poleras', 'Polerones y chaquetas', 'Pantalones y faldas', 'Vestidos y camisas', 'Accesorios' ),
 		'productos'  => array(
-			array( 'Polera Oversize Constelaciones', 0, 14990, array_merge( array( 'Crudo' ), $basicos ), array( 'S', 'M', 'L', 'XL' ), 'Corte holgado con constelaciones serigrafiadas a mano. Algodón peinado de 200 g.', true ),
-			array( 'Polera Manga Larga Rib', 0, 12990, array_merge( array( 'Crudo' ), $basicos ), array( 'S', 'M', 'L' ), 'Tejido acanalado que se ajusta al cuerpo. Ideal para capas.', false ),
-			array( 'Polerón Canguro', 1, 24990, array_merge( array( 'Avena' ), $basicos ), array( 'S', 'M', 'L', 'XL' ), 'Felpa perchada por dentro, bolsillo canguro y capucha con cordón.', true, 20 ),
+			array( 'Polera Oversize Constelaciones', 0, 14990, array( 'Terracota', 'Crudo', 'Negro', 'Azul marino', 'Verde oliva' ), array( 'S', 'M', 'L', 'XL' ), 'Corte holgado con constelaciones serigrafiadas a mano. Algodón peinado de 200 g.', true ),
+			array( 'Polera Manga Larga Rib', 0, 12990, array( 'Azul marino', 'Crudo', 'Negro', 'Terracota', 'Verde oliva' ), array( 'S', 'M', 'L' ), 'Tejido acanalado que se ajusta al cuerpo. Ideal para capas.', false ),
+			array( 'Polerón Canguro', 1, 24990, array( 'Verde oliva', 'Avena', 'Negro', 'Azul marino', 'Terracota' ), array( 'S', 'M', 'L', 'XL' ), 'Felpa perchada por dentro, bolsillo canguro y capucha con cordón.', true, 20 ),
 			array( 'Chaqueta Cortaviento', 1, 34990, array_merge( array( 'Arena' ), $basicos ), array( 'M', 'L' ), 'Liviana, repele el agua y se guarda en su propio bolsillo.', false ),
 			array( 'Jeans Mom Fit', 2, 27990, array( 'Denim claro', 'Negro', 'Denim oscuro', 'Terracota', 'Verde oliva' ), array( '36', '38', '40', '42' ), 'Tiro alto, pierna recta y mezclilla 100% algodón.', true ),
 			array( 'Pantalón Cargo', 2, 25990, array( 'Verde oliva', 'Negro', 'Azul marino', 'Terracota' ), array( 'S', 'M', 'L' ), 'Gabardina resistente con bolsillos laterales.', false ),
-			array( 'Falda Plisada Midi', 2, 19990, array_merge( array( 'Camel' ), $basicos ), array( 'S', 'M', 'L' ), 'Plisado permanente con pretina elasticada.', false ),
-			array( 'Vestido de Lino', 3, 32990, array_merge( array( 'Natural' ), $basicos ), array( 'S', 'M', 'L' ), 'Lino lavado, fresco, con bolsillos y aberturas laterales.', true ),
-			array( 'Camisa de Lino', 3, 22990, array_merge( array( 'Crudo' ), $basicos ), array( 'S', 'M', 'L', 'XL' ), 'Corte relajado con bolsillo al pecho.', false ),
-			array( 'Gorro de Lana', 4, 8990, array_merge( array( 'Avena' ), $basicos ), array( 'Única' ), 'Lana merino tejida en Chiloé. Abriga sin picar.', false ),
+			array( 'Falda Plisada Midi', 2, 19990, array( 'Terracota', 'Camel', 'Negro', 'Azul marino', 'Verde oliva' ), array( 'S', 'M', 'L' ), 'Plisado permanente con pretina elasticada.', false ),
+			array( 'Vestido de Lino', 3, 32990, array( 'Negro', 'Natural', 'Azul marino', 'Terracota', 'Verde oliva' ), array( 'S', 'M', 'L' ), 'Lino lavado, fresco, con bolsillos y aberturas laterales.', true ),
+			array( 'Camisa de Lino', 3, 22990, array( 'Crudo', 'Azul marino', 'Negro', 'Terracota', 'Verde oliva' ), array( 'S', 'M', 'L', 'XL' ), 'Corte relajado con bolsillo al pecho.', false ),
+			array( 'Gorro de Lana', 4, 8990, array( 'Verde oliva', 'Avena', 'Negro', 'Azul marino', 'Terracota' ), array( 'Única' ), 'Lana merino tejida en Chiloé. Abriga sin picar.', false ),
 			array( 'Tote Bag Nébula', 4, 7990, array_merge( array( 'Crudo' ), $basicos ), array( 'Única' ), 'Lona gruesa con la Vía Láctea y sus constelaciones estampadas.', false ),
 		),
 		'resenas'    => array(
@@ -71,6 +71,11 @@ function pragui_demo_tienda() {
 		$ids[ $n ] = pragui_demo_producto( $def, $cat_ids[ $def[1] ] );
 	}
 
+	// Foto de cada categoría: la del último producto de esa categoría (así no repite los destacados del inicio).
+	foreach ( $datos['productos'] as $n => $def ) {
+		update_term_meta( $cat_ids[ $def[1] ], 'thumbnail_id', get_post_thumbnail_id( $ids[ $n ] ) );
+	}
+
 	// Reseñas (solo si el producto aún no tiene).
 	foreach ( $datos['resenas'] as $r ) {
 		$pid = $ids[ $r[0] ];
@@ -95,14 +100,21 @@ function pragui_demo_tienda() {
 		WC_Comments::clear_transients( $pid );
 	}
 
-	// Páginas.
-	$inicio = pragui_demo_pagina( 'inicio', 'Inicio', pragui_demo_patrones( array( 'tienda-portada', 'tienda-destacados', 'tienda-como-comprar' ) ) );
-	update_option( 'show_on_front', 'page' );
-	update_option( 'page_on_front', $inicio );
+	// Páginas. Primero se renombran las de WooCommerce, para que los enlaces del inicio apunten a la dirección final.
 	wp_update_post( array( 'ID' => wc_get_page_id( 'shop' ), 'post_title' => 'Tienda', 'post_name' => 'tienda' ) );
 	wp_update_post( array( 'ID' => wc_get_page_id( 'cart' ), 'post_title' => 'Carrito', 'post_name' => 'carrito' ) );
 	wp_update_post( array( 'ID' => wc_get_page_id( 'checkout' ), 'post_title' => 'Finalizar pedido', 'post_name' => 'finalizar-pedido' ) );
 	wp_update_post( array( 'ID' => wc_get_page_id( 'myaccount' ), 'post_title' => 'Mi cuenta', 'post_name' => 'mi-cuenta' ) );
+	update_option( 'permalink_structure', '/%postname%/' );
+	update_option( 'woocommerce_permalinks', array( 'product_base' => 'producto', 'category_base' => 'categoria', 'tag_base' => 'etiqueta', 'attribute_base' => '', 'use_verbose_page_rules' => false ) );
+	flush_rewrite_rules();
+	$inicio = pragui_demo_pagina(
+		'inicio',
+		'Inicio',
+		pragui_demo_patrones( array( 'tienda-portada' ) ) . pragui_seccion_categorias() . "\n\n" . pragui_demo_patrones( array( 'tienda-destacados', 'tienda-como-comprar' ) )
+	);
+	update_option( 'show_on_front', 'page' );
+	update_option( 'page_on_front', $inicio );
 	foreach ( array( 'sample-page', 'pagina-ejemplo', 'refund_returns' ) as $s ) {
 		$p = get_page_by_path( $s );
 		if ( $p ) {
@@ -141,8 +153,7 @@ function pragui_demo_tienda() {
 	update_option( 'blogname', 'Nébula Ropa' );
 	update_option( 'blogdescription', 'Ropa simple, hecha para durar' );
 	update_option( 'pragui_demo', 1 );
-	update_option( 'permalink_structure', '/%postname%/' );
-	update_option( 'woocommerce_permalinks', array( 'product_base' => 'producto', 'category_base' => 'categoria', 'tag_base' => 'etiqueta', 'attribute_base' => '', 'use_verbose_page_rules' => false ) );
+	update_option( 'pragui_estilo_defecto', 'minimal' );
 	flush_rewrite_rules();
 	return $inicio;
 }
