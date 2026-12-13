@@ -159,3 +159,17 @@ add_action(
 		exit;
 	}
 );
+
+/**
+ * Las fotos del tema quedan guardadas en las páginas con la dirección completa del sitio
+ * donde se creó la demo. Si el sitio cambia de dirección (Playground, clonar a un cliente,
+ * pasar de prueba a producción), se corrigen solas al mostrar la página.
+ */
+add_filter(
+	'the_content',
+	function ( $html ) {
+		$carpeta = preg_quote( '/themes/' . get_template() . '/assets/img/', '#' );
+		return preg_replace( '#https?://[^"\'\s)]*?' . $carpeta . '#', get_theme_file_uri( 'assets/img/' ), $html );
+	},
+	1
+);
