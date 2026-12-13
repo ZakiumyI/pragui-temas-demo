@@ -44,6 +44,7 @@ add_action(
 			'pragui-galeria'   => 'Pragui: galería',
 			'pragui-confianza' => 'Pragui: reseñas',
 			'pragui-contacto'  => 'Pragui: ubicación y contacto',
+			'pragui-tienda'    => 'Pragui: tienda',
 		);
 		foreach ( $categorias as $slug => $nombre ) {
 			register_block_pattern_category( $slug, array( 'label' => $nombre ) );

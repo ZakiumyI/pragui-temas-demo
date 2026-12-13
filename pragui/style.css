@@ -7,7 +7,7 @@ Description: Tema base de Pragui para pymes. Un solo tema con variaciones de est
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 0.1.0
+Version: 0.2.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: pragui
@@ -222,3 +222,54 @@ body.pragui-vista-patron .pragui-demo { display: none; }
 
 /* Las descripciones de la carta van alineadas a la izquierda, no centradas. */
 .wp-site-blocks .item-desc { margin-inline: 0; }
+
+/* ---------- Tienda: cómo comprar ---------- */
+.como-comprar .pasos { counter-reset: paso; }
+.como-comprar .paso {
+	counter-increment: paso;
+	padding: 1.4rem;
+	border: 1px solid var(--wp--preset--color--borde);
+	border-radius: var(--wp--custom--radio-foto);
+}
+.como-comprar .paso h3::before {
+	content: counter(paso);
+	display: inline-grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	margin-right: 0.6rem;
+	border-radius: 50%;
+	background: var(--wp--preset--color--acento);
+	color: var(--wp--preset--color--acento-texto);
+	font: 700 1rem/1 var(--wp--preset--font-family--figtree);
+	vertical-align: 0.15em;
+}
+.como-comprar .envios {
+	margin-top: var(--wp--preset--spacing--30);
+	padding-top: var(--wp--preset--spacing--20);
+	border-top: 1px solid var(--wp--preset--color--borde);
+	color: var(--wp--preset--color--apagado);
+}
+.como-comprar .envios p { margin: 0; }
+.como-comprar .envios strong { color: var(--wp--preset--color--contraste); }
+
+/* ---------- Tienda: productos ---------- */
+.wc-block-components-product-image img,
+.wp-block-woocommerce-product-image img { border-radius: var(--wp--custom--radio-foto); }
+.wp-block-woocommerce-product-collection .wp-block-post-title a { text-decoration: none; }
+.wp-block-woocommerce-product-collection .wp-block-post-title { font-family: var(--wp--preset--font-family--figtree); font-weight: 600; letter-spacing: 0; }
+
+/* ---------- Formularios (tienda): legibles en las tres variaciones ---------- */
+.wp-site-blocks select,
+.wp-site-blocks textarea,
+.wp-site-blocks input[type="text"],
+.wp-site-blocks input[type="email"],
+.wp-site-blocks input[type="tel"],
+.wp-site-blocks input[type="number"],
+.wp-site-blocks input[type="search"] {
+	background-color: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contraste);
+	border: 1px solid var(--wp--preset--color--borde);
+	border-radius: min(var(--wp--custom--radio), 10px);
+}
+.wp-site-blocks select option { background: var(--wp--preset--color--base); color: var(--wp--preset--color--contraste); }

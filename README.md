@@ -5,13 +5,26 @@ Moldes de sitios web de Pragui, hechos con WordPress. Un solo tema (`pragui/`) c
 - **Variaciones de estilo**: Clásico, Moderno y Nocturno. Cambian colores, tipografías y bordes; el contenido es el mismo.
 - **Secciones intercambiables (patrones)**: portada, carta, galería, reseñas, ubicación. Cada una tiene versiones (por ejemplo, galería en cuadrícula, mosaico o carrusel).
 
-Primer molde: **Café Andén**, modelo *Pedir en el local*.
+Moldes:
+
+| Molde | Modelo | Ver en Playground |
+|---|---|---|
+| Café Andén | Pedir en el local | `?blueprint-url=…/blueprint.json` |
+| Nébula Ropa | Tienda por WhatsApp (WooCommerce) | `?blueprint-url=…/blueprint-tienda.json` |
+
+Además del tema hay dos plugins propios en `plugins/`:
+
+- **pragui-whatsapp**: el cliente arma su pedido y al terminar lo envía por WhatsApp ya escrito. El pedido queda en WooCommerce → Pedidos como "En espera" y el stock queda reservado. Agrega "Preguntar por WhatsApp" en cada producto (con la talla y el color elegidos) y adapta el formulario de compra a Chile (sin código postal, con Región y Comuna). Se configura en WooCommerce → WhatsApp.
+- **pragui-demos**: crea el contenido de las demos (productos, fotos, ajustes). No se instala en sitios de clientes.
 
 ## Verlo sin instalar nada
 
-Abre este enlace en Chrome o Firefox (tarda unos segundos en armar el sitio):
+Abre uno de estos enlaces en Chrome o Firefox (tardan unos segundos; la tienda, cerca de un minuto, porque crea 157 variantes):
 
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ZakiumyI/pragui-temas-demo/main/blueprint.json
+- Café: https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ZakiumyI/pragui-temas-demo/main/blueprint.json
+- Tienda: https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ZakiumyI/pragui-temas-demo/main/blueprint-tienda.json
+
+La demo de la tienda usa el WhatsApp de Pragui (+56 9 3559 3285): un pedido de prueba llega de verdad a ese número. Para cambiarlo: WooCommerce → WhatsApp.
 
 Monta WordPress con el tema y el contenido del café, en tu navegador. Lo que cambies ahí **se pierde al cerrar la pestaña**: sirve para mirar y probar, no para guardar.
 
@@ -73,7 +86,9 @@ Guárdalas en JPG de unos 1200 px de ancho como máximo (menos de 250 KB cada un
 
 ## Después de cambiar el tema
 
-El enlace de Playground usa `pragui.zip`, no la carpeta. Después de cada cambio en `pragui/`, corre `./empaquetar.sh` y sube el zip en el mismo commit; si no, Playground sigue mostrando la versión anterior. El mismo zip es el que se sube en WordPress → Apariencia → Temas → Añadir nuevo → Subir tema.
+Los enlaces de Playground usan los `.zip`, no las carpetas. Después de cada cambio, corre `./empaquetar.sh` y sube los zip en el mismo commit; si no, Playground sigue mostrando la versión anterior. Esos mismos zip se suben en WordPress (Apariencia → Temas → Subir tema, y Plugins → Añadir nuevo → Subir plugin).
+
+Al cambiar patrones del tema, sube también el número de `Version:` en `pragui/style.css`: WordPress guarda en caché la lista de secciones y solo la vuelve a leer cuando cambia la versión.
 
 ## Qué no va en este repo
 

@@ -1,0 +1,39 @@
+/* Pragui · Pedidos por WhatsApp. Colores fijos de WhatsApp para que se reconozca el botón en cualquier tema. */
+.pragui-wa-gracias {
+	margin: 0 0 2rem;
+	padding: 1.5rem;
+	border: 2px solid #1f8f4e;
+	border-radius: 12px;
+	background: #effaf3;
+	color: #10301e;
+}
+.pragui-wa-gracias h2 { margin: 0 0 0.4rem; font-size: 1.35rem; color: #10301e; }
+.pragui-wa-gracias p { margin: 0 0 1rem; }
+.pragui-wa-boton,
+.pragui-wa-consulta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	border-radius: 999px;
+	font-weight: 700;
+	text-decoration: none !important;
+	line-height: 1.2;
+}
+.pragui-wa-boton {
+	padding: 0.95rem 1.5rem;
+	background: #1f8f4e;
+	color: #fff !important;
+	font-size: 1.05rem;
+	box-shadow: 0 4px 14px rgba(31, 143, 78, 0.35);
+}
+.pragui-wa-boton:hover { background: #18723e; }
+.pragui-wa-consulta {
+	margin-top: 0.9rem;
+	padding: 0.7rem 1.1rem;
+	border: 2px solid #1f8f4e;
+	color: #18723e !important;
+	background: #fff;
+}
+.pragui-wa-consulta:hover { background: #effaf3; }
+.pragui-wa-boton:focus-visible,
+.pragui-wa-consulta:focus-visible { outline: 3px solid #0b5d32; outline-offset: 3px; }

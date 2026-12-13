@@ -25,6 +25,10 @@
 			}
 		},
 		{
+			"step": "setSiteLanguage",
+			"language": "es_CL"
+		},
+		{
 			"step": "runPHP",
 			"code": "<?php require_once '/wordpress/wp-load.php'; pragui_crear_demo();"
 		}
