@@ -5,20 +5,24 @@
 		"author": "Pragui"
 	},
 	"landingPage": "/",
-	"preferredVersions": { "php": "8.3", "wp": "latest" },
-	"features": { "networking": true },
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
 	"login": true,
 	"steps": [
 		{
 			"step": "installTheme",
 			"themeData": {
-				"resource": "git:directory",
-				"url": "https://github.com/ZakiumyI/pragui-temas-demo",
-				"ref": "main",
-				"refType": "branch",
-				"path": "pragui"
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/ZakiumyI/pragui-temas-demo/main/pragui.zip"
 			},
-			"options": { "activate": true, "targetFolderName": "pragui" }
+			"options": {
+				"activate": true
+			}
 		},
 		{
 			"step": "runPHP",

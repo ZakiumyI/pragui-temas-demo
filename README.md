@@ -71,6 +71,10 @@ Las de `assets/img/` son ilustraciones provisorias que dicen "Foto de ejemplo". 
 
 Guárdalas en JPG de unos 1200 px de ancho como máximo (menos de 250 KB cada una) para que el sitio cargue rápido.
 
+## Después de cambiar el tema
+
+El enlace de Playground usa `pragui.zip`, no la carpeta. Después de cada cambio en `pragui/`, corre `./empaquetar.sh` y sube el zip en el mismo commit; si no, Playground sigue mostrando la versión anterior. El mismo zip es el que se sube en WordPress → Apariencia → Temas → Añadir nuevo → Subir tema.
+
 ## Qué no va en este repo
 
 Este repo es público. Nunca subas claves de Mercado Pago o Webpay, accesos al hosting, ni datos de clientes reales.
