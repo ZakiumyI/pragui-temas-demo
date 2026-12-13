@@ -53,7 +53,7 @@ pragui/
 
 ## Fotos
 
-Las de `assets/img/` son ilustraciones provisorias que dicen "Foto de ejemplo". Para reemplazarlas, genera o consigue fotos con **el mismo nombre de archivo** y proporción parecida:
+Las de `assets/img/` están generadas con IA. Para cambiarlas, usa **el mismo nombre de archivo** y una proporción parecida:
 
 | Archivo | Proporción | Qué mostrar |
 |---|---|---|
