@@ -1,1 +1,76 @@
 # pragui-temas-demo
+
+Moldes de sitios web de Pragui, hechos con WordPress. Un solo tema (`pragui/`) con:
+
+- **Variaciones de estilo**: Clásico, Moderno y Nocturno. Cambian colores, tipografías y bordes; el contenido es el mismo.
+- **Secciones intercambiables (patrones)**: portada, carta, galería, reseñas, ubicación. Cada una tiene versiones (por ejemplo, galería en cuadrícula, mosaico o carrusel).
+
+Primer molde: **Café Andén**, modelo *Pedir en el local*.
+
+## Verlo sin instalar nada
+
+Abre este enlace en Chrome o Firefox (tarda unos segundos en armar el sitio):
+
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ZakiumyI/pragui-temas-demo/main/blueprint.json
+
+Monta WordPress con el tema y el contenido del café, en tu navegador. Lo que cambies ahí **se pierde al cerrar la pestaña**: sirve para mirar y probar, no para guardar.
+
+Dentro del sitio:
+
+| Quieres ver | Dirección |
+|---|---|
+| Otra variación | agrega `?estilo=clasico`, `?estilo=moderno` o `?estilo=nocturno` (o usa la barra azul abajo a la izquierda) |
+| Una sola sección, sin encabezado ni pie | `/?pragui_patron=galeria-mosaico` (sirve para el botón "Ver ejemplos" de la tienda de créditos) |
+| Una sección con otra variación | `/?pragui_patron=carta-pizarra&estilo=nocturno` |
+| El panel | `/wp-admin` (ya entras con sesión iniciada) |
+
+Secciones disponibles para `pragui_patron`: `hero`, `carta-lista`, `carta-tarjetas`, `carta-pizarra`, `galeria-cuadricula`, `galeria-mosaico`, `galeria-carrusel`, `resenas`, `ubicacion`.
+
+La barra de estilos y el cambio por URL solo funcionan en sitios demo (opción `pragui_demo`). En el sitio de un cliente no aparecen.
+
+## Cómo está armado
+
+```
+pragui/
+  theme.json          colores, tipografías y espaciados base (= Clásico)
+  styles/             variaciones: clasico.json, moderno.json, nocturno.json
+  style.css           detalles que theme.json no cubre (carta con puntos, mosaico, carrusel, WhatsApp)
+  functions.php       cambio de estilo en demos y vista de una sola sección
+  patterns/           secciones intercambiables
+  parts/              encabezado y pie
+  templates/          plantillas de página ("Lienzo" = secciones a todo el ancho)
+  inc/carta.php       carta de ejemplo (la usan las 3 versiones de carta)
+  inc/demo.php        crea las páginas Inicio y Carta con las secciones
+  assets/fonts/       tipografías incluidas (no dependen de Google Fonts)
+  assets/img/         fotos de ejemplo
+```
+
+## Cómo edita el dueño
+
+- **Textos, precios y platos**: Páginas → Carta → editar. Cada línea de la carta es un bloque normal.
+- **Agregar una sección**: en el editor, botón `+` → Patrones → categorías "Pragui: ...".
+- **Cambiar de estilo**: Apariencia → Editor → Estilos.
+
+## Fotos
+
+Las de `assets/img/` son ilustraciones provisorias que dicen "Foto de ejemplo". Para reemplazarlas, genera o consigue fotos con **el mismo nombre de archivo** y proporción parecida:
+
+| Archivo | Proporción | Qué mostrar |
+|---|---|---|
+| `hero.jpg` | 6:5 | capuchino sobre la barra, luz de mañana |
+| `carta-capuchino.jpg` | 4:3 | capuchino visto desde arriba |
+| `carta-latte.jpg` | 4:3 | latte en vaso de vidrio |
+| `carta-croissant.jpg` | 4:3 | croissant de mantequilla en plato |
+| `carta-tostada.jpg` | 4:3 | tostada de masa madre con palta y huevo |
+| `galeria-1.jpg` | 1:1 | barra del café con máquina de espresso |
+| `galeria-2.jpg` | 3:4 | capuchino con arte latte en las manos de alguien |
+| `galeria-3.jpg` | 1:1 | vitrina de pastelería |
+| `galeria-4.jpg` | 4:3 | mesas junto a una ventana |
+| `galeria-5.jpg` | 1:1 | granos de café tostado de cerca |
+| `galeria-6.jpg` | 1:1 | bandeja de croissants recién horneados |
+
+Guárdalas en JPG de unos 1200 px de ancho como máximo (menos de 250 KB cada una) para que el sitio cargue rápido.
+
+## Qué no va en este repo
+
+Este repo es público. Nunca subas claves de Mercado Pago o Webpay, accesos al hosting, ni datos de clientes reales.

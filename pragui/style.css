@@ -1,0 +1,224 @@
+/*
+Theme Name: Pragui
+Theme URI: https://pragui.com
+Author: Pragui
+Author URI: https://pragui.com
+Description: Tema base de Pragui para pymes. Un solo tema con variaciones de estilo y secciones intercambiables (patrones).
+Requires at least: 6.6
+Tested up to: 6.9
+Requires PHP: 7.4
+Version: 0.1.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: pragui
+*/
+
+/* ---------- Estructura ---------- */
+.wp-site-blocks .seccion {
+	margin-block: 0;
+	padding-block: var(--wp--preset--spacing--50);
+}
+.wp-site-blocks .seccion + .seccion:not(.has-background) {
+	border-top: 1px solid var(--wp--preset--color--borde);
+}
+.wp-site-blocks > main,
+.wp-site-blocks > footer { margin-block-start: 0; }
+
+.encabezado {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	background: var(--wp--preset--color--base);
+	border-bottom: 1px solid var(--wp--preset--color--borde);
+}
+.admin-bar .encabezado { top: var(--wp-admin--admin-bar--height, 32px); }
+
+/* ---------- Portada ---------- */
+.hero .hero-dato {
+	display: inline-block;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	color: var(--wp--preset--color--destaque);
+	margin-bottom: 0;
+}
+.hero h1 { margin-top: 0.4rem; }
+.hero .hero-foto img { aspect-ratio: 5 / 4; object-fit: cover; width: 100%; }
+
+/* ---------- Carta en lista ---------- */
+.carta-lista .categoria-carta {
+	margin-top: var(--wp--preset--spacing--40);
+	padding-bottom: 0.4rem;
+	border-bottom: 2px solid var(--wp--preset--color--contraste);
+}
+.carta-lista .item-carta { margin-top: 1.1rem; gap: 0.5rem; }
+.carta-lista .item-carta + .item-desc,
+.carta-pizarra .item-carta + .item-desc { margin-top: 0.15rem; }
+.item-nombre {
+	flex: 1;
+	display: flex;
+	align-items: baseline;
+	font-weight: 600;
+	margin: 0;
+}
+.item-nombre::after {
+	content: "";
+	flex: 1;
+	min-width: 1.5rem;
+	margin: 0 0.25rem 0 0.6rem;
+	border-bottom: 2px dotted var(--wp--preset--color--borde);
+	transform: translateY(-0.3em);
+}
+.item-precio {
+	margin: 0;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.item-desc {
+	color: var(--wp--preset--color--apagado);
+	font-size: var(--wp--preset--font-size--small);
+	max-width: 46ch;
+}
+
+/* ---------- Carta en tarjetas ---------- */
+.carta-tarjetas .tarjeta-plato {
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--borde);
+	border-radius: var(--wp--custom--radio-foto);
+	overflow: hidden;
+	gap: 0;
+}
+.carta-tarjetas .tarjeta-plato > * { margin: 0; }
+.carta-tarjetas .tarjeta-plato .wp-block-image img { border-radius: 0; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.carta-tarjetas .tarjeta-plato h3 { padding: 1rem 1.1rem 0; font-size: 1.15rem; }
+.carta-tarjetas .tarjeta-plato .item-desc { padding: 0.3rem 1.1rem 0; }
+.carta-tarjetas .tarjeta-plato .item-precio { padding: 0.6rem 1.1rem 1.1rem; color: var(--wp--preset--color--destaque); }
+
+/* ---------- Carta en pizarra ---------- */
+.carta-pizarra .pizarra {
+	background: #262b27;
+	color: #f1efe8;
+	border: 10px solid #6b4a2f;
+	border-radius: 4px;
+	padding: var(--wp--preset--spacing--40);
+	box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45);
+}
+.carta-pizarra .pizarra h2,
+.carta-pizarra .pizarra h3 { color: #f6e7b8; }
+.carta-pizarra .pizarra .item-desc { color: #b9bdb3; }
+.carta-pizarra .pizarra .item-nombre::after { border-color: rgba(241, 239, 232, 0.35); }
+
+/* ---------- Galerías ---------- */
+.wp-block-gallery.galeria-mosaico {
+	display: grid !important;
+	grid-template-columns: repeat(4, 1fr);
+	grid-auto-rows: 11rem;
+	grid-auto-flow: dense;
+	gap: 0.6rem;
+}
+.wp-block-gallery.galeria-mosaico > .wp-block-image { width: auto !important; margin: 0 !important; }
+.wp-block-gallery.galeria-mosaico > .wp-block-image img { height: 100%; width: 100%; object-fit: cover; }
+.wp-block-gallery.galeria-mosaico > .wp-block-image:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.wp-block-gallery.galeria-mosaico > .wp-block-image:nth-child(3) { grid-row: span 2; }
+.wp-block-gallery.galeria-mosaico > .wp-block-image:nth-child(5),
+.wp-block-gallery.galeria-mosaico > .wp-block-image:nth-child(6) { grid-column: span 2; }
+@media (max-width: 700px) {
+	.wp-block-gallery.galeria-mosaico { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 9rem; }
+}
+
+.wp-block-gallery.galeria-carrusel {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	gap: 0.8rem;
+	padding-bottom: 0.8rem;
+	scrollbar-width: thin;
+}
+.wp-block-gallery.galeria-carrusel > .wp-block-image {
+	flex: 0 0 min(78%, 26rem) !important;
+	width: auto !important;
+	margin: 0 !important;
+	scroll-snap-align: start;
+}
+.wp-block-gallery.galeria-carrusel > .wp-block-image img { aspect-ratio: 4 / 5; object-fit: cover; height: auto; }
+.carrusel-ayuda { color: var(--wp--preset--color--apagado); font-size: var(--wp--preset--font-size--small); }
+
+/* ---------- Reseñas ---------- */
+.resena {
+	border-top: 3px solid var(--wp--preset--color--acento);
+	padding-top: 1rem;
+}
+.resena .estrellas { color: var(--wp--preset--color--destaque); letter-spacing: 0.15em; margin: 0; }
+.resena .autor { font-weight: 600; font-size: var(--wp--preset--font-size--small); }
+
+/* ---------- Ubicación ---------- */
+.horario p { margin: 0.2rem 0; display: flex; justify-content: space-between; max-width: 22rem; }
+.mapa-marco iframe {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	border: 0;
+	border-radius: var(--wp--custom--radio-foto);
+	display: block;
+	background: var(--wp--preset--color--suave);
+}
+
+/* ---------- Pie ---------- */
+.pie a { text-decoration: none; }
+.pie .pie-credito { opacity: 0.7; }
+
+/* ---------- WhatsApp flotante ---------- */
+.wa-flotante {
+	position: fixed;
+	right: 1.1rem;
+	bottom: 1.1rem;
+	z-index: 30;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.75rem 1.1rem 0.75rem 0.9rem;
+	border-radius: 999px;
+	background: #1f8f4e;
+	color: #fff !important;
+	font-weight: 600;
+	font-size: 0.95rem;
+	text-decoration: none;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+.wa-flotante:hover { background: #18723e; }
+.wa-flotante svg { width: 22px; height: 22px; fill: currentColor; }
+@media (max-width: 600px) { .wa-flotante span { display: none; } .wa-flotante { padding: 0.85rem; } }
+
+/* ---------- Barra de demo (solo en sitios de demostración) ---------- */
+.pragui-demo {
+	position: fixed;
+	left: 1rem;
+	bottom: 1rem;
+	z-index: 40;
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.35rem;
+	background: #0f2342;
+	border-radius: 999px;
+	font: 600 0.85rem/1 system-ui, sans-serif;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+.pragui-demo span { color: #b9c7da; padding: 0 0.5rem 0 0.6rem; }
+.pragui-demo a { color: #fff; text-decoration: none; padding: 0.5rem 0.8rem; border-radius: 999px; }
+.pragui-demo a[aria-current="true"] { background: #ffc94d; color: #0f2342; }
+@media (max-width: 600px) { .pragui-demo span { display: none; } .pragui-demo { bottom: 5rem; } }
+
+/* ---------- Vista de una sola sección (para "Ver ejemplos") ---------- */
+body.pragui-vista-patron .wa-flotante,
+body.pragui-vista-patron .pragui-demo { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-gallery.galeria-carrusel { scroll-behavior: auto; }
+}
+
+/* ---------- Carta en pizarra: espaciado de líneas ---------- */
+.carta-pizarra .categoria-carta { margin-top: var(--wp--preset--spacing--30); }
+.carta-pizarra .item-carta { margin-top: 0.9rem; gap: 0.5rem; }
+
+/* Las descripciones de la carta van alineadas a la izquierda, no centradas. */
+.wp-site-blocks .item-desc { margin-inline: 0; }

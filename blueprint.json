@@ -1,0 +1,28 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Pragui · Café Andén (modelo Pedir en el local)",
+		"author": "Pragui"
+	},
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"features": { "networking": true },
+	"login": true,
+	"steps": [
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "git:directory",
+				"url": "https://github.com/ZakiumyI/pragui-temas-demo",
+				"ref": "main",
+				"refType": "branch",
+				"path": "pragui"
+			},
+			"options": { "activate": true, "targetFolderName": "pragui" }
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; pragui_crear_demo();"
+		}
+	]
+}

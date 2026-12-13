@@ -1,0 +1,163 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.9/theme.json",
+	"version": 3,
+	"title": "Clásico",
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1160px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{ "slug": "base", "name": "Fondo", "color": "#fbfaf6" },
+				{ "slug": "contraste", "name": "Texto", "color": "#1d1a16" },
+				{ "slug": "acento", "name": "Acento", "color": "#1f4d3a" },
+				{ "slug": "acento-texto", "name": "Texto sobre acento", "color": "#ffffff" },
+				{ "slug": "destaque", "name": "Destaque", "color": "#a8771c" },
+				{ "slug": "suave", "name": "Fondo suave", "color": "#eef0ea" },
+				{ "slug": "borde", "name": "Borde", "color": "#d8dcd2" },
+				{ "slug": "apagado", "name": "Texto apagado", "color": "#5c5f57" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontSizes": [
+				{ "slug": "small", "name": "Pequeño", "size": "0.9rem", "fluid": false },
+				{ "slug": "medium", "name": "Normal", "size": "1.0625rem", "fluid": false },
+				{ "slug": "large", "name": "Grande", "size": "1.3rem", "fluid": { "min": "1.15rem", "max": "1.3rem" } },
+				{ "slug": "x-large", "name": "Título", "size": "2.4rem", "fluid": { "min": "1.8rem", "max": "2.4rem" } },
+				{ "slug": "xx-large", "name": "Portada", "size": "3.8rem", "fluid": { "min": "2.5rem", "max": "3.8rem" } }
+			],
+			"fontFamilies": [
+				{
+					"slug": "figtree",
+					"name": "Figtree",
+					"fontFamily": "Figtree, system-ui, sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Figtree", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/figtree-latin-400-normal.woff2" ] },
+						{ "fontFamily": "Figtree", "fontWeight": "600", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/figtree-latin-600-normal.woff2" ] },
+						{ "fontFamily": "Figtree", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/figtree-latin-700-normal.woff2" ] }
+					]
+				},
+				{
+					"slug": "young-serif",
+					"name": "Young Serif",
+					"fontFamily": "\"Young Serif\", Georgia, serif",
+					"fontFace": [
+						{ "fontFamily": "Young Serif", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/young-serif-latin-400-normal.woff2" ] }
+					]
+				},
+				{
+					"slug": "bricolage",
+					"name": "Bricolage Grotesque",
+					"fontFamily": "\"Bricolage Grotesque\", system-ui, sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Bricolage Grotesque", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/bricolage-grotesque-latin-400-normal.woff2" ] },
+						{ "fontFamily": "Bricolage Grotesque", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/bricolage-grotesque-latin-700-normal.woff2" ] }
+					]
+				},
+				{
+					"slug": "dm-serif",
+					"name": "DM Serif Display",
+					"fontFamily": "\"DM Serif Display\", Georgia, serif",
+					"fontFace": [
+						{ "fontFamily": "DM Serif Display", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/dm-serif-display-latin-400-normal.woff2" ] }
+					]
+				}
+			]
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"units": [ "px", "rem", "%", "vw" ],
+			"spacingSizes": [
+				{ "slug": "10", "name": "XS", "size": "0.5rem" },
+				{ "slug": "20", "name": "S", "size": "1rem" },
+				{ "slug": "30", "name": "M", "size": "clamp(1.25rem, 3vw, 2rem)" },
+				{ "slug": "40", "name": "L", "size": "clamp(2rem, 5vw, 3rem)" },
+				{ "slug": "50", "name": "XL", "size": "clamp(3rem, 7vw, 5rem)" },
+				{ "slug": "60", "name": "XXL", "size": "clamp(4rem, 10vw, 7rem)" }
+			]
+		},
+		"custom": {
+			"radio": "6px",
+			"radio-foto": "4px",
+			"titulos-peso": "400",
+			"titulos-espaciado": "0"
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|contraste"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|figtree",
+			"fontSize": "var:preset|font-size|medium",
+			"lineHeight": "1.6"
+		},
+		"spacing": {
+			"blockGap": "1.25rem",
+			"padding": {
+				"left": "var:preset|spacing|30",
+				"right": "var:preset|spacing|30"
+			}
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|young-serif",
+					"fontWeight": "var(--wp--custom--titulos-peso)",
+					"letterSpacing": "var(--wp--custom--titulos-espaciado)",
+					"lineHeight": "1.1"
+				}
+			},
+			"h1": { "typography": { "fontSize": "var:preset|font-size|xx-large" } },
+			"h2": { "typography": { "fontSize": "var:preset|font-size|x-large" } },
+			"h3": { "typography": { "fontSize": "var:preset|font-size|large" } },
+			"link": {
+				"color": { "text": "currentColor" },
+				":hover": { "color": { "text": "var:preset|color|acento" } }
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|acento",
+					"text": "var:preset|color|acento-texto"
+				},
+				"border": { "radius": "var(--wp--custom--radio)" },
+				"typography": { "fontWeight": "600", "fontSize": "1rem" },
+				"spacing": { "padding": { "top": "0.8rem", "bottom": "0.8rem", "left": "1.4rem", "right": "1.4rem" } },
+				":hover": { "color": { "background": "var:preset|color|contraste", "text": "var:preset|color|base" } }
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|young-serif",
+					"fontSize": "1.4rem",
+					"fontWeight": "var(--wp--custom--titulos-peso)"
+				},
+				"elements": { "link": { "typography": { "textDecoration": "none" } } }
+			},
+			"core/navigation": {
+				"typography": { "fontWeight": "600", "fontSize": "0.95rem" },
+				"elements": { "link": { "typography": { "textDecoration": "none" } } }
+			},
+			"core/image": {
+				"border": { "radius": "var(--wp--custom--radio-foto)" }
+			}
+		}
+	},
+	"customTemplates": [
+		{ "name": "lienzo", "title": "Lienzo (sin título, secciones a todo el ancho)", "postTypes": [ "page" ] }
+	],
+	"templateParts": [
+		{ "name": "header", "title": "Encabezado", "area": "header" },
+		{ "name": "footer", "title": "Pie de página", "area": "footer" }
+	]
+}

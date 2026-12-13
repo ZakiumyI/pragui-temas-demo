@@ -1,0 +1,50 @@
+{
+	"version": 3,
+	"title": "Clásico",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Fondo",
+					"color": "#fbfaf6"
+				},
+				{
+					"slug": "contraste",
+					"name": "Texto",
+					"color": "#1d1a16"
+				},
+				{
+					"slug": "acento",
+					"name": "Acento",
+					"color": "#1f4d3a"
+				},
+				{
+					"slug": "acento-texto",
+					"name": "Texto sobre acento",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "destaque",
+					"name": "Destaque",
+					"color": "#a8771c"
+				},
+				{
+					"slug": "suave",
+					"name": "Fondo suave",
+					"color": "#eef0ea"
+				},
+				{
+					"slug": "borde",
+					"name": "Borde",
+					"color": "#d8dcd2"
+				},
+				{
+					"slug": "apagado",
+					"name": "Texto apagado",
+					"color": "#5c5f57"
+				}
+			]
+		}
+	}
+}

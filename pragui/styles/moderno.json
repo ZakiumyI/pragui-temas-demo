@@ -1,0 +1,72 @@
+{
+	"version": 3,
+	"title": "Moderno",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Fondo",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "contraste",
+					"name": "Texto",
+					"color": "#18181b"
+				},
+				{
+					"slug": "acento",
+					"name": "Acento",
+					"color": "#ff6a13"
+				},
+				{
+					"slug": "acento-texto",
+					"name": "Texto sobre acento",
+					"color": "#18181b"
+				},
+				{
+					"slug": "destaque",
+					"name": "Destaque",
+					"color": "#c2410c"
+				},
+				{
+					"slug": "suave",
+					"name": "Fondo suave",
+					"color": "#f4f2ef"
+				},
+				{
+					"slug": "borde",
+					"name": "Borde",
+					"color": "#e4e1dc"
+				},
+				{
+					"slug": "apagado",
+					"name": "Texto apagado",
+					"color": "#62626a"
+				}
+			]
+		},
+		"custom": {
+			"radio": "999px",
+			"radio-foto": "20px",
+			"titulos-peso": "700",
+			"titulos-espaciado": "-0.03em"
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|bricolage"
+				}
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|bricolage"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,80 @@
+{
+	"version": 3,
+	"title": "Nocturno",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Fondo",
+					"color": "#16120e"
+				},
+				{
+					"slug": "contraste",
+					"name": "Texto",
+					"color": "#efe4d4"
+				},
+				{
+					"slug": "acento",
+					"name": "Acento",
+					"color": "#e0a458"
+				},
+				{
+					"slug": "acento-texto",
+					"name": "Texto sobre acento",
+					"color": "#16120e"
+				},
+				{
+					"slug": "destaque",
+					"name": "Destaque",
+					"color": "#e0a458"
+				},
+				{
+					"slug": "suave",
+					"name": "Fondo suave",
+					"color": "#211b16"
+				},
+				{
+					"slug": "borde",
+					"name": "Borde",
+					"color": "#3a3029"
+				},
+				{
+					"slug": "apagado",
+					"name": "Texto apagado",
+					"color": "#a8998a"
+				}
+			]
+		},
+		"custom": {
+			"radio": "2px",
+			"radio-foto": "0px",
+			"titulos-peso": "400",
+			"titulos-espaciado": "0.005em"
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|dm-serif"
+				}
+			},
+			"button": {
+				":hover": {
+					"color": {
+						"background": "var:preset|color|contraste",
+						"text": "var:preset|color|base"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|dm-serif"
+				}
+			}
+		}
+	}
+}
