@@ -218,6 +218,25 @@ export function crearPaisaje( raiz, lienzo, op = {} ) {
 	} );
 	escena.add( bosque );
 
+	/* Arbustos y piedras al borde del sendero: pasan cerca de la cámara y hacen sentir el avance */
+	const bordes = [];
+	for ( let z = zIni - 20; z > ( conCasa ? zCasa + 10 : -largo - 30 ); z -= movil ? 2.2 : 1.6 ) {
+		for ( const lado of [ -1, 1 ] ) {
+			if ( rnd() < 0.35 ) continue;
+			const x = curva( z ) + lado * ( 2.2 + rnd() * 3.5 );
+			bordes.push( [ x, altura( x, z ), z + rnd(), 0.3 + rnd() * 0.55, rnd() ] );
+		}
+	}
+	const mata = new THREE.IcosahedronGeometry( 1, 0 );
+	const arbustos = new THREE.InstancedMesh( mata, solido( '#ffffff' ), bordes.length );
+	bordes.forEach( ( [ x, y, z, s, r ], i ) => {
+		const piedra = r > 0.78;
+		m4.makeScale( s * ( piedra ? 1.1 : 1.3 ), s * ( piedra ? 0.6 : 0.9 ), s * ( piedra ? 0.9 : 1.2 ) ).setPosition( x, y + s * 0.25, z );
+		arbustos.setMatrixAt( i, m4 );
+		arbustos.setColorAt( i, piedra ? tono.copy( apagado ).multiplyScalar( 0.75 + r * 0.2 ) : tono.copy( acento ).multiplyScalar( 0.55 + r * 0.3 ) );
+	} );
+	escena.add( arbustos );
+
 	/* La consulta al final del sendero */
 	if ( conCasa ) {
 		const casa = new THREE.Group();
@@ -294,7 +313,7 @@ export function crearPaisaje( raiz, lienzo, op = {} ) {
 		const h = lienzo.clientHeight || 1;
 		renderer.setSize( w, h, false );
 		camara.aspect = w / h;
-		camara.fov = w / h < 0.8 ? 62 : 50;
+		camara.fov = w / h < 0.8 ? 56 : 50;
 		camara.updateProjectionMatrix();
 	}
 	new ResizeObserver( ajustar ).observe( lienzo );

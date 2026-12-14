@@ -341,8 +341,20 @@
 .pragui-recorrido__mapa a:focus-visible .pragui-recorrido__punto { outline: 2px solid var(--pc-acento, #333); outline-offset: 2px; }
 
 @media (max-width: 781px) {
-	.pragui-recorrido.activo .capitulo { align-items: flex-end; padding: 5.5rem 1.9rem 2.5rem 1rem; }
-	.pragui-recorrido.activo .capitulo--portada { align-items: center; }
+	/* En el celular cada capítulo deja primero un tramo de puro paisaje y la tarjeta sube desde abajo */
+	.pragui-recorrido.activo .capitulo { align-items: flex-end; min-height: 175svh; padding: 0 1.9rem 1.5rem 1rem; }
+	.pragui-recorrido.activo .capitulo--portada { min-height: 100svh; align-items: center; padding-top: 4rem; }
+	.pragui-recorrido.activo .capitulo--llegada { min-height: 150svh; align-items: flex-start; padding-top: 22svh; }
+	.pragui-recorrido.activo .capitulo--ancho { min-height: 0; padding-top: 40svh; }
+	.pragui-recorrido.activo .capitulo-panel { padding: 1.1rem 1.15rem; font-size: 0.94rem; background: color-mix(in srgb, var(--pc-base, #fff) 80%, transparent); }
+	.pragui-recorrido.activo .capitulo-panel h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+	.pragui-recorrido.activo .capitulo-panel p { margin: 0.5rem 0; }
+	.pragui-recorrido.activo .capitulo-panel li + li { margin-top: 0.3rem; }
+	.pragui-recorrido.activo .capitulo-foto img { width: 4.5rem; height: 4.5rem; }
+	.pragui-recorrido.activo .capitulo-foto { float: right; margin: 0 0 0.4rem 0.8rem; }
+	.pragui-recorrido.activo .capitulo--ancho .capitulo-panel { background: color-mix(in srgb, var(--pc-base, #fff) 93%, transparent); }
+	.pragui-recorrido.activo .capitulo--portada .capitulo-panel { background: none; padding: 0; font-size: 1rem; }
+	.pragui-recorrido.activo .capitulo--portada h1 { font-size: 2.4rem; }
 	.pragui-recorrido__mapa { right: 0.35rem; }
 	.pragui-recorrido__mapa ol { gap: 0.9rem; }
 	.pragui-recorrido__nombre { display: none; }
