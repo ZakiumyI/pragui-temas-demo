@@ -839,13 +839,15 @@ export function montar( raiz ) {
 		const t = reloj3.elapsedTime;
 
 		if ( intro ) {
-			intro.t += dt / 2.4;
+			// Por tiempo real: en equipos lentos la entrada igual dura 2,4 s y no deja la escena moviéndose.
+			intro.t = t / 2.4;
 			const k = suave( Math.min( intro.t, 1 ) );
 			camara.position.copy( CAM_INICIO.clone().multiplyScalar( 1.6 - 0.6 * k ) );
 			if ( intro.t >= 1 ) intro = null;
 		}
 		if ( vuelo ) {
-			vuelo.t += dt / vuelo.dur;
+			vuelo.inicio = vuelo.inicio ?? t;
+			vuelo.t = ( t - vuelo.inicio ) / vuelo.dur;
 			const k = suave( Math.min( vuelo.t, 1 ) );
 			camara.position.lerpVectors( vuelo.c0, vuelo.c1, k );
 			controles.target.lerpVectors( vuelo.m0, vuelo.m1, k );
@@ -884,7 +886,14 @@ export function montar( raiz ) {
 		for ( const p of puntos ) {
 			v.copy( p.pos ).project( camara );
 			const detras = v.z > 1;
-			p.el.style.transform = `translate(${ ( ( v.x + 1 ) / 2 ) * w }px, ${ ( ( 1 - v.y ) / 2 ) * h }px)`;
+			// Píxeles enteros y solo si cambió: así la etiqueta no tiembla bajo el mouse.
+			const x = Math.round( ( ( v.x + 1 ) / 2 ) * w );
+			const y = Math.round( ( ( 1 - v.y ) / 2 ) * h );
+			if ( p.x !== x || p.y !== y ) {
+				p.x = x;
+				p.y = y;
+				p.el.style.transform = `translate(${ x }px, ${ y }px)`;
+			}
 			p.el.classList.toggle( 'oculto', detras || raiz.classList.contains( 'con-panel' ) );
 		}
 	} );

@@ -127,10 +127,10 @@
 	pointer-events: auto;
 	opacity: 0;
 	animation: esc-aparece 0.5s forwards;
-	transition: opacity 0.3s ease, scale 0.2s ease;
+	transition: opacity 0.3s ease, scale 0.12s ease, box-shadow 0.2s ease;
 }
-.pragui-escena__punto:hover,
-.pragui-escena__punto:focus-visible { scale: 1.06; }
+.pragui-escena__punto:hover { background: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3); }
+.pragui-escena__punto:active { scale: 1.12; }
 .pragui-escena__punto:focus-visible { outline: 3px solid #c8962e; outline-offset: 2px; }
 .pragui-escena__punto.oculto { opacity: 0 !important; pointer-events: none; }
 .pragui-escena__pulso {
