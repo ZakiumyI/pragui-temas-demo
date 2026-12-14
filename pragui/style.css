@@ -7,7 +7,7 @@ Description: Tema base de Pragui para pymes. Un solo tema con variaciones de est
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 0.3.1
+Version: 0.3.2
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: pragui
@@ -25,13 +25,16 @@ Text Domain: pragui
 .wp-site-blocks > footer { margin-block-start: 0; }
 
 .encabezado {
-	position: sticky;
-	top: 0;
-	z-index: 20;
 	background: var(--wp--preset--color--base);
 	border-bottom: 1px solid var(--wp--preset--color--borde);
 }
-.admin-bar .encabezado { top: var(--wp-admin--admin-bar--height, 32px); }
+/* El encabezado queda fijo arriba al bajar (sticky va en el <header>, que es el hijo directo de la página). */
+.wp-site-blocks > header:has(.encabezado) {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+}
+.admin-bar .wp-site-blocks > header:has(.encabezado) { top: var(--wp-admin--admin-bar--height, 32px); }
 
 /* ---------- Portada ---------- */
 .hero .hero-dato {

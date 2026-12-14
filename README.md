@@ -12,11 +12,13 @@ Moldes:
 | Café Andén | Pedir en el local | `?blueprint-url=…/blueprint.json` |
 | Nébula Ropa | Tienda por WhatsApp (WooCommerce) | `?blueprint-url=…/blueprint-tienda.json` |
 | Café Andén Premium | Pedir en el local, con portada 3D | `?blueprint-url=…/blueprint-cafe-premium.json` |
+| Trazo | Tienda premium: vitrina a pantalla completa con productos en 3D | `?blueprint-url=…/blueprint-vitrina.json` |
 
 Además del tema hay dos plugins propios en `plugins/`:
 
 - **pragui-whatsapp**: el cliente arma su pedido y al terminar lo envía por WhatsApp ya escrito. El pedido queda en WooCommerce → Pedidos como "En espera" y el stock queda reservado. Agrega "Preguntar por WhatsApp" en cada producto (con la talla y el color elegidos) y adapta el formulario de compra a Chile (sin código postal, con Región y Comuna). Se configura en WooCommerce → WhatsApp.
 - **pragui-escena** (plan premium): bloque "Escena 3D del local". El local en 3D, modelado por código con three.js: se recorre arrastrando, cambia de día a noche según la hora (con botón para cambiar), el reloj marca la hora real, pasa un tren por la ventana y tiene puntos que abren la carta, el horario y cómo llegar. El dueño edita los textos, la pizarra y los puntos desde el editor. Si el equipo no puede mostrar 3D, se ve la foto de portada. El código está en `src/escena.js`; para compilarlo: `cd plugins/pragui-escena && npm install && npm run build`.
+- **pragui-vitrina** (plan premium, requiere WooCommerce): bloque "Vitrina de productos". Cada producto destacado ocupa la pantalla completa; al elegir color cambia el fondo y la foto o el modelo 3D; se elige talla y se agrega al carrito sin salir de la portada. Los modelos 3D (.glb) se cargan solo cuando el producto se acerca a la pantalla. En cada producto, el recuadro "Vitrina" define el modelo 3D y los colores (`Color | fondo | texto | variante 3D | muestra`). Usa model-viewer de Google (licencia Apache 2.0, en `vendor/`).
 - **pragui-demos**: crea el contenido de las demos (productos, fotos, ajustes). No se instala en sitios de clientes.
 
 ## Verlo sin instalar nada
@@ -91,6 +93,10 @@ Guárdalas en JPG de unos 1200 px de ancho como máximo (menos de 250 KB cada un
 Los enlaces de Playground usan los `.zip`, no las carpetas. Después de cada cambio, corre `./empaquetar.sh` y sube los zip en el mismo commit; si no, Playground sigue mostrando la versión anterior. Esos mismos zip se suben en WordPress (Apariencia → Temas → Subir tema, y Plugins → Añadir nuevo → Subir plugin).
 
 Al cambiar patrones del tema, sube también el número de `Version:` en `pragui/style.css`: WordPress guarda en caché la lista de secciones y solo la vuelve a leer cuando cambia la versión.
+
+## Créditos de los modelos 3D de la demo Trazo
+
+De [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets): zapatilla "Materials Variants Shoe" de Shopify (CC BY 4.0, exige mencionar al autor, como hace la demo al pie de la portada); "Water Bottle" y "BoomBox" de Microsoft (CC0). Se optimizaron con gltf-transform (texturas WebP de 1024 px).
 
 ## Qué no va en este repo
 

@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pragui/vitrina",
+	"title": "Vitrina de productos (pantalla completa)",
+	"category": "woocommerce",
+	"icon": "products",
+	"description": "Cada producto destacado ocupa la pantalla completa, con modelo 3D si lo tiene, cambio de color que tiñe el fondo y compra directa.",
+	"keywords": [
+		"productos",
+		"3d",
+		"portada",
+		"tienda"
+	],
+	"textdomain": "pragui-vitrina",
+	"supports": {
+		"align": [
+			"full"
+		],
+		"html": false
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"origen": {
+			"type": "string",
+			"default": "destacados",
+			"enum": [
+				"destacados",
+				"elegidos"
+			]
+		},
+		"ids": {
+			"type": "string",
+			"default": ""
+		},
+		"maximo": {
+			"type": "number",
+			"default": 6
+		}
+	},
+	"editorScript": "file:./editor.js",
+	"style": "file:./vitrina.css",
+	"render": "file:./render.php",
+	"viewScriptModule": "file:./vitrina.js"
+}

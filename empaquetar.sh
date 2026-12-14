@@ -3,13 +3,15 @@
 #   pragui.zip           el tema
 #   pragui-whatsapp.zip  plugin de pedidos por WhatsApp
 #   pragui-demos.zip     contenido de las demos (solo para sitios de demostración)
+#   pragui-vitrina.zip   vitrina de productos a pantalla completa con 3D (plan premium)
 #   pragui-escena.zip    portada 3D del local (plan premium). Antes: cd plugins/pragui-escena && npm install && npm run build
 # Córrelo después de cada cambio y sube los zip en el mismo commit.
 set -euo pipefail
 cd "$(dirname "$0")"
-rm -f pragui.zip pragui-whatsapp.zip pragui-demos.zip pragui-escena.zip
+rm -f pragui.zip pragui-whatsapp.zip pragui-demos.zip pragui-escena.zip pragui-vitrina.zip
 zip -rq pragui.zip pragui -x '*.DS_Store'
 (cd plugins && zip -rq ../pragui-whatsapp.zip pragui-whatsapp -x '*.DS_Store')
 (cd plugins && zip -rq ../pragui-demos.zip pragui-demos -x '*.DS_Store')
 (cd plugins && zip -rq ../pragui-escena.zip pragui-escena -x '*.DS_Store' 'pragui-escena/node_modules/*' 'pragui-escena/package-lock.json')
-du -h pragui.zip pragui-whatsapp.zip pragui-demos.zip pragui-escena.zip
+(cd plugins && zip -rq ../pragui-vitrina.zip pragui-vitrina -x '*.DS_Store')
+du -h pragui.zip pragui-whatsapp.zip pragui-demos.zip pragui-escena.zip pragui-vitrina.zip

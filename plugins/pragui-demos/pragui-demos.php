@@ -15,9 +15,10 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/tienda.php';
 require_once __DIR__ . '/inc/cafe.php';
+require_once __DIR__ . '/inc/vitrina.php';
 
 /** Sube una foto de este plugin a la biblioteca de medios (una sola vez) y devuelve su ID. */
-function pragui_demo_foto( $ruta_relativa, $titulo = '' ) {
+function pragui_demo_foto( $ruta_relativa, $titulo = '', $carpeta = 'fotos' ) {
 	$existente = get_posts(
 		array(
 			'post_type'   => 'attachment',
@@ -30,7 +31,7 @@ function pragui_demo_foto( $ruta_relativa, $titulo = '' ) {
 	if ( $existente ) {
 		return (int) $existente[0];
 	}
-	$origen = __DIR__ . '/fotos/' . $ruta_relativa;
+	$origen = __DIR__ . '/' . $carpeta . '/' . $ruta_relativa;
 	if ( ! file_exists( $origen ) ) {
 		return 0;
 	}
