@@ -16,6 +16,7 @@ Moldes:
 | Valentina Soto, psicóloga | Agendar: web profesional con reserva de horas | `?blueprint-url=…/blueprint-psicologa.json` |
 | Carolina Méndez, corredora | Contactar: propiedades disponibles en lista y mapa, fichas con "Agendar una visita" y tasación | `?blueprint-url=…/blueprint-corredora.json` |
 | Carolina Méndez Premium | Además, recorrido 3D al atardecer por las propiedades disponibles | `?blueprint-url=…/blueprint-corredora-premium.json` |
+| Marcela Fuentes, información | Página de presentación de una corredora (persona ficticia): casas en venta y vendidas en tarjetas, fichas con visor de fotos, pasos, trayectoria y testimonios. Paleta Costa | `?blueprint-url=…/blueprint-informacion.json` |
 | Valentina Soto Premium | Agendar como película: la página es un recorrido por un paisaje 3D que se despeja, con la agenda al final del camino | `?blueprint-url=…/blueprint-psicologa-premium.json` |
 
 Además del tema hay dos plugins propios en `plugins/`:

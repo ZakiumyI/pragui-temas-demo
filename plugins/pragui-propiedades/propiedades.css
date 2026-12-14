@@ -195,3 +195,26 @@
 	.prop-tramo__info .prop-boton { min-height: 40px; padding: .55rem .8rem; font-size: .88rem; }
 }
 @media (prefers-reduced-motion: reduce) { .prop-tramo__panel, .prop-pin, .prop-tarjeta__foto img { transition: none !important; } }
+
+/* ---------- Tarjetas sin precio, vendidas y características ---------- */
+.prop-tarjeta__precio--consultar { font-size: 1rem; font-family: inherit; color: var(--pp-apagado); }
+.prop-etiqueta--vendida { background: #b3261e; color: #fff; }
+.prop-grilla--vendidas .prop-tarjeta__foto img { filter: saturate(.85); }
+.prop-caracteristicas { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0 0 1.2rem; }
+.prop-caracteristicas li { padding: .4rem .8rem; border-radius: 999px; background: var(--pp-suave); font-size: .9rem; }
+
+/* ---------- Galería y visor ---------- */
+.prop-galeria { position: relative; }
+.prop-galeria__foto { cursor: zoom-in; }
+.prop-galeria__todas { position: absolute; right: 1rem; bottom: 1rem; min-height: 40px; padding: .5rem .9rem; border: 0; border-radius: 999px; background: rgba(255,255,255,.92); color: #1a1a1a; font: inherit; font-weight: 600; font-size: .88rem; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.prop-visor { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0d1114; color: #fff; }
+.prop-visor[open] { display: grid; place-items: center; }
+.prop-visor::backdrop { background: rgba(0,0,0,.6); }
+.prop-visor img { max-width: min(92vw, 1400px); max-height: 84vh; object-fit: contain; border-radius: 6px; }
+.prop-visor button { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.prop-visor button:hover, .prop-visor button:focus-visible { background: rgba(255,255,255,.28); outline: none; }
+.prop-visor__cerrar { top: 1rem; right: 1rem; }
+.prop-visor__ant { left: 1rem; top: 50%; transform: translateY(-50%); }
+.prop-visor__sig { right: 1rem; top: 50%; transform: translateY(-50%); }
+.prop-visor__cuenta { position: absolute; top: 1.4rem; left: 1.4rem; margin: 0; font-size: .9rem; opacity: .8; }
+@media (max-width: 781px) { .prop-galeria__todas { right: 1.6rem; } .prop-visor__ant, .prop-visor__sig { top: auto; bottom: 1.2rem; transform: none; } }

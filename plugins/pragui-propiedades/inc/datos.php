@@ -70,6 +70,8 @@ function pragui_prop_datos( $id ) {
 		'tipo'        => $tipo,
 		'tipoTexto'   => PRAGUI_PROP_TIPOS[ $tipo ] ?? 'Propiedad',
 		'comuna'      => pragui_prop_meta( $id, 'comuna' ),
+		'sector'      => pragui_prop_meta( $id, 'sector' ),
+		'caracteristicas' => array_values( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) pragui_prop_meta( $id, 'caracteristicas' ) ) ) ) ),
 		'precio'      => (float) pragui_prop_meta( $id, 'precio_uf', 0 ),
 		'dormitorios' => (int) pragui_prop_meta( $id, 'dormitorios', 0 ),
 		'banos'       => (int) pragui_prop_meta( $id, 'banos', 0 ),
@@ -89,6 +91,7 @@ function pragui_prop_datos( $id ) {
 		$d['lng'] += ( ( ( $h >> 8 ) & 0xff ) / 255 - 0.5 ) * 0.0021;
 	}
 	$d['precioTexto'] = pragui_prop_uf( $d['precio'] );
+	$d['lugar']       = trim( ( $d['sector'] ? $d['sector'] . ', ' : '' ) . $d['comuna'], ', ' );
 	$d['resumen']     = pragui_prop_resumen( $d );
 	return $d;
 }
@@ -132,16 +135,20 @@ function pragui_prop_tarjeta( $d, $clase = '' ) {
 				<?php if ( $d['foto'] ) : ?>
 					<img src="<?php echo esc_url( $d['foto'] ); ?>" alt="" loading="lazy">
 				<?php endif; ?>
-				<?php if ( 'reservada' === $d['estado'] ) : ?>
+				<?php if ( 'vendida' === $d['estado'] ) : ?>
+					<em class="prop-etiqueta prop-etiqueta--vendida">Vendida<?php echo $d['diasVenta'] ? esc_html( ' en ' . $d['diasVenta'] . ' días' ) : ''; ?></em>
+				<?php elseif ( 'reservada' === $d['estado'] ) : ?>
 					<em class="prop-etiqueta prop-etiqueta--reservada">Reservada</em>
 				<?php elseif ( $d['etiqueta'] ) : ?>
 					<em class="prop-etiqueta"><?php echo esc_html( $d['etiqueta'] ); ?></em>
 				<?php endif; ?>
 			</div>
 			<div class="prop-tarjeta__info">
-				<p class="prop-tarjeta__precio"><?php echo esc_html( $d['precioTexto'] ); ?></p>
+				<?php if ( 'vendida' !== $d['estado'] ) : ?>
+					<p class="prop-tarjeta__precio<?php echo $d['precio'] ? '' : ' prop-tarjeta__precio--consultar'; ?>"><?php echo esc_html( $d['precioTexto'] ? $d['precioTexto'] : 'Precio a consultar' ); ?></p>
+				<?php endif; ?>
 				<h3 class="prop-tarjeta__titulo"><?php echo esc_html( $d['titulo'] ); ?></h3>
-				<p class="prop-tarjeta__datos"><?php echo esc_html( trim( $d['comuna'] . ' · ' . $d['resumen'], ' ·' ) ); ?></p>
+				<p class="prop-tarjeta__datos"><?php echo esc_html( trim( $d['lugar'] . ' · ' . $d['resumen'], ' ·' ) ); ?></p>
 			</div>
 		</a>
 	</article>

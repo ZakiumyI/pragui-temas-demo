@@ -18,6 +18,7 @@ require_once __DIR__ . '/inc/cafe.php';
 require_once __DIR__ . '/inc/vitrina.php';
 require_once __DIR__ . '/inc/psicologa.php';
 require_once __DIR__ . '/inc/corredora.php';
+require_once __DIR__ . '/inc/informacion.php';
 
 /** Sube una foto de este plugin a la biblioteca de medios (una sola vez) y devuelve su ID. */
 function pragui_demo_foto( $ruta_relativa, $titulo = '', $carpeta = 'fotos' ) {
@@ -59,6 +60,12 @@ function pragui_demo_foto( $ruta_relativa, $titulo = '', $carpeta = 'fotos' ) {
 }
 
 /** Crea o actualiza una página por su slug. */
+/** URL de una foto de demo (la importa a la biblioteca la primera vez). */
+function pragui_demo_url_foto( $ruta ) {
+	$id = pragui_demo_foto( basename( $ruta ), '', 'fotos/' . dirname( $ruta ) );
+	return $id ? wp_get_attachment_image_url( $id, 'large' ) : '';
+}
+
 function pragui_demo_pagina( $slug, $titulo, $contenido, $plantilla = 'lienzo', $orden = 0 ) {
 	$existente = get_page_by_path( $slug );
 	$datos     = array(

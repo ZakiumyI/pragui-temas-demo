@@ -7,7 +7,7 @@ Description: Tema base de Pragui para pymes. Un solo tema con variaciones de est
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 0.5.0
+Version: 0.6.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: pragui
@@ -460,3 +460,70 @@ body.pragui-vista-patron .pragui-demo { display: none; }
 html { scroll-padding-top: 5.5rem; }
 .psico-agenda .pragui-agenda { scroll-margin-top: 11rem; }
 .psico-sobre .foto-retrato img { aspect-ratio: 4 / 5; }
+
+/* ---------- Página de información (corredora / profesional) ---------- */
+.info-portada .info-desde { margin-top: var(--wp--preset--spacing--40, 2rem); padding-top: 1rem; border-top: 1px solid var(--wp--preset--color--borde); max-width: 26rem; color: var(--wp--preset--color--apagado); }
+.info-portada .info-desde strong { color: var(--wp--preset--color--contraste); }
+.info-retrato { position: relative; max-width: 30rem; margin-left: auto; }
+.info-retrato .wp-block-image { margin: 0; }
+.info-retrato .wp-block-image img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: var(--wp--custom--radio-foto, 18px); }
+.info-zonas {
+	position: absolute; left: -1.5rem; bottom: 1.5rem;
+	padding: 1rem 1.2rem; max-width: 15rem;
+	border-radius: 16px; background: var(--wp--preset--color--base);
+	box-shadow: 0 18px 40px -18px rgba(16, 42, 50, .45);
+}
+.info-zonas > p { margin: 0 0 .4rem; font-size: .8rem; color: var(--wp--preset--color--apagado); }
+.info-zonas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+.info-zonas li { font-weight: 600; padding-left: 1rem; position: relative; }
+.info-zonas li::before { content: ""; position: absolute; left: 0; top: .55em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--wp--preset--color--destaque); }
+@media (max-width: 781px) { .info-zonas { left: .8rem; bottom: .8rem; } .info-retrato { margin: 1rem auto 0; } }
+
+.info-cabeza { gap: .5rem 2rem; margin-bottom: var(--wp--preset--spacing--40, 2rem); }
+.info-cabeza h2 { margin: 0; }
+.info-cabeza p { margin: 0; max-width: 30rem; color: var(--wp--preset--color--apagado); }
+.info-propiedades .prop-grilla { margin-top: 0; }
+.info-propiedades .prop-mapa__tarjetas { grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.4rem; }
+.info-propiedades .prop-tarjeta__titulo { font-size: 1.15rem; }
+.info-propiedades .prop-tarjeta { background: var(--wp--preset--color--base); }
+.info-vendidas-titulo { margin-top: var(--wp--preset--spacing--60, 4rem); margin-bottom: .2rem; font-size: 1.6rem; }
+.info-propiedades .psico-intro { margin-bottom: 1.4rem; }
+.info-propiedades .prop-grilla--vendidas .prop-mapa__tarjetas { grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+
+/* Pasos en franja de color, unidos por una línea */
+.info-proceso h2 { color: inherit; }
+.info-proceso-intro { opacity: .85; max-width: 34rem; }
+.info-pasos { list-style: none; counter-reset: paso; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; margin: var(--wp--preset--spacing--50, 3rem) 0 0; padding: 0; position: relative; }
+.info-pasos::before { content: ""; position: absolute; left: 1.3rem; right: 1.3rem; top: 1.3rem; height: 1px; background: currentColor; opacity: .35; }
+.info-pasos li { counter-increment: paso; position: relative; padding-top: 3.6rem; opacity: .92; line-height: 1.5; }
+.info-pasos li::before { content: counter(paso); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--wp--preset--color--destaque); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.info-pasos strong { display: block; margin-bottom: .3rem; font-family: var(--pragui-titulos, inherit); font-size: 1.3rem; font-weight: 500; }
+@media (max-width: 900px) {
+	.info-pasos { grid-template-columns: 1fr; gap: 0; }
+	.info-pasos::before { left: 1.3rem; right: auto; top: 1rem; bottom: 1rem; width: 1px; height: auto; }
+	.info-pasos li { padding: 0 0 1.6rem 3.8rem; min-height: 2.6rem; }
+}
+
+/* Trayectoria */
+.info-trayectoria { position: relative; padding-left: 1.6rem; border-left: 2px solid var(--wp--preset--color--borde); }
+.info-trayectoria .hito { position: relative; padding-bottom: 1.6rem; }
+.info-trayectoria .hito::before { content: ""; position: absolute; left: calc(-1.6rem - 7px); top: .4rem; width: 12px; height: 12px; border-radius: 50%; background: var(--wp--preset--color--base); border: 2px solid var(--wp--preset--color--destaque); }
+.info-trayectoria .hito:last-child::before { background: var(--wp--preset--color--destaque); }
+.info-trayectoria .hito-anio { margin: 0; font-size: .85rem; font-weight: 700; color: var(--wp--preset--color--destaque); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.info-trayectoria h3 { margin: .15rem 0 .2rem; font-size: 1.3rem; }
+.info-trayectoria .hito p:last-child { margin: 0; color: var(--wp--preset--color--apagado); }
+
+/* Testimonios */
+.info-cita { margin: 0; padding: 0; border: 0; height: 100%; }
+.info-cita p { margin: 0; font-family: var(--pragui-titulos, inherit); font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.5; }
+.info-cita p::before { content: "“"; display: block; height: 2.2rem; font-size: 4rem; line-height: 1; color: var(--wp--preset--color--destaque); }
+.info-cita cite { display: block; margin-top: 1.2rem; font-style: normal; font-size: .95rem; color: var(--wp--preset--color--apagado); }
+.info-cita cite strong { color: var(--wp--preset--color--contraste); }
+
+/* Contacto */
+.info-contacto h2 { margin-top: 0; }
+.info-datos { display: grid; gap: 0; border-top: 1px solid var(--wp--preset--color--borde); }
+.info-datos p { display: grid; gap: .1rem; margin: 0; padding: 1rem 0; border-bottom: 1px solid var(--wp--preset--color--borde); font-size: 1.1rem; }
+.info-datos span { font-size: .82rem; color: var(--wp--preset--color--apagado); }
+.info-datos a { color: inherit; text-decoration: none; font-weight: 600; }
+.info-datos a:hover { text-decoration: underline; }

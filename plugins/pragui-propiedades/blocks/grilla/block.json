@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pragui/propiedades-grilla",
+	"title": "Propiedades: tarjetas",
+	"category": "widgets",
+	"icon": "grid-view",
+	"description": "Las propiedades en tarjetas con foto (sin mapa): las disponibles o las vendidas. Cada tarjeta lleva a su ficha.",
+	"textdomain": "pragui-propiedades",
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"attributes": {
+		"align": { "type": "string", "default": "wide" },
+		"estado": { "type": "string", "default": "disponibles", "enum": [ "disponibles", "vendidas" ] },
+		"maximo": { "type": "number", "default": 12 },
+		"vacio": { "type": "string", "default": "Por ahora no hay propiedades publicadas. Escríbeme y te aviso cuando llegue una." }
+	},
+	"editorScript": "file:../../editor.js",
+	"style": "pragui-propiedades",
+	"viewScriptModule": "pragui-propiedades",
+	"render": "file:./render.php"
+}

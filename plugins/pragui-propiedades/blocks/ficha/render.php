@@ -23,7 +23,7 @@ $config  = pragui_prop_config_js(
 		'fija'        => true,
 	)
 );
-$wa_texto = 'Hola, me interesa la propiedad «' . $d['titulo'] . '» (' . $d['precioTexto'] . '): ' . $d['enlace'];
+$wa_texto = 'Hola, me interesa la propiedad «' . $d['titulo'] . '»' . ( $d['precioTexto'] ? ' (' . $d['precioTexto'] . ')' : '' ) . ': ' . $d['enlace'];
 $wa       = $ajustes['whatsapp'] ? 'https://wa.me/' . preg_replace( '/\D/', '', $ajustes['whatsapp'] ) . '?text=' . rawurlencode( $wa_texto ) : '';
 $archivo  = get_post_type_archive_link( 'propiedad' );
 $datos    = array_filter(
@@ -34,6 +34,7 @@ $datos    = array_filter(
 		'Terreno'     => $d['m2Terreno'] ? $d['m2Terreno'] . ' m²' : '',
 		'Tipo'        => $d['tipoTexto'],
 		'Comuna'      => $d['comuna'],
+		'Sector'      => $d['sector'],
 	)
 );
 $otras = array_slice( array_filter( pragui_prop_lista(), fn( $o ) => $o['id'] !== $id ), 0, 3 );
@@ -44,13 +45,13 @@ $env   = get_block_wrapper_attributes( array( 'class' => 'prop-ficha' ) );
 	<header class="prop-ficha__cabeza">
 		<div>
 			<h1><?php echo esc_html( $d['titulo'] ); ?></h1>
-			<p><?php echo esc_html( trim( $d['comuna'] . ' · ' . $d['resumen'], ' ·' ) ); ?></p>
+			<p><?php echo esc_html( trim( $d['lugar'] . ' · ' . $d['resumen'], ' ·' ) ); ?></p>
 		</div>
 		<p class="prop-ficha__precio">
 			<?php if ( $vendida ) : ?>
 				<span class="prop-sello">Vendida<?php echo $d['diasVenta'] ? esc_html( ' en ' . $d['diasVenta'] . ' días' ) : ''; ?></span>
 			<?php else : ?>
-				<?php echo esc_html( $d['precioTexto'] ); ?>
+				<?php echo esc_html( $d['precioTexto'] ? $d['precioTexto'] : 'Precio a consultar' ); ?>
 				<?php if ( 'reservada' === $d['estado'] ) : ?><span class="prop-etiqueta prop-etiqueta--reservada">Reservada</span><?php endif; ?>
 			<?php endif; ?>
 		</p>
@@ -61,6 +62,9 @@ $env   = get_block_wrapper_attributes( array( 'class' => 'prop-ficha' ) );
 			<?php foreach ( $d['fotos'] as $i => $f ) : ?>
 				<a class="prop-galeria__foto" href="<?php echo esc_url( $f ); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url( $f ); ?>" alt="<?php echo esc_attr( sprintf( 'Foto %d de %s', $i + 1, $d['titulo'] ) ); ?>" <?php echo $i ? 'loading="lazy"' : ''; ?>></a>
 			<?php endforeach; ?>
+			<?php if ( count( $d['fotos'] ) > 3 ) : ?>
+				<button type="button" class="prop-galeria__todas">Ver las <?php echo count( $d['fotos'] ); ?> fotos</button>
+			<?php endif; ?>
 		</div>
 	<?php endif; ?>
 
@@ -71,6 +75,13 @@ $env   = get_block_wrapper_attributes( array( 'class' => 'prop-ficha' ) );
 					<div><dt><?php echo esc_html( $k ); ?></dt><dd><?php echo esc_html( $v ); ?></dd></div>
 				<?php endforeach; ?>
 			</dl>
+			<?php if ( $d['caracteristicas'] ) : ?>
+				<ul class="prop-caracteristicas">
+					<?php foreach ( $d['caracteristicas'] as $c ) : ?>
+						<li><?php echo esc_html( $c ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
 			<div class="prop-ficha__descripcion"><?php echo apply_filters( 'the_content', get_post_field( 'post_content', $id ) ); // phpcs:ignore ?></div>
 			<?php if ( $d['lat'] ) : ?>
 				<h2>Ubicación</h2>

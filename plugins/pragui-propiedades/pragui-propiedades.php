@@ -26,7 +26,7 @@ add_action(
 		wp_register_script_module( 'pragui-propiedades', plugins_url( 'build/propiedades.js', __FILE__ ), array(), $v );
 		wp_register_style( 'pragui-maplibre', plugins_url( 'build/maplibre-gl.css', __FILE__ ), array(), '5' );
 		wp_register_style( 'pragui-propiedades', plugins_url( 'propiedades.css', __FILE__ ), array( 'pragui-maplibre' ), filemtime( __DIR__ . '/propiedades.css' ) );
-		foreach ( array( 'mapa', 'ficha', 'tasacion', 'recorrido' ) as $b ) {
+		foreach ( array( 'mapa', 'grilla', 'ficha', 'tasacion', 'recorrido' ) as $b ) {
 			register_block_type( __DIR__ . '/blocks/' . $b );
 		}
 		// Ficha de cada propiedad: funciona con cualquier tema de bloques.

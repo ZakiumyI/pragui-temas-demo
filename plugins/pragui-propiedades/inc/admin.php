@@ -37,6 +37,7 @@ function pragui_prop_caja( $post ) {
 	$select( 'tipo', 'Tipo', PRAGUI_PROP_TIPOS, 'casa' );
 	$campo( 'precio_uf', 'Precio (UF)', 'number', 'step="1" min="0"' );
 	$campo( 'comuna', 'Comuna', 'text' );
+	$campo( 'sector', 'Sector o barrio (opcional)', 'text' );
 	$campo( 'dormitorios', 'Dormitorios', 'number', 'min="0"' );
 	$campo( 'banos', 'Baños', 'number', 'min="0"' );
 	$campo( 'm2', 'Superficie construida (m²)', 'number', 'step="0.1" min="0"' );
@@ -46,6 +47,7 @@ function pragui_prop_caja( $post ) {
 	$campo( 'lat', 'Latitud', 'number', 'step="any"' );
 	$campo( 'lng', 'Longitud', 'number', 'step="any"' );
 	echo '</div>';
+	printf( '<p><label for="pp-car"><strong>Características</strong> <span class="description">(una por línea: Casa esquina, Patio techado...)</span></label><br><textarea id="pp-car" name="pragui_prop[caracteristicas]" rows="4" class="widefat">%s</textarea></p>', esc_textarea( $m( 'caracteristicas' ) ) );
 	printf(
 		'<p><label><input type="checkbox" name="pragui_prop[exacta]" value="1" %s> Mostrar la ubicación exacta en el mapa</label><br><span class="description">Por defecto el mapa muestra un punto a unos 100 metros, para cuidar la privacidad de los dueños. Para ubicar la casa: en Google Maps, clic derecho sobre ella y copia los números (el primero es la latitud).</span></p>',
 		checked( $m( 'exacta' ), '1', false )
@@ -90,7 +92,7 @@ add_action(
 			return;
 		}
 		$v = isset( $_POST['pragui_prop'] ) ? wp_unslash( (array) $_POST['pragui_prop'] ) : array(); // phpcs:ignore
-		$textos = array( 'comuna', 'etiqueta' );
+		$textos = array( 'comuna', 'sector', 'etiqueta' );
 		foreach ( array( 'precio_uf', 'dormitorios', 'banos', 'm2', 'm2_terreno', 'dias_venta', 'lat', 'lng' ) as $k ) {
 			update_post_meta( $id, '_' . $k, '' === ( $v[ $k ] ?? '' ) ? '' : (float) str_replace( ',', '.', $v[ $k ] ) );
 		}
@@ -99,6 +101,7 @@ add_action(
 		}
 		update_post_meta( $id, '_estado', isset( PRAGUI_PROP_ESTADOS[ $v['estado'] ?? '' ] ) ? $v['estado'] : 'disponible' );
 		update_post_meta( $id, '_tipo', isset( PRAGUI_PROP_TIPOS[ $v['tipo'] ?? '' ] ) ? $v['tipo'] : 'casa' );
+		update_post_meta( $id, '_caracteristicas', sanitize_textarea_field( $v['caracteristicas'] ?? '' ) );
 		update_post_meta( $id, '_exacta', empty( $v['exacta'] ) ? '' : '1' );
 		update_post_meta( $id, '_galeria', implode( ',', array_filter( array_map( 'absint', explode( ',', $v['galeria'] ?? '' ) ) ) ) );
 	}

@@ -1,0 +1,92 @@
+{
+	"version": 3,
+	"title": "Costa",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Fondo",
+					"color": "#f4f6f5"
+				},
+				{
+					"slug": "contraste",
+					"name": "Texto",
+					"color": "#102a32"
+				},
+				{
+					"slug": "acento",
+					"name": "Acento",
+					"color": "#17414f"
+				},
+				{
+					"slug": "acento-texto",
+					"name": "Texto sobre acento",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "destaque",
+					"name": "Destaque",
+					"color": "#d9694f"
+				},
+				{
+					"slug": "suave",
+					"name": "Fondo suave",
+					"color": "#e5eeec"
+				},
+				{
+					"slug": "borde",
+					"name": "Borde",
+					"color": "#cddbd8"
+				},
+				{
+					"slug": "apagado",
+					"name": "Texto apagado",
+					"color": "#4f646a"
+				}
+			]
+		},
+		"custom": {
+			"radio": "999px",
+			"radio-foto": "22px",
+			"titulos-peso": "500",
+			"titulos-espaciado": "-0.015em"
+		}
+	},
+	"styles": {
+		"css": "body{--pragui-titulos:var(--wp--preset--font-family--newsreader)}",
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|newsreader",
+					"lineHeight": "1.06",
+					"fontWeight": "500"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "clamp(2.5rem, 5.2vw, 4.4rem)"
+				}
+			},
+			"button": {
+				"typography": {
+					"fontWeight": "600"
+				},
+				":hover": {
+					"color": {
+						"background": "#0f2f3a",
+						"text": "var:preset|color|acento-texto"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|newsreader",
+					"fontWeight": "500"
+				}
+			}
+		}
+	}
+}

@@ -26,6 +26,7 @@ const PRAGUI_ESTILOS = array(
 	'atardecer' => 'Atardecer',
 	'catastro' => 'Catastro',
 	'plaza'    => 'Plaza',
+	'costa'    => 'Costa',
 );
 
 /** Estilos que ofrece la barra de la demo (cada demo elige los suyos con la opción pragui_estilos_demo). */
@@ -67,6 +68,7 @@ add_action(
 			'pragui-tienda'    => 'Pragui: tienda',
 			'pragui-salud'     => 'Pragui: consulta y agenda',
 			'pragui-propiedades' => 'Pragui: corredora de propiedades',
+			'pragui-informacion' => 'Pragui: página de información',
 		);
 		foreach ( $categorias as $slug => $nombre ) {
 			register_block_pattern_category( $slug, array( 'label' => $nombre ) );

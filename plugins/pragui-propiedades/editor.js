@@ -23,6 +23,12 @@
 		el( SelectControl, { key: 'n', label: 'Nivel del título', value: a.nivel, options: [ { label: 'Título principal (H1)', value: 1 }, { label: 'Título de sección (H2)', value: 2 } ], onChange: ( v ) => set( { nivel: +v } ) } ),
 		el( ToggleControl, { key: 'v', label: 'Mostrar las vendidas en el mapa', checked: a.mostrarVendidas, onChange: ( v ) => set( { mostrarVendidas: v } ) } ),
 	] );
+	bloque( 'pragui/propiedades-grilla', ( a, set ) => [
+		nota( 'Las propiedades se agregan en el menú Propiedades.' ),
+		el( SelectControl, { key: 'e', label: 'Mostrar', value: a.estado, options: [ { label: 'Disponibles (y reservadas)', value: 'disponibles' }, { label: 'Vendidas', value: 'vendidas' } ], onChange: ( v ) => set( { estado: v } ) } ),
+		el( TextControl, { key: 'm', label: 'Máximo', type: 'number', value: a.maximo, onChange: ( v ) => set( { maximo: +v || 12 } ) } ),
+		campo( a, set, 'vacio', 'Texto si no hay propiedades', true ),
+	] );
 	bloque( 'pragui/tasacion', ( a, set ) => [ campo( a, set, 'titulo', 'Título' ), campo( a, set, 'bajada', 'Bajada', true ), campo( a, set, 'puntos', 'Qué incluye (uno por línea)', true ) ] );
 	bloque( 'pragui/propiedades-recorrido', ( a, set ) => [
 		nota( 'El recorrido 3D se ve en el sitio publicado: al bajar, la cámara vuela de propiedad en propiedad.' ),
