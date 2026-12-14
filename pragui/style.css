@@ -7,7 +7,7 @@ Description: Tema base de Pragui para pymes. Un solo tema con variaciones de est
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 0.4.0
+Version: 0.4.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: pragui
@@ -35,6 +35,13 @@ Text Domain: pragui
 	z-index: 20;
 }
 .admin-bar .wp-site-blocks > header:has(.encabezado) { top: var(--wp-admin--admin-bar--height, 32px); }
+/* En el celular la barra de administración se va con el scroll: el encabezado se pega arriba del todo. */
+@media (max-width: 600px) { .admin-bar .wp-site-blocks > header:has(.encabezado) { top: 0; } }
+/* Se esconde al bajar y vuelve al subir */
+.wp-site-blocks > header:has(.encabezado) { transition: transform 0.3s ease; }
+.wp-site-blocks > header.encabezado-oculto { transform: translateY(calc(-100% - var(--wp-admin--admin-bar--height, 0px))); }
+@media (max-width: 600px) { .wp-site-blocks > header.encabezado-oculto { transform: translateY(-100%); } }
+@media (prefers-reduced-motion: reduce) { .wp-site-blocks > header:has(.encabezado) { transition: none; } }
 
 /* ---------- Portada ---------- */
 .hero .hero-dato {
@@ -199,17 +206,43 @@ Text Domain: pragui
 	z-index: 40;
 	display: flex;
 	align-items: center;
+	gap: 0.5rem;
+	font: 600 0.85rem/1 system-ui, sans-serif;
+}
+.pragui-demo__boton {
+	width: 2.4rem;
+	height: 2.4rem;
+	padding: 0;
+	border: 2px solid rgba(255, 255, 255, 0.9);
+	border-radius: 50%;
+	background: #2f6fed;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+	cursor: pointer;
+	opacity: 0.85;
+	transition: opacity 0.2s, transform 0.2s;
+}
+.pragui-demo__boton:hover,
+.pragui-demo.abierta .pragui-demo__boton { opacity: 1; }
+.pragui-demo.abierta .pragui-demo__boton { transform: rotate(45deg); }
+.pragui-demo__boton span { display: block; width: 0.55rem; height: 0.55rem; margin: auto; border-radius: 50%; background: #fff; }
+.pragui-demo__boton:focus-visible { outline: 2px solid #2f6fed; outline-offset: 3px; }
+.pragui-demo__lista {
+	display: flex;
 	gap: 0.25rem;
 	padding: 0.35rem;
 	background: #0f2342;
 	border-radius: 999px;
-	font: 600 0.85rem/1 system-ui, sans-serif;
 	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
-.pragui-demo span { color: #b9c7da; padding: 0 0.5rem 0 0.6rem; }
+.pragui-demo__lista[hidden] { display: none; }
 .pragui-demo a { color: #fff; text-decoration: none; padding: 0.5rem 0.8rem; border-radius: 999px; }
 .pragui-demo a[aria-current="true"] { background: #ffc94d; color: #0f2342; }
-@media (max-width: 600px) { .pragui-demo span { display: none; } .pragui-demo { bottom: 5rem; } }
+@media (max-width: 600px) {
+	.pragui-demo { left: 0.75rem; bottom: 0.75rem; flex-direction: column-reverse; align-items: flex-start; }
+	.pragui-demo__lista { flex-direction: column; border-radius: 18px; }
+	.pragui-demo__boton { width: 2rem; height: 2rem; }
+	.pragui-demo a { padding: 0.5rem 0.65rem; }
+}
 
 /* ---------- Vista de una sola sección (para "Ver ejemplos") ---------- */
 body.pragui-vista-patron .wa-flotante,

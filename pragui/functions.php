@@ -135,7 +135,9 @@ add_action(
 		}
 		$estilos = pragui_estilos_demo();
 		$actual  = pragui_estilo_activo() ? pragui_estilo_activo() : 'clasico';
-		echo '<nav class="pragui-demo" aria-label="Estilos de la demo"><span>Estilo</span>';
+		// Un puntito azul que se abre al tocarlo, para no tapar el diseño.
+		echo '<div class="pragui-demo"><button type="button" class="pragui-demo__boton" aria-expanded="false" aria-controls="pragui-demo-estilos" aria-label="Cambiar el estilo de la demo"><span aria-hidden="true"></span></button>';
+		echo '<nav id="pragui-demo-estilos" class="pragui-demo__lista" aria-label="Estilos de la demo" hidden>';
 		foreach ( $estilos as $slug => $nombre ) {
 			printf(
 				'<a href="%s" aria-current="%s">%s</a>',
@@ -144,7 +146,56 @@ add_action(
 				esc_html( $nombre )
 			);
 		}
-		echo '</nav>';
+		echo '</nav></div>';
+		?>
+		<script>
+		( function () {
+			var caja = document.querySelector( '.pragui-demo' );
+			if ( ! caja ) return;
+			var boton = caja.querySelector( 'button' ), lista = caja.querySelector( 'nav' );
+			function poner( abierta ) {
+				lista.hidden = ! abierta;
+				boton.setAttribute( 'aria-expanded', String( abierta ) );
+				caja.classList.toggle( 'abierta', abierta );
+			}
+			boton.addEventListener( 'click', function () { poner( lista.hidden ); } );
+			document.addEventListener( 'click', function ( e ) { if ( ! caja.contains( e.target ) ) poner( false ); } );
+			document.addEventListener( 'keydown', function ( e ) { if ( e.key === 'Escape' ) poner( false ); } );
+		} )();
+		</script>
+		<?php
+	}
+);
+
+/**
+ * Encabezado: se esconde al bajar y vuelve a aparecer al subir (también al recorrerlo con el teclado).
+ */
+add_action(
+	'wp_footer',
+	function () {
+		?>
+		<script>
+		( function () {
+			var h = document.querySelector( '.wp-site-blocks > header' );
+			if ( ! h || ! h.querySelector( '.encabezado' ) ) return;
+			var y = window.scrollY, pedido = false;
+			window.addEventListener( 'scroll', function () {
+				if ( pedido ) return;
+				pedido = true;
+				requestAnimationFrame( function () {
+					var n = window.scrollY, d = n - y;
+					var menu = document.querySelector( '.wp-block-navigation__responsive-container.is-menu-open' );
+					if ( n < 90 || menu ) h.classList.remove( 'encabezado-oculto' );
+					else if ( d > 8 ) h.classList.add( 'encabezado-oculto' );
+					else if ( d < -8 ) h.classList.remove( 'encabezado-oculto' );
+					if ( Math.abs( d ) > 8 || n < 90 ) y = n;
+					pedido = false;
+				} );
+			}, { passive: true } );
+			h.addEventListener( 'focusin', function () { h.classList.remove( 'encabezado-oculto' ); } );
+		} )();
+		</script>
+		<?php
 	}
 );
 
