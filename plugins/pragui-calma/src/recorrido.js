@@ -52,10 +52,14 @@ export function montarRecorrido( raiz ) {
 		const p = recorrido > 0 ? Math.min( Math.max( -r.top / recorrido, 0 ), 1 ) : 0;
 		paisaje.setProgreso( p );
 		raiz.classList.toggle( 'en-pantalla', r.top < alto * 0.5 && r.bottom > alto * 0.5 );
+		// Primero se leen todas las posiciones y después se escriben los estilos (leer y escribir intercalado traba el scroll).
+		const rects = capitulos.map( ( c ) => c.getBoundingClientRect() );
 		let actual = 0;
-		capitulos.forEach( ( c, i ) => {
-			const rc = c.getBoundingClientRect();
+		rects.forEach( ( rc, i ) => {
 			if ( rc.top < alto * 0.55 ) actual = i;
+		} );
+		capitulos.forEach( ( c, i ) => {
+			const rc = rects[ i ];
 			if ( rc.bottom < -alto || rc.top > alto * 2 ) return;
 			const t = Math.min( Math.max( ( alto - rc.top ) / ( rc.height + alto ), 0 ), 1 );
 			if ( c.classList.contains( 'capitulo--niebla' ) ) niebla( c, t, i === 0 );
@@ -92,9 +96,14 @@ function visibilidad( t, a1, a2, b1, b2 ) {
 	return 1;
 }
 
+// En el celular no se usa desenfoque: es lo más caro de dibujar y traba el deslizamiento.
+const conDesenfoque = ! window.matchMedia( '(max-width: 781px), (pointer: coarse)' ).matches;
 function aplicar( el, v, sube ) {
+	const clave = Math.round( v * 100 ) + ( sube ? 's' : 'b' );
+	if ( el._pragui === clave ) return; // nada cambió: no se toca el estilo
+	el._pragui = clave;
 	el.style.opacity = v.toFixed( 3 );
-	el.style.filter = v > 0.99 ? 'none' : `blur(${ ( ( 1 - v ) * 14 ).toFixed( 1 ) }px)`;
+	if ( conDesenfoque ) el.style.filter = v > 0.99 ? 'none' : `blur(${ ( ( 1 - v ) * 14 ).toFixed( 1 ) }px)`;
 	el.style.transform = `translateY(${ ( ( 1 - v ) * ( sube ? -28 : 28 ) ).toFixed( 1 ) }px) scale(${ ( 0.96 + 0.04 * v ).toFixed( 3 ) })`;
 	el.style.visibility = v < 0.01 ? 'hidden' : 'visible';
 }

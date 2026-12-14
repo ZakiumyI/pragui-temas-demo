@@ -471,3 +471,17 @@
 	.pragui-recorrido.activo .capitulo--palabras .capitulo-panel > :not(ul):not(ol) { padding: 0 1.9rem 0 1rem; }
 }
 .pragui-recorrido.activo .capitulo--niebla.capitulo--llegada .capitulo-panel { top: 13vh; top: 13svh; }
+
+/* Celular: más corto y más liviano de dibujar */
+@media (max-width: 781px), (pointer: coarse) {
+	.pragui-recorrido.activo .capitulo--niebla { min-height: 150svh; }
+	.pragui-recorrido.activo .capitulo--palabras { min-height: 220svh; }
+	.pragui-recorrido.activo .capitulo:not(.capitulo--niebla):not(.capitulo--palabras):not(.capitulo--ancho) { min-height: 125svh; }
+	.pragui-recorrido .capitulo-panel,
+	.pragui-recorrido.activo .palabra-frase,
+	.pragui-recorrido__nombre { -webkit-backdrop-filter: none; backdrop-filter: none; }
+	.pragui-recorrido.activo .capitulo-panel { background: color-mix(in srgb, var(--pc-base, #fff) 90%, transparent); box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.4); }
+	.pragui-recorrido.activo .capitulo--niebla,
+	.pragui-recorrido.activo .capitulo--palabras { text-shadow: 0 0 8px var(--halo); }
+	.pragui-recorrido.activo .capitulo--niebla .capitulo-panel { will-change: opacity, transform; }
+}

@@ -117,8 +117,8 @@ export function crearPaisaje( raiz, lienzo, op = {} ) {
 	const largo = op.largo || 60;
 	const conCasa = !! op.casa;
 	const movil = window.matchMedia( '(max-width: 781px)' ).matches;
-	const renderer = new THREE.WebGLRenderer( { antialias: true } );
-	renderer.setPixelRatio( Math.min( window.devicePixelRatio, movil ? 1.25 : 1.75 ) );
+	const renderer = new THREE.WebGLRenderer( { antialias: ! movil, powerPreference: 'high-performance' } );
+	renderer.setPixelRatio( movil ? 1 : Math.min( window.devicePixelRatio, 1.75 ) );
 	lienzo.appendChild( renderer.domElement );
 	const escena = new THREE.Scene();
 	const camara = new THREE.PerspectiveCamera( 50, 1, 0.1, 700 );
@@ -172,7 +172,7 @@ export function crearPaisaje( raiz, lienzo, op = {} ) {
 
 	const zIni = 60;
 	const zFin = zCasa - 120;
-	const geo = new THREE.PlaneGeometry( 260, zIni - zFin, movil ? 110 : 190, Math.round( ( zIni - zFin ) / ( movil ? 2.6 : 1.4 ) ) ).rotateX( -Math.PI / 2 );
+	const geo = new THREE.PlaneGeometry( 260, zIni - zFin, movil ? 70 : 190, Math.round( ( zIni - zFin ) / ( movil ? 3.4 : 1.4 ) ) ).rotateX( -Math.PI / 2 );
 	geo.translate( 0, 0, ( zIni + zFin ) / 2 );
 	const pos = geo.attributes.position;
 	for ( let i = 0; i < pos.count; i++ ) pos.setY( i, altura( pos.getX( i ), pos.getZ( i ) ) );
@@ -197,7 +197,7 @@ export function crearPaisaje( raiz, lienzo, op = {} ) {
 	/* Bosque a los costados del sendero */
 	const rnd = azar( 11 );
 	const arboles = [];
-	const total = movil ? 600 : 1400;
+	const total = movil ? 260 : 1400;
 	for ( let k = 0; k < total * 4 && arboles.length < total; k++ ) {
 		const z = mezcla( zCasa - 60, zIni - 10, rnd() );
 		const x = ( rnd() - 0.5 ) * 170;
@@ -220,7 +220,7 @@ export function crearPaisaje( raiz, lienzo, op = {} ) {
 
 	/* Arbustos y piedras al borde del sendero: pasan cerca de la cámara y hacen sentir el avance */
 	const bordes = [];
-	for ( let z = zIni - 20; z > ( conCasa ? zCasa + 10 : -largo - 30 ); z -= movil ? 2.2 : 1.6 ) {
+	for ( let z = zIni - 20; z > ( conCasa ? zCasa + 10 : -largo - 30 ); z -= movil ? 3 : 1.6 ) {
 		for ( const lado of [ -1, 1 ] ) {
 			if ( rnd() < 0.35 ) continue;
 			const x = curva( z ) + lado * ( 2.2 + rnd() * 3.5 );
@@ -274,7 +274,7 @@ export function crearPaisaje( raiz, lienzo, op = {} ) {
 	/* Cielo */
 	const cenit = new THREE.Color();
 	const cielo = new THREE.Mesh(
-		new THREE.SphereGeometry( 550, 32, 16 ),
+		new THREE.SphereGeometry( 550, movil ? 20 : 32, movil ? 10 : 16 ),
 		new THREE.ShaderMaterial( {
 			vertexShader: CIELO_VERT,
 			fragmentShader: CIELO_FRAG,
@@ -327,8 +327,11 @@ export function crearPaisaje( raiz, lienzo, op = {} ) {
 	const mira = new THREE.Vector3();
 	const camFin = conCasa ? zCasa + 24 : -largo;
 
+	// En el celular la cámara sigue al dedo más de cerca (si no, se siente que arrastra).
+	const seguir = movil ? 0.22 : 0.1;
 	function dibujar( t ) {
-		actual += ( progreso - actual ) * 0.08;
+		actual += ( progreso - actual ) * seguir;
+		if ( Math.abs( progreso - actual ) < 0.00005 ) actual = progreso;
 		const p = actual;
 		const z = mezcla( 34, camFin, suave( Math.min( p * 1.02, 1 ) ) );
 		const subir = suave( escalon( 0.7, 1, p ) );
@@ -358,8 +361,17 @@ export function crearPaisaje( raiz, lienzo, op = {} ) {
 		renderer.render( escena, camara );
 	}
 
+	// Dibuja solo cuando hace falta: al moverse, o la niebla flotando lento (menos seguido en el celular).
+	let ultimo = -1;
+	let ultimoDibujo = 0;
 	renderer.setAnimationLoop( ( ahora ) => {
-		if ( visible && ! document.hidden ) dibujar( ahora / 1000 );
+		if ( ! visible || document.hidden ) return;
+		const moviendo = actual !== progreso || ultimo !== progreso;
+		const espera = movil ? 1000 / 12 : 1000 / 30;
+		if ( ! moviendo && ahora - ultimoDibujo < espera ) return;
+		ultimo = progreso;
+		ultimoDibujo = ahora;
+		dibujar( ahora / 1000 );
 	} );
 
 	return {
