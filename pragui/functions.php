@@ -27,6 +27,7 @@ const PRAGUI_ESTILOS = array(
 	'catastro' => 'Catastro',
 	'plaza'    => 'Plaza',
 	'costa'    => 'Costa',
+	'cosmos'   => 'Cosmos',
 );
 
 /** Estilos que ofrece la barra de la demo (cada demo elige los suyos con la opción pragui_estilos_demo). */

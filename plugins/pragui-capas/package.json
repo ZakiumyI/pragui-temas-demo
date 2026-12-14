@@ -1,0 +1,12 @@
+{
+	"name": "pragui-capas",
+	"private": true,
+	"description": "Bloque premium Capas: la página en capas a pantalla completa sobre un campo de partículas que cambia de forma en cada capa. Compila src/capas.js (con three.js) a build/capas.js.",
+	"scripts": {
+		"build": "esbuild src/capas.js --bundle --minify --format=esm --target=es2020 --outfile=build/capas.js"
+	},
+	"devDependencies": {
+		"esbuild": "^0.25.0",
+		"three": "^0.181.0"
+	}
+}

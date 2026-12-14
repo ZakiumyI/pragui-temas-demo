@@ -17,6 +17,7 @@ Moldes:
 | Carolina Méndez, corredora | Contactar: propiedades disponibles en lista y mapa, fichas con "Agendar una visita" y tasación | `?blueprint-url=…/blueprint-corredora.json` |
 | Carolina Méndez Premium | Además, recorrido 3D al atardecer por las propiedades disponibles | `?blueprint-url=…/blueprint-corredora-premium.json` |
 | Marcela Fuentes, información | Página de presentación de una corredora (persona ficticia): casas en venta y vendidas en tarjetas, fichas con visor de fotos, pasos, trayectoria y testimonios. Paleta Costa | `?blueprint-url=…/blueprint-informacion.json` |
+| Zakiumy (portafolio premium) | Información premium: la página en capas a pantalla completa sobre un campo de partículas que cambia de forma (galaxia, cúmulo, retícula, órbitas, planeta, estrellas), con luces que siguen el cursor. Plugin pragui-capas | `?blueprint-url=…/blueprint-informacion-premium.json` |
 | Valentina Soto Premium | Agendar como película: la página es un recorrido por un paisaje 3D que se despeja, con la agenda al final del camino | `?blueprint-url=…/blueprint-psicologa-premium.json` |
 
 Además del tema hay dos plugins propios en `plugins/`:
@@ -43,6 +44,7 @@ Además del tema hay dos plugins propios en `plugins/`:
     - `capitulo--palabras`: la lista del capítulo se convierte en palabras que aparecen una a una junto al camino; al tocar una se abre su frase (la parte en **negrita** es la palabra, el resto la frase).
     - Sin clase extra: tarjeta (`capitulo--derecha` la pone a la derecha, `capitulo--ancho` la hace ancha, como la agenda). Los capítulos se editan como bloques normales (patrón "Recorrido de la consulta"). Con "reducir movimiento" o sin 3D se ve como secciones normales.
   - Código en `src/` (three.js, shaders propios). Para compilar: `cd plugins/pragui-calma && npm install && npm run build`.
+- **pragui-capas** (plan premium para portafolios y páginas de presentación): bloque "Capas". Cada capa ocupa la pantalla y la siguiente sube por encima mientras la anterior se aleja. De fondo, un campo de partículas (three.js) cambia de forma con cada capa según su clase: `forma-galaxia`, `forma-cumulo`, `forma-reticula`, `forma-anillo`, `forma-esfera` o `forma-estrellas`. El cursor ilumina las partículas y las tarjetas (`capa-tarjeta`); los titulares con `capa-gigante` se encienden con un barrido de luz. Toma los colores de la paleta (con paletas claras invierte el fondo). Con movimiento reducido o sin WebGL se ve como secciones normales. Tipografía Big Shoulders Display (OFL) incluida.
 - **pragui-demos**: crea el contenido de las demos (productos, fotos, ajustes). No se instala en sitios de clientes.
 
 ## Verlo sin instalar nada

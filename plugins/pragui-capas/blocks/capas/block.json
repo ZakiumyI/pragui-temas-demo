@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pragui/capas",
+	"title": "Capas (página a pantalla completa con partículas)",
+	"category": "design",
+	"icon": "images-alt2",
+	"description": "La página en capas a pantalla completa: cada una sube por encima de la anterior y, de fondo, un campo de partículas cambia de forma (galaxia, cúmulo, retícula, órbitas, planeta, estrellas). Cada capa es un grupo con la clase \"capa\"; la forma se elige con la clase \"forma-galaxia\", \"forma-cumulo\", etc.",
+	"keywords": [ "capas", "portafolio", "partículas", "pantalla completa", "luces", "3d" ],
+	"textdomain": "pragui-capas",
+	"supports": { "html": false, "multiple": false, "align": [ "full" ] },
+	"attributes": {
+		"align": { "type": "string", "default": "full" }
+	},
+	"style": "pragui-capas",
+	"viewScriptModule": "pragui-capas",
+	"render": "file:./render.php"
+}

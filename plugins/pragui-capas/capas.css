@@ -1,0 +1,459 @@
+/* ==========================================================================
+   Pragui · Capas
+   La página en capas a pantalla completa sobre un campo de partículas.
+   Colores: --capas-fondo, --capas-texto y tres luces (--capas-luz1/2/3) que el script
+   calcula desde la paleta del sitio. Valores de respaldo para antes de que cargue.
+   ========================================================================== */
+
+@font-face {
+	font-family: "Big Shoulders Display";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url(fonts/big-shoulders-display-latin-wght-normal.woff2) format("woff2-variations");
+}
+
+.pragui-capas {
+	--capas-fondo: #07060d;
+	--capas-texto: #ece9f5;
+	--capas-luz1: #9d8bff;
+	--capas-luz2: #ff5470;
+	--capas-luz3: #45e0cf;
+	--capas-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+	position: relative;
+	isolation: isolate;
+	margin-block: 0 !important;
+	background: var(--capas-fondo);
+	color: var(--capas-texto);
+}
+.pragui-capas a:not(.wp-element-button) { color: inherit; }
+
+/* ---------- Fondo: lienzo de partículas, viñeta y grano ---------- */
+.pragui-capas__fondo { display: none; }
+.pragui-capas.activo .pragui-capas__fondo {
+	display: block;
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100lvh;
+	margin-bottom: -100vh;
+	margin-bottom: -100lvh;
+	z-index: 0;
+	pointer-events: none;
+}
+.pragui-capas__lienzo { display: block; width: 100%; height: 100%; }
+.pragui-capas__velo {
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(120% 90% at 50% 45%, transparent 55%, color-mix(in srgb, var(--capas-fondo) 85%, transparent) 100%);
+}
+.pragui-capas__velo::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	opacity: .05;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Capas ---------- */
+.pragui-capas__capas { position: relative; z-index: 1; }
+.pragui-capas .capa {
+	position: relative;
+	box-sizing: border-box;
+	min-height: 100vh;
+	min-height: 100svh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: clamp(6rem, 12vh, 8rem) clamp(1.25rem, 6vw, 5rem) clamp(3rem, 8vh, 5rem);
+	margin-block: 0 !important;
+}
+.pragui-capas.activo .capa {
+	position: sticky;
+	top: 0;
+	transform-origin: 50% 0;
+	will-change: transform, opacity;
+}
+.pragui-capas .capa > * { position: relative; z-index: 1; }
+
+/* El borde de cada capa que llega es una línea de luz, con una sombra que tapa lo que queda atrás */
+.pragui-capas.activo .capa + .capa::before {
+	content: "";
+	position: absolute;
+	z-index: 2;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, var(--capas-luz2) 20%, #fff 50%, var(--capas-luz1) 80%, transparent);
+	box-shadow: 0 0 18px 2px color-mix(in srgb, var(--capas-luz1) 60%, transparent), 0 0 60px 6px color-mix(in srgb, var(--capas-luz2) 25%, transparent);
+	opacity: .85;
+}
+.pragui-capas.activo .capa + .capa::after {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 38vh;
+	background: linear-gradient(to bottom, color-mix(in srgb, var(--capas-fondo) 92%, transparent), transparent);
+	pointer-events: none;
+}
+
+/* Cajas de texto: anchas o a un lado */
+.pragui-capas .capa--izquierda > *,
+.pragui-capas .capa--derecha > * { max-width: min(38rem, 100%) !important; }
+.pragui-capas .capa--izquierda > * { margin-left: 0 !important; margin-right: auto !important; }
+.pragui-capas .capa--derecha > * { margin-left: auto !important; margin-right: 0 !important; }
+.pragui-capas .capa--centro { text-align: center; align-items: center; }
+.pragui-capas .capa--centro > * { margin-left: auto !important; margin-right: auto !important; }
+.pragui-capas .capa--centro .wp-block-buttons { justify-content: center; }
+
+/* ---------- Tipografía ---------- */
+.pragui-capas :is(h1, h2, h3) { font-family: var(--capas-display); color: inherit; letter-spacing: 0; }
+.pragui-capas h2 {
+	font-size: clamp(2.8rem, 7vw, 6.2rem);
+	line-height: .92;
+	font-weight: 800;
+	margin-block: 0 .35em;
+}
+.pragui-capas h3 { font-size: 1.6rem; line-height: 1.05; font-weight: 700; margin: 0 0 .35rem; }
+.pragui-capas .capa p { color: color-mix(in srgb, var(--capas-texto) 82%, transparent); max-width: 36rem; }
+.pragui-capas .capa p.has-large-font-size { color: var(--capas-texto); line-height: 1.45; }
+.pragui-capas .capa--centro p { margin-inline: auto; }
+
+/* Titular gigante: se enciende con un barrido de luz y gana peso */
+.pragui-capas .capa-gigante {
+	font-family: var(--capas-display);
+	font-size: clamp(4.6rem, 19vw, 17rem);
+	line-height: .8;
+	font-weight: 200;
+	margin-block: .05em .12em;
+	color: transparent;
+	background:
+		linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, .95) 49%, transparent 60%) 120% 0 / 260% 100% no-repeat,
+		linear-gradient(90deg, var(--capas-luz2), var(--capas-texto) 28%, var(--capas-texto) 72%, var(--capas-luz1));
+	-webkit-background-clip: text;
+	background-clip: text;
+	filter: drop-shadow(0 0 28px color-mix(in srgb, var(--capas-luz1) 35%, transparent));
+	transition: font-weight 1.6s cubic-bezier(.2, .7, .2, 1), letter-spacing 1.6s cubic-bezier(.2, .7, .2, 1);
+	letter-spacing: .08em;
+	max-width: none !important;
+}
+.pragui-capas .capa.encendida .capa-gigante {
+	font-weight: 900;
+	letter-spacing: -.01em;
+	animation: capas-barrido 2.2s .15s cubic-bezier(.3, .6, .2, 1) both;
+}
+@keyframes capas-barrido {
+	from { background-position: 120% 0, 0 0; }
+	to { background-position: -40% 0, 0 0; }
+}
+
+/* Frases que aparecen al llegar */
+.pragui-capas.activo .capa > :not(.capa-gigante) {
+	opacity: 0;
+	transform: translate3d(0, 1.6rem, 0);
+	transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1);
+}
+.pragui-capas.activo .capa.encendida > :not(.capa-gigante) { opacity: 1; transform: none; }
+.pragui-capas.activo .capa.encendida > :nth-child(2) { transition-delay: .12s; }
+.pragui-capas.activo .capa.encendida > :nth-child(3) { transition-delay: .24s; }
+.pragui-capas.activo .capa.encendida > :nth-child(4) { transition-delay: .36s; }
+.pragui-capas.activo .capa.encendida > :nth-child(n+5) { transition-delay: .48s; }
+
+/* Línea pequeña de datos (coordenadas, estado) */
+.pragui-capas .capa-dato {
+	font-size: .82rem !important;
+	letter-spacing: .06em;
+	color: color-mix(in srgb, var(--capas-texto) 60%, transparent) !important;
+	margin: 0 0 1rem;
+}
+.pragui-capas .capa-dato strong { color: var(--capas-luz2); font-weight: 600; }
+
+/* Botones con luz */
+.pragui-capas .wp-block-button__link {
+	background: var(--capas-texto);
+	color: var(--capas-fondo);
+	border: 0;
+	border-radius: 999px;
+	box-shadow: 0 0 0 0 transparent;
+	transition: box-shadow .35s ease, transform .35s ease;
+}
+.pragui-capas .wp-block-button__link:hover,
+.pragui-capas .wp-block-button__link:focus-visible {
+	box-shadow: 0 0 28px 2px color-mix(in srgb, var(--capas-luz1) 55%, transparent);
+	transform: translateY(-1px);
+}
+.pragui-capas .is-style-outline .wp-block-button__link {
+	background: transparent;
+	color: var(--capas-texto);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--capas-texto) 40%, transparent);
+}
+.pragui-capas .is-style-outline .wp-block-button__link:hover { box-shadow: inset 0 0 0 1px var(--capas-luz1), 0 0 24px color-mix(in srgb, var(--capas-luz1) 40%, transparent); }
+.pragui-capas :focus-visible { outline: 2px solid var(--capas-luz1); outline-offset: 3px; }
+
+/* Portada: visor de telescopio en las esquinas */
+.pragui-capas .capa--portada::after {
+	content: "";
+	position: absolute;
+	inset: clamp(4.5rem, 10vh, 6rem) clamp(.8rem, 3vw, 2rem) clamp(1rem, 4vh, 2rem);
+	pointer-events: none;
+	--l: 22px;
+	--c: color-mix(in srgb, var(--capas-texto) 45%, transparent);
+	background:
+		linear-gradient(var(--c), var(--c)) 0 0 / var(--l) 1px, linear-gradient(var(--c), var(--c)) 0 0 / 1px var(--l),
+		linear-gradient(var(--c), var(--c)) 100% 0 / var(--l) 1px, linear-gradient(var(--c), var(--c)) 100% 0 / 1px var(--l),
+		linear-gradient(var(--c), var(--c)) 0 100% / var(--l) 1px, linear-gradient(var(--c), var(--c)) 0 100% / 1px var(--l),
+		linear-gradient(var(--c), var(--c)) 100% 100% / var(--l) 1px, linear-gradient(var(--c), var(--c)) 100% 100% / 1px var(--l);
+	background-repeat: no-repeat;
+}
+.pragui-capas .capa-bajar {
+	position: absolute !important;
+	left: 50%;
+	bottom: clamp(1.6rem, 6vh, 3rem);
+	transform: translateX(-50%) !important;
+	margin: 0 !important;
+	font-size: .8rem !important;
+	letter-spacing: .08em;
+	color: color-mix(in srgb, var(--capas-texto) 55%, transparent) !important;
+}
+.pragui-capas .capa-bajar::after {
+	content: "";
+	display: block;
+	width: 1px;
+	height: 2.6rem;
+	margin: .6rem auto 0;
+	background: linear-gradient(var(--capas-texto), transparent);
+	animation: capas-bajar 2.4s ease-in-out infinite;
+	transform-origin: top;
+}
+@keyframes capas-bajar { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* Retrato con luces de color a los lados (opcional) */
+.pragui-capas .capa-retrato { position: relative; margin-block: 0; }
+.pragui-capas .capa-retrato img {
+	display: block;
+	width: 100%;
+	height: auto;
+	-webkit-mask-image: radial-gradient(75% 70% at 50% 42%, #000 55%, transparent 100%);
+	mask-image: radial-gradient(75% 70% at 50% 42%, #000 55%, transparent 100%);
+	filter: contrast(1.08) saturate(.9);
+}
+.pragui-capas .capa-retrato::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, var(--capas-luz2), transparent 38%, transparent 62%, var(--capas-luz1));
+	mix-blend-mode: soft-light;
+	-webkit-mask-image: radial-gradient(75% 70% at 50% 42%, #000 55%, transparent 100%);
+	mask-image: radial-gradient(75% 70% at 50% 42%, #000 55%, transparent 100%);
+	pointer-events: none;
+}
+
+/* ---------- Tarjetas que se iluminan con el cursor ---------- */
+.pragui-capas .capa-rejilla {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+	gap: 1rem;
+	max-width: min(72rem, 100%) !important;
+	margin-top: clamp(1rem, 3vh, 2rem) !important;
+}
+.pragui-capas .capa-tarjeta {
+	--mx: 50%;
+	--my: -40%;
+	position: relative;
+	overflow: hidden;
+	margin: 0 !important;
+	padding: 1.25rem 1.3rem 1.2rem;
+	border-radius: 16px;
+	background: color-mix(in srgb, var(--capas-fondo) 72%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--capas-texto) 12%, transparent);
+	transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+}
+.pragui-capas .capa-tarjeta::before,
+.pragui-capas .capa-tarjeta::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity .35s ease;
+}
+.pragui-capas .capa-tarjeta::before {
+	background: radial-gradient(22rem circle at var(--mx) var(--my), color-mix(in srgb, var(--capas-luz1) 22%, transparent), transparent 60%);
+}
+.pragui-capas .capa-tarjeta::after {
+	padding: 1px;
+	background: radial-gradient(14rem circle at var(--mx) var(--my), var(--capas-luz1), color-mix(in srgb, var(--capas-luz2) 60%, transparent) 40%, transparent 70%);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.pragui-capas .capa-tarjeta:hover { transform: translateY(-2px); }
+.pragui-capas .capa-tarjeta:hover::before,
+.pragui-capas .capa-tarjeta:hover::after { opacity: 1; }
+.pragui-capas .capa-tarjeta > * { position: relative; z-index: 1; }
+.pragui-capas .capa-tarjeta p { margin: 0 0 .5rem; font-size: .95rem; line-height: 1.5; }
+.pragui-capas .capa-tarjeta p:last-child { margin-bottom: 0; }
+.pragui-capas .capa-tarjeta a { text-decoration: none; }
+.pragui-capas .capa-tarjeta a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.pragui-capas .capa-tarjeta h3 a:hover { text-decoration: underline; text-underline-offset: .15em; }
+
+/* Estado de un proyecto: un punto de color */
+.pragui-capas .capa-estado {
+	display: inline-flex;
+	align-items: center;
+	gap: .45rem;
+	font-size: .78rem !important;
+	letter-spacing: .04em;
+	color: color-mix(in srgb, var(--capas-texto) 65%, transparent) !important;
+}
+.pragui-capas .capa-estado::before {
+	content: "";
+	width: .5rem;
+	height: .5rem;
+	border-radius: 50%;
+	background: var(--capas-luz3);
+	box-shadow: 0 0 10px var(--capas-luz3);
+}
+.pragui-capas .capa-estado.listo::before { background: var(--capas-luz1); box-shadow: 0 0 10px var(--capas-luz1); }
+
+/* ---------- Habilidades por brillo (como la magnitud de una estrella) ---------- */
+.pragui-capas .capa-brillos {
+	list-style: none;
+	padding: 0 !important;
+	margin: clamp(1rem, 3vh, 2rem) 0 0 !important;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+	gap: .3rem 2rem;
+	max-width: min(64rem, 100%) !important;
+}
+.pragui-capas .capa-brillos li {
+	position: relative;
+	padding: .7rem 0 .7rem 2.2rem;
+	border-bottom: 1px solid color-mix(in srgb, var(--capas-texto) 12%, transparent);
+	line-height: 1.35;
+	font-size: .95rem;
+	color: color-mix(in srgb, var(--capas-texto) 70%, transparent);
+}
+.pragui-capas .capa-brillos li strong { display: block; font-size: 1.1rem; color: var(--capas-texto); font-weight: 600; }
+.pragui-capas .capa-brillos li::before {
+	content: "";
+	position: absolute;
+	left: .45rem;
+	top: 1.05rem;
+	width: .5rem;
+	height: .5rem;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0 6px 1px var(--capas-luz3);
+	opacity: .55;
+}
+.pragui-capas .capa-brillos li.mag-1::before { width: .8rem; height: .8rem; left: .3rem; top: .9rem; opacity: 1; box-shadow: 0 0 10px 3px var(--capas-luz1), 0 0 26px 8px color-mix(in srgb, var(--capas-luz1) 45%, transparent); }
+.pragui-capas .capa-brillos li.mag-2::before { width: .62rem; height: .62rem; left: .39rem; top: .99rem; opacity: .9; box-shadow: 0 0 8px 2px var(--capas-luz2), 0 0 18px 4px color-mix(in srgb, var(--capas-luz2) 35%, transparent); }
+.pragui-capas .capa-leyenda { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .82rem !important; }
+.pragui-capas .capa-leyenda span { white-space: nowrap; }
+
+/* ---------- Índice al costado y contador ---------- */
+.pragui-capas__indice {
+	position: fixed;
+	z-index: 20;
+	right: clamp(.6rem, 2vw, 1.6rem);
+	top: 50%;
+	transform: translateY(-50%);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .4s ease, visibility .4s;
+}
+.pragui-capas.en-vista .pragui-capas__indice { opacity: 1; visibility: visible; }
+.pragui-capas__indice ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+.pragui-capas__indice a {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-direction: row-reverse;
+	gap: .7rem;
+	min-height: 32px;
+	text-decoration: none;
+	color: var(--capas-texto);
+	font-size: .82rem;
+}
+.pragui-capas__punto {
+	flex: none;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--capas-texto) 40%, transparent);
+	transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
+}
+.pragui-capas__nombre { opacity: 0; transform: translateX(6px); transition: opacity .25s ease, transform .25s ease; white-space: nowrap; }
+.pragui-capas__indice a:hover .pragui-capas__nombre,
+.pragui-capas__indice a:focus-visible .pragui-capas__nombre { opacity: 1; transform: none; }
+.pragui-capas__indice a.activo .pragui-capas__punto { background: #fff; transform: scale(1.5); box-shadow: 0 0 12px 2px var(--capas-luz1); }
+.pragui-capas__contador {
+	position: fixed;
+	right: clamp(.6rem, 2vw, 1.6rem);
+	bottom: clamp(1rem, 3vh, 1.8rem);
+	margin: 0;
+	font-family: var(--capas-display);
+	font-weight: 700;
+	font-size: 1.05rem;
+	letter-spacing: .08em;
+	color: color-mix(in srgb, var(--capas-texto) 70%, transparent);
+	font-variant-numeric: tabular-nums;
+}
+.pragui-capas__contador { z-index: 20; opacity: 0; transition: opacity .4s ease; }
+.pragui-capas.en-vista .pragui-capas__contador { opacity: 1; }
+
+/* Luz que sigue al cursor */
+.pragui-capas__foco {
+	position: fixed;
+	z-index: 0;
+	left: 0;
+	top: 0;
+	width: 46rem;
+	height: 46rem;
+	margin: -23rem 0 0 -23rem;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, color-mix(in srgb, var(--capas-luz1) 14%, transparent), transparent);
+	pointer-events: none;
+	mix-blend-mode: screen;
+	opacity: 0;
+	transition: opacity .6s ease;
+	transform: translate3d(-100vw, 0, 0);
+}
+.pragui-capas.activo.en-vista:not(.tactil) .pragui-capas__foco { opacity: 1; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 781px) {
+	.pragui-capas .capa { padding: 5.5rem 1.25rem 3.5rem; justify-content: center; }
+	.pragui-capas .capa-gigante { font-size: clamp(4rem, 24vw, 8rem); }
+	.pragui-capas__indice { right: .35rem; }
+	.pragui-capas__indice .pragui-capas__nombre { display: none; }
+	.pragui-capas__indice a { min-height: 26px; }
+	.pragui-capas__contador { display: none; }
+	.pragui-capas .capa-tarjeta { padding: 1rem 1.1rem; }
+	.pragui-capas .capa-rejilla { gap: .6rem; }
+	.pragui-capas .capa-tarjeta p { font-size: .9rem; }
+	.pragui-capas .capa--portada::after { inset: 4.6rem .7rem 1rem; }
+}
+
+/* ---------- Sin partículas (movimiento reducido o sin WebGL): secciones normales con un cielo de fondo ---------- */
+.pragui-capas.estatico {
+	background:
+		radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 72% 30%, #fff, transparent),
+		radial-gradient(1.5px 1.5px at 40% 70%, #fff, transparent), radial-gradient(1px 1px at 88% 82%, #fff, transparent),
+		radial-gradient(60% 40% at 70% 20%, color-mix(in srgb, var(--capas-luz1) 18%, transparent), transparent),
+		radial-gradient(50% 40% at 20% 80%, color-mix(in srgb, var(--capas-luz2) 12%, transparent), transparent),
+		var(--capas-fondo);
+}
+.pragui-capas.estatico .capa { min-height: auto; padding-block: clamp(4rem, 10vh, 7rem); }
+.pragui-capas.estatico .capa--portada { min-height: 100svh; }
+.pragui-capas.estatico .capa-gigante { font-weight: 900; letter-spacing: -.01em; }
+
+/* ---------- Editor ---------- */
+.pragui-capas.en-editor .capa { min-height: 60vh; border-bottom: 1px dashed color-mix(in srgb, var(--capas-texto) 25%, transparent); }
+.pragui-capas.en-editor .capa-gigante { font-weight: 900; letter-spacing: -.01em; }
