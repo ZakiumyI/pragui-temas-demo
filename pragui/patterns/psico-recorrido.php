@@ -21,14 +21,14 @@ $motivos = array(
 	array( 'Autoestima.', 'La voz interna que exige demasiado o que nunca queda conforme.' ),
 );
 $pasos   = array(
-	array( 'Reservas tu hora.', 'Al final de este camino eliges el día y la hora, presencial u online.' ),
-	array( 'Primera sesión.', 'Nos conocemos, me cuentas qué te trae y te explico cómo trabajo.' ),
-	array( 'Acordamos cómo seguir.', 'Definimos juntos la frecuencia, habitualmente semanal, y qué te gustaría lograr.' ),
+	array( 'Reservas tu hora', 'al final de este camino.' ),
+	array( 'Primera sesión:', 'nos conocemos y me cuentas qué te trae.' ),
+	array( 'Acordamos cómo seguir,', 'a tu ritmo.' ),
 );
 ?>
 <!-- wp:pragui/recorrido -->
-<!-- wp:group {"className":"capitulo capitulo--portada","layout":{"type":"default"}} -->
-<div class="wp-block-group capitulo capitulo--portada"><!-- wp:group {"className":"capitulo-panel","layout":{"type":"default"}} -->
+<!-- wp:group {"className":"capitulo capitulo--portada capitulo--niebla","layout":{"type":"default"}} -->
+<div class="wp-block-group capitulo capitulo--portada capitulo--niebla"><!-- wp:group {"className":"capitulo-panel","layout":{"type":"default"}} -->
 <div class="wp-block-group capitulo-panel"><!-- wp:paragraph {"className":"hero-dato"} -->
 <p class="hero-dato">Valentina Soto, psicóloga clínica de adultos</p>
 <!-- /wp:paragraph -->
@@ -47,8 +47,8 @@ $pasos   = array(
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"anchor":"sobre-mi","className":"capitulo","layout":{"type":"default"}} -->
-<div id="sobre-mi" class="wp-block-group capitulo"><!-- wp:group {"className":"capitulo-panel","layout":{"type":"default"}} -->
+<!-- wp:group {"anchor":"sobre-mi","className":"capitulo capitulo--niebla","layout":{"type":"default"}} -->
+<div id="sobre-mi" class="wp-block-group capitulo capitulo--niebla"><!-- wp:group {"className":"capitulo-panel","layout":{"type":"default"}} -->
 <div class="wp-block-group capitulo-panel"><!-- wp:image {"sizeSlug":"large","linkDestination":"none","className":"capitulo-foto"} -->
 <figure class="wp-block-image size-large capitulo-foto"><img src="<?php echo pragui_img( 'psicologa.webp' ); ?>" alt="Valentina Soto en su consulta"/></figure>
 <!-- /wp:image -->
@@ -58,11 +58,7 @@ $pasos   = array(
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Soy Valentina Soto, psicóloga clínica. Hace diez años acompaño a adultos en terapia individual, desde un enfoque integrativo que mira tanto lo que te pasa hoy como tu historia.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Me importa que la terapia sea un lugar donde puedas decir las cosas como son, sin sentirte juzgada o juzgado.</p>
+<p>Hace diez años acompaño a adultos en terapia. Me importa que sea un lugar donde puedas decir las cosas como son, sin sentirte juzgada o juzgado.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"className":"credenciales"} -->
@@ -77,14 +73,14 @@ $pasos   = array(
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"anchor":"atencion","className":"capitulo capitulo--derecha","layout":{"type":"default"}} -->
-<div id="atencion" class="wp-block-group capitulo capitulo--derecha"><!-- wp:group {"className":"capitulo-panel","layout":{"type":"default"}} -->
+<!-- wp:group {"anchor":"atencion","className":"capitulo capitulo--palabras","layout":{"type":"default"}} -->
+<div id="atencion" class="wp-block-group capitulo capitulo--palabras"><!-- wp:group {"className":"capitulo-panel","layout":{"type":"default"}} -->
 <div class="wp-block-group capitulo-panel"><!-- wp:heading -->
 <h2 class="wp-block-heading">En qué te puedo acompañar</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>No necesitas tener claro qué te pasa para pedir hora. Estos son algunos motivos frecuentes de consulta:</p>
+<p>No necesitas tener claro qué te pasa para pedir hora. Toca una palabra para saber más.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list -->
@@ -95,8 +91,8 @@ $pasos   = array(
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"anchor":"como-trabajo","className":"capitulo","layout":{"type":"default"}} -->
-<div id="como-trabajo" class="wp-block-group capitulo"><!-- wp:group {"className":"capitulo-panel","layout":{"type":"default"}} -->
+<!-- wp:group {"anchor":"como-trabajo","className":"capitulo capitulo--niebla","layout":{"type":"default"}} -->
+<div id="como-trabajo" class="wp-block-group capitulo capitulo--niebla"><!-- wp:group {"className":"capitulo-panel","layout":{"type":"default"}} -->
 <div class="wp-block-group capitulo-panel"><!-- wp:heading -->
 <h2 class="wp-block-heading">Cómo es empezar</h2>
 <!-- /wp:heading -->
@@ -105,11 +101,7 @@ $pasos   = array(
 <ol class="wp-block-list"><?php foreach ( $pasos as $i => $p ) : ?><?php echo $i ? "\n\n" : ''; ?><!-- wp:list-item -->
 <li><strong><?php echo esc_html( $p[0] ); ?></strong> <?php echo esc_html( $p[1] ); ?></li>
 <!-- /wp:list-item --><?php endforeach; ?></ol>
-<!-- /wp:list -->
-
-<!-- wp:paragraph -->
-<p>Puedes terminar el proceso cuando lo decidas. Lo vamos revisando juntos.</p>
-<!-- /wp:paragraph --></div>
+<!-- /wp:list --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
@@ -141,8 +133,8 @@ $pasos   = array(
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"capitulo capitulo--portada capitulo--llegada","layout":{"type":"default"}} -->
-<div class="wp-block-group capitulo capitulo--portada capitulo--llegada"><!-- wp:group {"className":"capitulo-panel","layout":{"type":"default"}} -->
+<!-- wp:group {"className":"capitulo capitulo--niebla capitulo--llegada","layout":{"type":"default"}} -->
+<div class="wp-block-group capitulo capitulo--niebla capitulo--llegada"><!-- wp:group {"className":"capitulo-panel","layout":{"type":"default"}} -->
 <div class="wp-block-group capitulo-panel"><!-- wp:heading -->
 <h2 class="wp-block-heading">Al final del camino, la consulta.</h2>
 <!-- /wp:heading -->

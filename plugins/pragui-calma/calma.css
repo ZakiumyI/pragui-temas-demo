@@ -367,3 +367,107 @@
 /* Capítulo de llegada: texto arriba, la consulta a la vista */
 .pragui-recorrido.activo .capitulo--llegada { align-items: flex-start; padding-top: 18vh; }
 .pragui-recorrido .capitulo--llegada h2 { font-size: clamp(2rem, 4.5vw, 3.4rem); }
+
+/* ---------- Texto integrado al paisaje ---------- */
+/* Halo suave para que el texto se lea sobre la niebla, el cielo o el bosque */
+.pragui-recorrido.activo .capitulo--niebla,
+.pragui-recorrido.activo .capitulo--palabras {
+	--halo: color-mix(in srgb, var(--pc-base, #fff) 85%, transparent);
+	text-shadow: 0 0 2px var(--halo), 0 0 14px var(--halo), 0 0 30px var(--halo);
+}
+
+/* Capítulos de niebla: sin tarjeta; el texto queda quieto mientras el paisaje avanza */
+.pragui-recorrido.activo .capitulo--niebla { display: block; min-height: 220vh; min-height: 220svh; padding-top: 0; padding-bottom: 0; }
+.pragui-recorrido.activo .capitulo--niebla .capitulo-panel {
+	position: sticky;
+	top: 24vh;
+	top: 24svh;
+	margin-inline: auto;
+	max-width: 42rem;
+	text-align: center;
+	background: none;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	transition: none;
+	will-change: opacity, filter, transform;
+}
+.pragui-recorrido.activo .capitulo--portada.capitulo--niebla .capitulo-panel { top: 20vh; top: 20svh; max-width: 48rem; }
+.pragui-recorrido.activo .capitulo--niebla h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+.pragui-recorrido.activo .capitulo--niebla p { font-size: 1.15rem; max-width: 34rem; margin-inline: auto; }
+.pragui-recorrido.activo .capitulo--niebla .capitulo-foto { float: none; margin: 0 auto 1rem; width: max-content; }
+.pragui-recorrido.activo .capitulo--niebla .capitulo-foto img { width: 6.5rem; height: 6.5rem; box-shadow: 0 0 0 4px var(--halo), 0 10px 30px -10px rgba(0,0,0,0.35); }
+.pragui-recorrido.activo .capitulo--niebla ul,
+.pragui-recorrido.activo .capitulo--niebla ol { display: inline-block; text-align: left; margin: 0.6rem auto 0; font-size: 1.05rem; }
+.pragui-recorrido.activo .capitulo--niebla .credenciales { list-style: none; padding: 0; text-align: center; font-size: 0.9rem; opacity: 0.85; }
+
+/* Motivos como palabras junto al camino */
+.pragui-recorrido.activo .capitulo--palabras { display: block; min-height: 320vh; min-height: 320svh; padding: 0; }
+.pragui-recorrido.activo .capitulo--palabras .capitulo-panel {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	max-width: none;
+	padding: 0;
+	background: none;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	border-radius: 0;
+	opacity: 1;
+	transform: none;
+	transition: none;
+}
+.pragui-recorrido.activo .capitulo--palabras .capitulo-panel > :not(ul):not(ol) {
+	position: relative;
+	top: 12vh;
+	top: 12svh;
+	max-width: 40rem;
+	margin: 0 auto 0.4rem;
+	text-align: center;
+}
+.pragui-recorrido.activo .capitulo--palabras h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+.pragui-recorrido.activo .capitulo--palabras ul { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.pragui-recorrido.activo .capitulo--palabras li { position: absolute; max-width: 30%; margin: 0; }
+.pragui-recorrido.activo .palabra {
+	padding: 0.1rem 0;
+	border: 0;
+	border-bottom: 1px solid color-mix(in srgb, var(--pc-texto, #222) 35%, transparent);
+	background: none;
+	color: var(--pc-texto, #222);
+	font-family: inherit;
+	font-size: clamp(1.5rem, 3vw, 2.4rem);
+	line-height: 1.1;
+	text-shadow: inherit;
+	cursor: pointer;
+}
+.pragui-recorrido.activo .palabra:hover,
+.pragui-recorrido.activo .abierta .palabra { border-bottom-color: var(--pc-acento, #333); color: var(--pc-acento, #333); }
+.pragui-recorrido.activo .palabra:focus-visible { outline: 2px solid var(--pc-acento, #333); outline-offset: 4px; }
+.pragui-recorrido.activo .palabra-frase {
+	display: block;
+	margin-top: 0.5rem;
+	padding: 0.7rem 0.9rem;
+	border-radius: 12px;
+	background: color-mix(in srgb, var(--pc-base, #fff) 88%, transparent);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	font-size: 0.95rem;
+	text-shadow: none;
+	min-width: 14rem;
+}
+.pragui-recorrido.activo .palabra-frase[hidden] { display: none; }
+.pragui-recorrido.activo .abierta { z-index: 2; }
+
+@media (max-width: 781px) {
+	.pragui-recorrido.activo .capitulo--niebla { padding: 0 1.9rem 0 1rem; }
+	.pragui-recorrido.activo .capitulo--niebla h2 { font-size: 2rem; }
+	.pragui-recorrido.activo .capitulo--niebla p { font-size: 1.02rem; }
+	.pragui-recorrido.activo .capitulo--palabras li { max-width: 46%; }
+	.pragui-recorrido.activo .palabra { font-size: 1.45rem; }
+	.pragui-recorrido.activo .palabra-frase { min-width: 0; width: 70vw; }
+	.pragui-recorrido.activo .capitulo--palabras li:nth-child(even) .palabra-frase { margin-left: -24vw; }
+	.pragui-recorrido.activo .capitulo--palabras .capitulo-panel > :not(ul):not(ol) { padding: 0 1.9rem 0 1rem; }
+}
+.pragui-recorrido.activo .capitulo--niebla.capitulo--llegada .capitulo-panel { top: 13vh; top: 13svh; }
