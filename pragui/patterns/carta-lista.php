@@ -6,8 +6,8 @@
  * Description: La carta completa como en un menú impreso: nombre, puntos y precio.
  */
 ?>
-<!-- wp:group {"align":"full","className":"seccion carta-lista","layout":{"type":"constrained","contentSize":"680px"}} -->
-<div class="wp-block-group alignfull seccion carta-lista"><!-- wp:heading -->
+<!-- wp:group {"anchor":"carta","align":"full","className":"seccion carta-lista","layout":{"type":"constrained","contentSize":"680px"}} -->
+<div id="carta" class="wp-block-group alignfull seccion carta-lista"><!-- wp:heading -->
 <h2 class="wp-block-heading">La carta</h2>
 <!-- /wp:heading -->
 

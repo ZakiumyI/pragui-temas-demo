@@ -11,10 +11,12 @@ Moldes:
 |---|---|---|
 | Café Andén | Pedir en el local | `?blueprint-url=…/blueprint.json` |
 | Nébula Ropa | Tienda por WhatsApp (WooCommerce) | `?blueprint-url=…/blueprint-tienda.json` |
+| Café Andén Premium | Pedir en el local, con portada 3D | `?blueprint-url=…/blueprint-cafe-premium.json` |
 
 Además del tema hay dos plugins propios en `plugins/`:
 
 - **pragui-whatsapp**: el cliente arma su pedido y al terminar lo envía por WhatsApp ya escrito. El pedido queda en WooCommerce → Pedidos como "En espera" y el stock queda reservado. Agrega "Preguntar por WhatsApp" en cada producto (con la talla y el color elegidos) y adapta el formulario de compra a Chile (sin código postal, con Región y Comuna). Se configura en WooCommerce → WhatsApp.
+- **pragui-escena** (plan premium): bloque "Escena 3D del local". El local en 3D, modelado por código con three.js: se recorre arrastrando, cambia de día a noche según la hora (con botón para cambiar), el reloj marca la hora real, pasa un tren por la ventana y tiene puntos que abren la carta, el horario y cómo llegar. El dueño edita los textos, la pizarra y los puntos desde el editor. Si el equipo no puede mostrar 3D, se ve la foto de portada. El código está en `src/escena.js`; para compilarlo: `cd plugins/pragui-escena && npm install && npm run build`.
 - **pragui-demos**: crea el contenido de las demos (productos, fotos, ajustes). No se instala en sitios de clientes.
 
 ## Verlo sin instalar nada

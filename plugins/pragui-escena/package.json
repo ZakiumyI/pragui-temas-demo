@@ -1,0 +1,12 @@
+{
+	"name": "pragui-escena",
+	"private": true,
+	"description": "Escena 3D del local para el bloque de WordPress. Compila src/escena.js (con three.js) a build/escena.js.",
+	"scripts": {
+		"build": "esbuild src/escena.js --bundle --minify --format=esm --target=es2020 --outfile=build/escena.js --alias:three/addons=three/examples/jsm"
+	},
+	"devDependencies": {
+		"esbuild": "^0.25.0",
+		"three": "^0.181.0"
+	}
+}

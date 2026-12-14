@@ -1,0 +1,233 @@
+/* Pragui · Escena 3D del local */
+.pragui-escena {
+	--esc-fondo: #e9e3d7;
+	--esc-texto: #1d1a16;
+	--esc-suave: #5c5f57;
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	height: clamp(560px, 88vh, 880px);
+	margin-block: 0 !important;
+	background: var(--esc-fondo);
+	color: var(--esc-texto);
+	transition: background-color 0.6s ease, color 0.6s ease;
+}
+.pragui-escena.es-noche {
+	--esc-fondo: #0d1020;
+	--esc-texto: #f3ecdf;
+	--esc-suave: #b9b2a6;
+}
+.pragui-escena__lienzo { position: absolute; inset: 0; cursor: grab; }
+.pragui-escena__lienzo:active { cursor: grabbing; }
+.pragui-escena__lienzo canvas { display: block; width: 100% !important; height: 100% !important; }
+
+/* Respaldo sin 3D: la foto, hasta que la escena está lista o si el equipo no puede mostrarla */
+.pragui-escena__respaldo {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: opacity 0.8s ease;
+}
+.pragui-escena.lista .pragui-escena__respaldo { opacity: 0; pointer-events: none; }
+.pragui-escena.sin-webgl .pragui-escena__hora,
+.pragui-escena.sin-webgl .pragui-escena__ayuda { display: none; }
+
+/* Texto principal */
+.pragui-escena__texto {
+	position: absolute;
+	z-index: 2;
+	left: max(var(--wp--style--root--padding-left, 1.5rem), calc((100% - var(--wp--style--global--wide-size, 1160px)) / 2));
+	bottom: clamp(1.5rem, 6vh, 4rem);
+	max-width: 34rem;
+	pointer-events: none;
+}
+.pragui-escena__texto > * { pointer-events: auto; }
+.pragui-escena__texto::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: -40% -60% -40% -40%;
+	background: radial-gradient(closest-side, var(--esc-fondo) 30%, transparent);
+	opacity: 0.9;
+	pointer-events: none;
+	transition: background 0.6s ease;
+}
+.pragui-escena__dato {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small, 0.9rem);
+	font-weight: 600;
+	color: var(--wp--preset--color--destaque, #a8771c);
+}
+.pragui-escena.es-noche .pragui-escena__dato { color: #e0a458; }
+.pragui-escena__titulo {
+	margin: 0.4rem 0 0.6rem;
+	color: inherit;
+	font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+}
+.pragui-escena__bajada { margin: 0 0 1.4rem; font-size: 1.15rem; color: var(--esc-suave); max-width: 30rem; }
+.pragui-escena__botones { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.pragui-escena__botones .is-style-outline .wp-block-button__link {
+	background: transparent;
+	color: inherit;
+	border: 2px solid currentColor;
+	padding-block: calc(0.8rem - 2px);
+}
+.pragui-escena.es-noche .pragui-escena__botones .is-style-outline .wp-block-button__link { color: #f3ecdf; border-color: #f3ecdf; }
+
+/* Controles pequeños */
+.pragui-escena__hora,
+.pragui-escena__ayuda {
+	position: absolute;
+	z-index: 2;
+	top: 1.2rem;
+	font: 600 0.82rem/1 var(--wp--preset--font-family--figtree, system-ui), sans-serif;
+}
+.pragui-escena__hora {
+	right: max(1.2rem, calc((100% - var(--wp--style--global--wide-size, 1160px)) / 2));
+	padding: 0.6rem 0.95rem;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+.pragui-escena__hora:hover { background: var(--esc-texto); color: var(--esc-fondo); }
+.pragui-escena__ayuda {
+	left: 50%;
+	translate: -50% 0;
+	margin: 0;
+	padding: 0.5rem 0.9rem;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--esc-fondo) 80%, transparent);
+	color: var(--esc-suave);
+	opacity: 0;
+	animation: esc-aparece 0.6s 2.6s forwards, esc-desaparece 0.8s 8s forwards;
+}
+
+/* Puntos interactivos sobre la escena */
+.pragui-escena__puntos { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.pragui-escena__punto {
+	position: absolute;
+	left: 0;
+	top: 0;
+	translate: -50% -50%;
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.38rem 0.8rem 0.38rem 0.42rem;
+	border: 0;
+	border-radius: 999px;
+	background: #fffdf8;
+	color: #1d1a16;
+	font: 600 0.85rem/1 var(--wp--preset--font-family--figtree, system-ui), sans-serif;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+	cursor: pointer;
+	pointer-events: auto;
+	opacity: 0;
+	animation: esc-aparece 0.5s forwards;
+	transition: opacity 0.3s ease, scale 0.2s ease;
+}
+.pragui-escena__punto:hover,
+.pragui-escena__punto:focus-visible { scale: 1.06; }
+.pragui-escena__punto:focus-visible { outline: 3px solid #c8962e; outline-offset: 2px; }
+.pragui-escena__punto.oculto { opacity: 0 !important; pointer-events: none; }
+.pragui-escena__pulso {
+	position: relative;
+	width: 0.95rem;
+	height: 0.95rem;
+	border-radius: 50%;
+	background: #1f4d3a;
+}
+.pragui-escena__pulso::after {
+	content: "";
+	position: absolute;
+	inset: -5px;
+	border-radius: 50%;
+	border: 2px solid #1f4d3a;
+	animation: esc-pulso 2s ease-out infinite;
+}
+
+/* Panel con la información del punto */
+.pragui-escena__panel {
+	position: absolute;
+	z-index: 3;
+	right: max(1.2rem, calc((100% - var(--wp--style--global--wide-size, 1160px)) / 2));
+	top: 50%;
+	translate: 0 -50%;
+	width: min(24rem, calc(100% - 2.4rem));
+	padding: 1.6rem 1.6rem 1.4rem;
+	border-radius: 14px;
+	background: #fffdf8;
+	color: #1d1a16;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+	animation: esc-entra 0.45s cubic-bezier(.2, .8, .2, 1);
+}
+.pragui-escena__panel[hidden] { display: none; }
+.pragui-escena__panel h3 { margin: 0 0 0.5rem; font-size: 1.6rem; outline: none; }
+.pragui-escena__panel p { margin: 0 0 1.1rem; color: #4b4d47; }
+.pragui-escena__panel a {
+	display: inline-block;
+	padding: 0.75rem 1.2rem;
+	border-radius: var(--wp--custom--radio, 6px);
+	background: var(--wp--preset--color--acento, #1f4d3a);
+	color: var(--wp--preset--color--acento-texto, #fff);
+	font-weight: 600;
+	text-decoration: none;
+}
+.pragui-escena__cerrar {
+	position: absolute;
+	top: 0.6rem;
+	right: 0.6rem;
+	width: 2.4rem;
+	height: 2.4rem;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+}
+.pragui-escena__cerrar:hover { background: #f0ebe1; }
+.pragui-escena.con-panel .pragui-escena__texto { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.pragui-escena.con-panel .pragui-escena__texto > * { pointer-events: none; }
+
+@keyframes esc-aparece { to { opacity: 1; } }
+@keyframes esc-desaparece { to { opacity: 0; } }
+@keyframes esc-pulso { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes esc-entra { from { opacity: 0; translate: 1.5rem -50%; } }
+
+/* Celular: la escena arriba y el texto abajo */
+@media (max-width: 700px) {
+	.pragui-escena { height: auto; display: flex; flex-direction: column; }
+	.pragui-escena__escenario { position: relative; height: 62vh; min-height: 380px; }
+	.pragui-escena__texto { position: relative; left: auto; bottom: auto; padding: 1.4rem var(--wp--style--root--padding-left, 1.25rem) 2rem; max-width: none; }
+	.pragui-escena__texto::before { display: none; }
+	.pragui-escena__titulo { font-size: 2.3rem; }
+	.pragui-escena__punto { font-size: 0.78rem; padding: 0.32rem 0.65rem 0.32rem 0.36rem; }
+	.pragui-escena__panel { top: auto; bottom: 1rem; right: 1rem; left: 1rem; width: auto; translate: none; animation: none; }
+	.pragui-escena__hora { top: 0.8rem; right: 0.8rem; }
+	.pragui-escena__ayuda { top: auto; bottom: 0.8rem; white-space: nowrap; }
+}
+@media (min-width: 701px) {
+	.pragui-escena__escenario { position: absolute; inset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.pragui-escena__pulso::after, .pragui-escena__ayuda { animation: none; }
+	.pragui-escena__punto { animation-duration: 0.01s; }
+}
+
+/* Vista en el editor (la escena 3D solo corre en el sitio publicado) */
+.pragui-escena-editor {
+	padding: 3rem 2rem;
+	min-height: 320px;
+	background: linear-gradient(135deg, #e9e3d7, #d9cfbd);
+	color: #1d1a16;
+	border-radius: 4px;
+}
+.pragui-escena-editor__aviso { display: inline-block; margin: 0 0 1.5rem; padding: 0.35rem 0.7rem; border-radius: 999px; background: #1f4d3a; color: #fff; font-size: 0.8rem; font-weight: 600; }
+.pragui-escena-editor__dato { margin: 0; color: #a8771c; font-weight: 600; }
+.pragui-escena-editor__titulo { margin: 0.3rem 0 0.6rem; }
+.pragui-escena-editor__puntos { color: #5c5f57; font-size: 0.85rem; }

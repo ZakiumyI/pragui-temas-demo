@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pragui/escena-local",
+	"title": "Escena 3D del local",
+	"category": "design",
+	"icon": "store",
+	"description": "Portada con el local en 3D: se gira con el dedo, cambia de día a noche y tiene puntos que muestran la carta, el horario y cómo llegar.",
+	"keywords": [ "3d", "portada", "local", "café" ],
+	"textdomain": "pragui-escena",
+	"supports": { "align": [ "full" ], "html": false, "multiple": false },
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"dato": { "type": "string", "default": "Lunes a sábado, desde las 8:00" },
+		"titulo": { "type": "string", "default": "Tu parada antes del tren." },
+		"bajada": { "type": "string", "default": "Café de especialidad, pan horneado cada mañana y algo rico para el camino, a pasos de la estación." },
+		"boton1Texto": { "type": "string", "default": "Ver la carta" },
+		"boton1Enlace": { "type": "string", "default": "#carta" },
+		"boton2Texto": { "type": "string", "default": "Cómo llegar" },
+		"boton2Enlace": { "type": "string", "default": "#ubicacion" },
+		"nombre": { "type": "string", "default": "" },
+		"tituloPizarra": { "type": "string", "default": "Hoy en la barra" },
+		"pizarra": { "type": "string", "default": "Espresso | $2.200\nCapuchino | $3.300\nLatte | $3.500\nCroissant | $2.400\nKuchen | $3.200" },
+		"modo": { "type": "string", "default": "auto", "enum": [ "auto", "dia", "noche" ] },
+		"imagen": { "type": "string", "default": "" },
+		"puntos": {
+			"type": "array",
+			"default": [
+				{ "lugar": "pizarra", "etiqueta": "La carta", "titulo": "Lo que hay hoy", "texto": "Cafés de especialidad, pastelería del día y algo salado para el camino.", "enlace": "#carta", "boton": "Ver la carta completa" },
+				{ "lugar": "reloj", "etiqueta": "Horario", "titulo": "Abrimos temprano", "texto": "Lunes a viernes de 8:00 a 20:00. Sábado de 9:00 a 18:00. Domingo cerrado.", "enlace": "", "boton": "" },
+				{ "lugar": "ventana", "etiqueta": "Cómo llegar", "titulo": "Frente al andén", "texto": "Salida norte del metro Estación Central. Si vienes en tren, nos ves por la ventana.", "enlace": "#ubicacion", "boton": "Ver el mapa" },
+				{ "lugar": "mesa", "etiqueta": "Para quedarse", "titulo": "Mesas junto a la ventana", "texto": "Wifi, enchufes y la mejor luz de la mañana para trabajar un rato.", "enlace": "", "boton": "" }
+			]
+		}
+	},
+	"editorScript": "file:./editor.js",
+	"style": "file:./escena.css",
+	"viewScriptModule": "file:./build/escena.js",
+	"render": "file:./render.php"
+}
