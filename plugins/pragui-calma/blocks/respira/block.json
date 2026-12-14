@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pragui/respira",
+	"title": "Respira conmigo (portada)",
+	"category": "design",
+	"icon": "heart",
+	"description": "Portada con una burbuja 3D en los colores del sitio que respira; con un botón guía una respiración de un minuto y luego invita a agendar.",
+	"keywords": [ "respirar", "portada", "psicología", "calma", "3d" ],
+	"textdomain": "pragui-calma",
+	"supports": { "html": false, "multiple": false, "align": [ "full" ] },
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"dato": { "type": "string", "default": "Psicóloga clínica de adultos, en Providencia y online" },
+		"titulo": { "type": "string", "default": "Un espacio para hablar con calma de lo que te pesa." },
+		"bajada": { "type": "string", "default": "Acompaño a personas que viven ansiedad, cansancio emocional, duelos o momentos de cambio. Sin apuro y a tu ritmo." },
+		"boton1Texto": { "type": "string", "default": "Agendar una hora" },
+		"boton1Enlace": { "type": "string", "default": "#agendar" },
+		"boton2Texto": { "type": "string", "default": "Cómo trabajo" },
+		"boton2Enlace": { "type": "string", "default": "#como-trabajo" },
+		"mostrarProxima": { "type": "boolean", "default": true },
+		"textoRespira": { "type": "string", "default": "Respira conmigo un minuto" },
+		"ritmo": { "type": "string", "default": "4-4-6", "enum": [ "4-4-6", "4-7-8", "caja" ] },
+		"ciclos": { "type": "number", "default": 4 },
+		"textoFinal": { "type": "string", "default": "Gracias por darte este minuto. Si quieres seguir conversando, aquí estoy." },
+		"botonFinal": { "type": "string", "default": "Agendar una hora" },
+		"enlaceFinal": { "type": "string", "default": "#agendar" }
+	},
+	"style": "pragui-calma",
+	"viewScriptModule": "pragui-calma",
+	"render": "file:./render.php"
+}

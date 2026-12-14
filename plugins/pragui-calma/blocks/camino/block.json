@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pragui/camino",
+	"title": "Camino (pasos con paisaje 3D)",
+	"category": "design",
+	"icon": "location-alt",
+	"description": "Los pasos para empezar, uno a uno, sobre un paisaje con niebla que se despeja y amanece a medida que se baja por la página.",
+	"keywords": [ "pasos", "proceso", "psicología", "3d", "niebla" ],
+	"textdomain": "pragui-calma",
+	"supports": { "html": false, "align": [ "full" ] },
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"ancla": { "type": "string", "default": "como-trabajo" },
+		"titulo": { "type": "string", "default": "Cómo es empezar" },
+		"bajada": { "type": "string", "default": "No tienes que tener todo claro para dar el primer paso." },
+		"pasos": {
+			"type": "array",
+			"default": [
+				{ "titulo": "Reservas tu hora", "texto": "Eliges el día y la hora aquí mismo, presencial u online. Te llega un correo con todo." },
+				{ "titulo": "Primera sesión", "texto": "Nos conocemos, me cuentas qué te trae y te explico cómo trabajo. Puedes preguntar lo que quieras." },
+				{ "titulo": "Acordamos cómo seguir", "texto": "Definimos juntos la frecuencia, habitualmente semanal, y qué te gustaría lograr." }
+			]
+		},
+		"ctaTexto": { "type": "string", "default": "Agendar una hora" },
+		"ctaEnlace": { "type": "string", "default": "#agendar" }
+	},
+	"style": "pragui-calma",
+	"viewScriptModule": "pragui-calma",
+	"render": "file:./render.php"
+}

@@ -114,3 +114,30 @@ function pragui_demo_psicologa() {
 	flush_rewrite_rules();
 	return $inicio;
 }
+
+/**
+ * Versión premium: portada "Respira conmigo" y pasos sobre el paisaje con niebla (plugin pragui-calma).
+ * La foto de la psicóloga pasa a "Sobre mí".
+ */
+function pragui_demo_psicologa_premium() {
+	$inicio = pragui_demo_psicologa();
+	if ( is_wp_error( $inicio ) ) {
+		return $inicio;
+	}
+	if ( ! WP_Block_Type_Registry::get_instance()->is_registered( 'pragui/respira' ) ) {
+		return new WP_Error( 'sin_calma', 'Falta activar el plugin Pragui · Calma.' );
+	}
+	$sobre = pragui_demo_patrones( array( 'psico-sobre-mi' ) );
+	$sobre = str_replace(
+		array( '<!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->' . "\n" . '<figure class="wp-block-image size-large">', 'psicologa-notas.webp', 'Cuaderno de notas sobre las rodillas, durante una sesión' ),
+		array( '<!-- wp:image {"sizeSlug":"large","linkDestination":"none","className":"foto-retrato"} -->' . "\n" . '<figure class="wp-block-image size-large foto-retrato">', 'psicologa.webp', 'Valentina Soto en su consulta' ),
+		$sobre
+	);
+	$contenido = '<!-- wp:pragui/respira /-->' . "\n\n" . $sobre
+		. pragui_demo_patrones( array( 'psico-motivos' ) )
+		. '<!-- wp:pragui/camino /-->' . "\n\n"
+		. pragui_demo_patrones( array( 'psico-valores', 'psico-agenda', 'psico-preguntas', 'psico-contacto' ) );
+	pragui_demo_pagina( 'inicio', 'Inicio', $contenido );
+	update_option( 'blogdescription', 'Psicóloga clínica de adultos' );
+	return $inicio;
+}

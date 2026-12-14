@@ -426,3 +426,4 @@ body.pragui-vista-patron .pragui-demo { display: none; }
 /* Con el encabezado fijo, los enlaces internos (#agendar, #preguntas...) no quedan tapados. */
 html { scroll-padding-top: 5.5rem; }
 .psico-agenda .pragui-agenda { scroll-margin-top: 11rem; }
+.psico-sobre .foto-retrato img { aspect-ratio: 4 / 5; }

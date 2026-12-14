@@ -1,0 +1,228 @@
+/* Pragui · Calma. Toma los colores y tipografías del tema. */
+.pragui-respira,
+.pragui-camino {
+	--pc-base: var(--wp--preset--color--base, #f3f4ef);
+	--pc-texto: var(--wp--preset--color--contraste, #1f2a24);
+	--pc-acento: var(--wp--preset--color--acento, #3d5a4c);
+	--pc-sobre-acento: var(--wp--preset--color--acento-texto, #fff);
+	--pc-apagado: var(--wp--preset--color--apagado, #58635c);
+	--pc-borde: var(--wp--preset--color--borde, #cfd6c8);
+	--pc-suave: var(--wp--preset--color--suave, #e5e9df);
+}
+
+/* ---------- Respira conmigo ---------- */
+.pragui-respira {
+	position: relative;
+	padding: var(--wp--preset--spacing--60, 4rem) var(--wp--style--root--padding-right, 1.5rem) var(--wp--preset--spacing--50, 3rem) var(--wp--style--root--padding-left, 1.5rem);
+	overflow: hidden;
+}
+.wp-site-blocks .pragui-respira { margin-block-start: 0; }
+.pragui-respira__interior {
+	max-width: var(--wp--style--global--wide-size, 1200px);
+	margin-inline: auto;
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+	gap: clamp(1.5rem, 4vw, 4rem);
+	align-items: center;
+}
+.pragui-respira__texto h1 { margin: 0.4rem 0 0; }
+.pragui-respira__texto .wp-block-buttons { margin-top: var(--wp--preset--spacing--40, 2rem); }
+.pragui-respira__texto .pragui-proxima { margin-top: var(--wp--preset--spacing--40, 2rem); }
+
+.pragui-respira__escena {
+	position: relative;
+	aspect-ratio: 1;
+	width: 100%;
+	max-width: 620px;
+	justify-self: center;
+	touch-action: pan-y;
+}
+.pragui-respira__lienzo { position: absolute; inset: 0; }
+.pragui-respira__lienzo canvas { display: block; width: 100% !important; height: 100% !important; }
+
+/* Respaldo sin 3D: un círculo con degradé que también respira */
+.pragui-respira__circulo {
+	display: none;
+	position: absolute;
+	inset: 16%;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--pc-acento) 35%, var(--pc-base)), var(--pc-acento));
+	transform: scale(0.85);
+	transition: transform 0.15s linear;
+}
+.pragui-respira.sin-3d .pragui-respira__circulo { display: block; }
+
+.pragui-respira__anillo {
+	position: absolute;
+	inset: 3%;
+	width: 94%;
+	height: 94%;
+	transform: rotate(-90deg);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.6s;
+}
+.pragui-respira__anillo circle { fill: none; stroke-width: 0.6; }
+.pragui-respira__anillo circle:first-child { stroke: var(--pc-borde); }
+.pragui-respira__anillo circle:last-child { stroke: var(--pc-acento); stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; stroke-width: 0.9; }
+.pragui-respira.guiando .pragui-respira__anillo { opacity: 1; }
+
+.pragui-respira__guia {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-content: center;
+	text-align: center;
+	pointer-events: none;
+}
+.pragui-respira__fase {
+	margin: 0;
+	font-family: inherit;
+	font-size: clamp(1.6rem, 3vw, 2.3rem);
+	font-weight: 500;
+	color: var(--pc-sobre-acento);
+	text-shadow: 0 1px 14px color-mix(in srgb, var(--pc-acento) 70%, transparent);
+}
+.pragui-respira__cuenta {
+	margin: 0.1rem 0 0;
+	font-size: 1rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--pc-sobre-acento);
+	opacity: 0.85;
+	text-shadow: 0 1px 10px color-mix(in srgb, var(--pc-acento) 70%, transparent);
+}
+
+.pragui-respira__acciones {
+	position: absolute;
+	left: 50%;
+	bottom: 0;
+	transform: translateX(-50%);
+	display: grid;
+	justify-items: center;
+	gap: 0.6rem;
+	width: min(100%, 26rem);
+	text-align: center;
+}
+.pragui-respira__empezar {
+	padding: 0.65rem 1.2rem;
+	border: 1px solid var(--pc-borde);
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--pc-base) 88%, transparent);
+	backdrop-filter: blur(6px);
+	color: var(--pc-texto);
+	font: inherit;
+	font-size: 0.95rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+.pragui-respira__empezar:hover { border-color: var(--pc-acento); }
+.pragui-respira__empezar:focus-visible { outline: 2px solid var(--pc-acento); outline-offset: 3px; }
+.pragui-respira__final {
+	padding: 0.9rem 1.1rem;
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--pc-base) 92%, transparent);
+	backdrop-filter: blur(6px);
+}
+.pragui-respira__final[hidden] { display: none; }
+.pragui-respira__final p { margin: 0 0 0.4rem; font-size: 0.95rem; }
+.pragui-respira__final a { color: var(--pc-acento); font-weight: 600; }
+
+@media (max-width: 781px) {
+	.pragui-respira { padding-top: var(--wp--preset--spacing--40, 2rem); }
+	.pragui-respira__interior { grid-template-columns: 1fr; }
+	.pragui-respira__escena { max-width: 380px; margin-top: -0.5rem; }
+}
+
+/* ---------- Camino ---------- */
+/* Versión estática (sin 3D o con movimiento reducido): una lista de pasos */
+.pragui-camino {
+	padding: var(--wp--preset--spacing--60, 4rem) var(--wp--style--root--padding-right, 1.5rem);
+	background: var(--pc-suave);
+}
+.wp-site-blocks .pragui-camino { margin-block-start: 0; }
+.pragui-camino__capa { max-width: var(--wp--style--global--wide-size, 1200px); margin-inline: auto; }
+.pragui-camino__intro h2 { margin: 0 0 0.5rem; }
+.pragui-camino__intro p { margin: 0; color: var(--pc-apagado); }
+.pragui-camino__seguir { display: none; }
+.pragui-camino__pasos {
+	list-style: none;
+	margin: var(--wp--preset--spacing--40, 2rem) 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	gap: 2rem;
+}
+.pragui-camino__num { font-size: 0.85rem; color: var(--pc-apagado); font-variant-numeric: tabular-nums; }
+.pragui-camino__paso h3 { margin: 0.4rem 0 0.35rem; font-size: 1.3rem; }
+.pragui-camino__paso p { margin: 0; }
+.pragui-camino__paso .wp-block-buttons { margin-top: 1.2rem; }
+
+/* Versión con paisaje: la sección se alarga y el paisaje queda fijo mientras se baja */
+.pragui-camino.activo {
+	padding: 0;
+	height: calc(var(--tramos, 4) * 85vh + 30vh);
+	height: calc(var(--tramos, 4) * 85svh + 30svh);
+	background: none;
+}
+.pragui-camino.activo .pragui-camino__fijo {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	overflow: hidden;
+}
+.pragui-camino.activo .pragui-camino__lienzo { position: absolute; inset: 0; }
+.pragui-camino.activo .pragui-camino__lienzo canvas { display: block; width: 100% !important; height: 100% !important; }
+.pragui-camino.activo .pragui-camino__capa {
+	position: absolute;
+	inset: 0;
+	max-width: none;
+	padding: 6rem var(--wp--style--root--padding-right, 1.5rem) 3rem;
+	pointer-events: none;
+}
+.pragui-camino.activo .pragui-camino__intro {
+	position: absolute;
+	top: 26%;
+	left: 0;
+	right: 0;
+	text-align: center;
+	padding-inline: 1.5rem;
+	transition: opacity 0.7s, transform 0.7s;
+}
+.pragui-camino.activo .pragui-camino__intro h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+.pragui-camino.activo .pragui-camino__intro p { color: var(--pc-texto); font-size: 1.15rem; }
+.pragui-camino.activo .pragui-camino__seguir { display: block; margin-top: 2rem; font-size: 0.9rem; opacity: 0.75; }
+.pragui-camino.activo .pragui-camino__seguir::after { content: ""; display: block; width: 1px; height: 2.2rem; margin: 0.6rem auto 0; background: currentColor; }
+.pragui-camino.activo:not([data-tramo="0"]) .pragui-camino__intro { opacity: 0; transform: translateY(-1.5rem); }
+
+.pragui-camino.activo .pragui-camino__pasos { margin: 0; display: block; }
+.pragui-camino.activo .pragui-camino__paso {
+	position: absolute;
+	left: max(var(--wp--style--root--padding-left, 1.5rem), calc((100% - var(--wp--style--global--wide-size, 1200px)) / 2));
+	bottom: 12%;
+	width: min(28rem, calc(100% - 3rem));
+	padding: 1.5rem 1.6rem 1.6rem;
+	border-radius: 16px;
+	background: color-mix(in srgb, var(--pc-base) 84%, transparent);
+	backdrop-filter: blur(10px);
+	box-shadow: 0 10px 40px -18px color-mix(in srgb, var(--pc-texto) 45%, transparent);
+	opacity: 0;
+	transform: translateY(1.5rem);
+	transition: opacity 0.6s, transform 0.6s;
+	pointer-events: none;
+}
+.pragui-camino.activo .pragui-camino__paso.actual { opacity: 1; transform: none; pointer-events: auto; }
+.pragui-camino.activo .pragui-camino__paso h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+
+@media (max-width: 781px) {
+	.pragui-camino.activo .pragui-camino__paso { left: 1rem; right: 1rem; width: auto; bottom: 6%; }
+	.pragui-camino.activo .pragui-camino__intro { top: 22%; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.pragui-camino__intro,
+	.pragui-camino__paso { transition: none !important; }
+}
+
+/* Botón de contorno (los bloques arman su propio HTML de botones) */
+.pragui-respira .is-style-outline .wp-block-button__link,
+.pragui-camino .is-style-outline .wp-block-button__link { background: transparent; color: var(--pc-texto); border: 1px solid currentColor; }
