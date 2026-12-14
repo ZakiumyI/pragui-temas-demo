@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planes · PRAGUI</title>
+<style>
+:root{--marino:#0f2342;--marino-2:#1b3358;--verde:#0b8f6f;--verde-2:#0aa27e;--verde-suave:#e3f4ee;--fondo:#f3f6fa;--panel:#fff;--linea:#d9e1ea;--gris:#5a6577;--gris-2:#8b95a5;--amarillo:#ffc94d;--sobre-am:#1d1500;--err:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fondo);color:var(--marino);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--verde)}
+:focus-visible{outline:3px solid var(--verde-2);outline-offset:2px}
+.oculto{display:none!important}
+
+header{position:sticky;top:0;z-index:30;background:#eaf1f8;border-bottom:1px solid var(--linea)}
+.barra{max-width:1280px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--marino)}
+.logo i{width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid var(--linea);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:var(--verde)}
+.logo b{display:block;font-size:19px;font-weight:800;line-height:1}
+.logo span{font-size:12px;color:var(--gris)}
+nav{display:flex;gap:6px}
+nav a{padding:8px 16px;border-radius:8px;text-decoration:none;color:var(--marino);font-size:15px}
+nav a.on{background:#cfe9e1;color:var(--verde);font-weight:700}
+@media (max-width:760px){nav{display:none}}
+
+main{max-width:1280px;margin:0 auto;padding:40px 22px 160px}
+.etiqueta{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--linea);background:#fff;border-radius:14px;padding:4px 12px;color:var(--marino)}
+.hero{text-align:center;max-width:820px;margin:0 auto 36px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.hero h1{margin:0;font-size:clamp(34px,5vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:var(--verde)}
+.hero p{margin:0;font-size:18px;color:var(--gris);max-width:640px}
+.ciclo{display:inline-flex;padding:4px;background:#fff;border:1px solid var(--linea);border-radius:24px;gap:4px}
+.ciclo button{border:0;background:transparent;padding:10px 18px;border-radius:20px;font-weight:600;cursor:pointer;color:var(--gris)}
+.ciclo button[aria-pressed=true]{background:var(--marino);color:#fff}
+.ciclo small{color:var(--verde);font-weight:700;margin-left:6px}
+.ciclo button[aria-pressed=true] small{color:#7fe0c0}
+
+/* planes protagonistas */
+.planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin-bottom:56px}
+@media (max-width:980px){.planes{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}}
+.plan{position:relative;text-align:left;background:var(--panel);border:2px solid var(--linea);border-radius:22px;padding:30px 28px;cursor:pointer;display:flex;flex-direction:column;gap:18px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.plan:hover{border-color:#a9bdd3}
+.plan[aria-pressed=true]{border-color:var(--verde);box-shadow:0 18px 44px rgba(11,143,111,.16)}
+.plan.destacado{background:var(--marino);color:#fff;border-color:var(--marino)}
+.plan.destacado[aria-pressed=true]{border-color:var(--verde-2);box-shadow:0 18px 44px rgba(15,35,66,.35)}
+@media (min-width:981px){.plan.destacado{transform:translateY(-14px)}}
+.plan .sello{position:absolute;top:-13px;left:26px;background:var(--amarillo);color:var(--sobre-am);font-size:12px;font-weight:800;padding:4px 12px;border-radius:12px}
+.plan .marca{position:absolute;top:22px;right:22px;width:28px;height:28px;border-radius:50%;border:2px solid var(--linea);display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent}
+.plan[aria-pressed=true] .marca{background:var(--verde);border-color:var(--verde);color:#fff}
+.plan h2{margin:0;font-size:26px;font-weight:800}
+.plan .para{margin:0;font-size:15px;color:var(--gris)}
+.plan.destacado .para,.plan.destacado .det{color:#b8c6db}
+.precio{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.precio b{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.precio span{font-size:15px;color:var(--gris)}
+.plan.destacado .precio span{color:#b8c6db}
+.det{font-size:13px;color:var(--gris);margin-top:-10px}
+.recursos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15px;flex:1}
+.recursos li{display:flex;gap:10px;align-items:flex-start}
+.recursos li::before{content:'';flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--verde-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b8f6f' stroke-width='3.5'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan.destacado .recursos li::before{background-color:#18406a}
+.recursos li.no{color:var(--gris-2)}
+.recursos li.no::before{background:#eef1f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b95a5' stroke-width='3'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E") center/12px no-repeat}
+.creditos{align-self:flex-start;font-size:14px;font-weight:700;background:var(--verde-suave);color:var(--verde);padding:6px 12px;border-radius:10px}
+.plan.destacado .creditos{background:#14385f;color:#7fe0c0}
+.cta-plan{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;font-weight:700;background:#eef3f8;color:var(--marino)}
+.plan[aria-pressed=true] .cta-plan{background:var(--verde);color:#fff}
+
+/* pasos 2 y 3 */
+.paso{margin-bottom:44px}
+.paso h2{margin:0 0 4px;font-size:26px;font-weight:800}
+.paso .sub{margin:0 0 18px;color:var(--gris)}
+.modelos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:980px){.modelos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.modelo{position:relative;text-align:left;background:var(--panel);border:2px solid var(--linea);border-radius:14px;padding:16px 16px 14px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.modelo[aria-pressed=true]{border-color:var(--verde);background:#f4fbf8}
+.modelo b{font-size:16px}
+.modelo span{font-size:13px;color:var(--gris)}
+.modelo .gratis{align-self:flex-start;order:3;margin-top:6px;font-size:11px;font-weight:800;color:var(--verde);background:var(--verde-suave);padding:2px 8px;border-radius:8px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.cols{grid-template-columns:1fr}}
+.col{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:18px}
+.col h3{margin:0 0 2px;font-size:17px;display:flex;align-items:center;gap:8px}
+.col .ayuda{margin:0 0 10px;font-size:13px;color:var(--gris)}
+.tipo{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:8px}
+.tipo.mes{background:#e2ebf9;color:var(--marino-2)}.tipo.uno{background:var(--verde-suave);color:var(--verde)}.tipo.cot{background:#fff1cf;color:#6a4b00}
+.serv{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid var(--linea);cursor:pointer}
+.serv:first-of-type{border-top:0}
+.serv input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--verde)}
+.serv .t{flex:1;display:flex;flex-direction:column}
+.serv .t b{font-size:15px;font-weight:600}.serv .t span{font-size:13px;color:var(--gris)}
+.serv .p{font-size:14px;font-weight:700;white-space:nowrap}
+.serv.incl{cursor:default}
+.serv.incl input{accent-color:#9aa5b4}
+.serv.incl .t b,.serv.incl .p{color:var(--gris-2)}
+.serv.incl .p{font-weight:600;font-size:12px;background:#eef1f5;padding:2px 8px;border-radius:8px}
+.mejora{font-size:12px;color:var(--verde);font-weight:600}
+.vacio{font-size:14px;color:var(--gris);padding:6px 0}
+
+/* barra de total */
+.total{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--marino);color:#fff;box-shadow:0 -10px 30px rgba(15,35,66,.25)}
+.total .in{max-width:1280px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.total .bloque{display:flex;flex-direction:column;line-height:1.2}
+.total .bloque small{font-size:12px;color:#b8c6db}
+.total .bloque b{font-size:24px;font-weight:800}
+.total .resumen{flex:1;min-width:200px;font-size:13px;color:#b8c6db}
+.btn-am{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border:0;border-radius:12px;background:var(--amarillo);color:var(--sobre-am);font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 5px 0 #d8a326;transition:transform .08s,box-shadow .08s}
+.btn-am:active{transform:translateY(3px);box-shadow:0 2px 0 #d8a326}
+.btn-am:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.falta{width:100%;font-size:13px;color:#ffd2cc}.falta:empty{display:none}
+@media (max-width:640px){.total .resumen{display:none}.total .bloque b{font-size:20px}.btn-am{padding:0 18px;font-size:15px}}
+
+/* formulario */
+.form{max-width:780px;margin:0 auto}
+.volver{background:none;border:0;padding:0;color:var(--gris);text-decoration:underline;cursor:pointer;margin-bottom:16px}
+.fijo{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:18px 20px;margin:20px 0 26px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.fijo b.t{font-size:17px}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+label.c,.grp{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
+label.c small{font-weight:400;color:var(--gris);font-size:13px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;min-height:50px;padding:12px 14px;border:2px solid var(--linea);border-radius:10px;background:#fff;font-size:16px}
+input:focus,textarea:focus{outline:none;border-color:var(--verde)}
+[aria-invalid=true]{border-color:var(--err)!important}
+.err{font-size:13px;color:var(--err);font-weight:400}.err:empty{display:none}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:46px;padding:0 16px;border:2px solid var(--linea);border-radius:23px;background:#fff;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--marino);color:#fff;border-color:var(--marino)}
+.prefijo{display:flex}.prefijo span{display:flex;align-items:center;padding:0 12px;border:2px solid var(--linea);border-right:0;border-radius:10px 0 0 10px;background:#eef3f8;white-space:nowrap;font-weight:400}
+.prefijo input{border-radius:0 10px 10px 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--verde)}
+.acciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:6px}
+.btn-verde{display:flex;align-items:center;justify-content:center;min-height:54px;border:0;border-radius:12px;background:var(--verde);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.nota{font-size:13px;color:var(--gris)}
+</style>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <a class="logo" href="#"><i>p</i><span><b>PRAGUI</b><span>Pragmatic tech, clear UI</span></span></a>
+    <nav><a href="#">Inicio</a><a href="#" class="on">Planes</a><a href="#">FAQ</a><a href="#">Contacto</a></nav>
+    <span style="width:38px"></span>
+  </div>
+</header>
+
+<main>
+<section id="config">
+  <div class="hero">
+    <span class="etiqueta">Planes</span>
+    <h1>Tu web lista, <span>nosotros nos hacemos cargo</span></h1>
+    <p>Elige tu plan, cuéntanos qué tipo de negocio tienes y te mostramos todo lo que incluye. Precios con IVA incluido.</p>
+    <div class="ciclo" role="group" aria-label="Forma de pago">
+      <button type="button" data-ciclo="anual" aria-pressed="true">Anual<small>2 meses gratis + más créditos</small></button>
+      <button type="button" data-ciclo="mensual" aria-pressed="false">Mensual</button>
+    </div>
+  </div>
+
+  <div class="planes" id="planes"></div>
+
+  <div class="paso">
+    <h2>¿Qué hacen tus clientes en tu web?</h2>
+    <p class="sub">Elegirlo no tiene costo: cada tipo de negocio trae sus funciones incluidas en tu plan.</p>
+    <div class="modelos" id="modelos"></div>
+  </div>
+
+  <div class="paso">
+    <h2>Lo que incluye y lo que puedes sumar</h2>
+    <p class="sub" id="subServ">Elige tu tipo de negocio para ver todo lo que trae tu plan.</p>
+    <div class="cols" id="servicios"></div>
+  </div>
+</section>
+
+<section id="datos" class="oculto">
+  <div class="form">
+    <button type="button" class="volver" id="volver">← Cambiar mi plan</button>
+    <div class="hero" style="text-align:left;align-items:flex-start;margin:0">
+      <span class="etiqueta">Último paso</span>
+      <h1 style="font-size:clamp(30px,4vw,44px)">Tus datos</h1>
+      <p>Después de pagar te escribimos en menos de 24 horas para pedirte el material.</p>
+    </div>
+    <div class="fijo" id="fijo"></div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="fila">
+        <label class="c">Nombre<input type="text" id="f-nombre" autocomplete="given-name"><span class="err" id="e-nombre"></span></label>
+        <label class="c">Apellido<input type="text" id="f-apellido" autocomplete="family-name"><span class="err" id="e-apellido"></span></label>
+      </div>
+      <div class="fila">
+        <label class="c">RUT <small>Tuyo o del negocio, para la boleta o factura.</small><input type="text" id="f-rut" placeholder="12.345.678-5" maxlength="12"><span class="err" id="e-rut"></span></label>
+        <label class="c">Nombre del local o negocio<input type="text" id="f-local" autocomplete="organization"><span class="err" id="e-local"></span></label>
+      </div>
+      <div class="fila">
+        <label class="c">WhatsApp<span class="prefijo"><span>+56 9</span><input type="tel" id="f-wsp" inputmode="numeric" placeholder="1234 5678" maxlength="12"></span><span class="err" id="e-wsp"></span></label>
+        <label class="c">Correo<input type="email" id="f-correo" autocomplete="email" placeholder="tu@correo.cl"><span class="err" id="e-correo"></span></label>
+      </div>
+      <label class="c">Comuna<input type="text" id="f-comuna" placeholder="Ej.: Ñuñoa"><span class="err" id="e-comuna"></span></label>
+      <div class="grp">¿Tienes logo propio?<div class="seg" data-seg="logo"><button type="button" aria-pressed="false">Sí</button><button type="button" aria-pressed="false">No</button><button type="button" aria-pressed="false">Tengo, pero quiero mejorarlo</button></div><span class="err" id="e-logo"></span></div>
+      <div class="grp">¿Ya tienes dominio (ej. tunegocio.cl)?<div class="seg" data-seg="dominio"><button type="button" aria-pressed="false">Sí</button><button type="button" aria-pressed="false">No</button><button type="button" aria-pressed="false">No sé</button></div></div>
+      <label class="c">Instagram o web actual <small>Opcional</small><input type="text" id="f-ig" placeholder="@tunegocio"></label>
+      <label class="c">¿Algo más que debamos saber? <small>Opcional</small><textarea id="f-nota" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" id="f-acepto"><span>Acepto los términos del servicio y que Pragui use mis datos para contactarme sobre este pedido.</span></label>
+      <span class="err" id="e-acepto"></span>
+      <div class="acciones">
+        <button type="button" class="btn-am" id="pagar">Ir a pagar <span id="montoPago"></span></button>
+        <button type="button" class="btn-verde" id="cotizar">Enviar cotización por WhatsApp</button>
+      </div>
+      <span class="nota" id="notaPago"></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="total" id="barraTotal">
+  <div class="in">
+    <div class="bloque"><small id="lblHoy">Pagas hoy</small><b id="hoy">$0</b></div>
+    <div class="bloque"><small id="lblLuego">Luego, cada mes</small><b id="luego">$0</b></div>
+    <div class="resumen" id="resumen"></div>
+    <button type="button" class="btn-am" id="fijar">Fijar producto →</button>
+    <span class="falta" id="falta"></span>
+  </div>
+</div>
+
+<script>
+/* ============ DATOS (editar aquí) ============ */
+const WHATSAPP = '56935593285';
+const URL_PAGO = 'https://pragui.com/checkout';
+const MESES_ANUAL = 10; // pago anual = 10 meses (2 gratis)
+
+const PLANES = [
+  { id: 'inicial', nombre: 'Inicial', para: 'Para la pyme que está partiendo.', mes: 19990, creditos: 5, creditosAnual: 8,
+    recursos: [['Hosting, seguridad y respaldo semanal', 1], ['Dominio .cl incluido', 1], ['1 correo con tu dominio', 1], ['3 tickets de soporte al mes', 1], ['Panel para editar tus contenidos', 0], ['Estadísticas de visitas', 0], ['Prioridad en la fila de trabajo', 0]] },
+  { id: 'crecimiento', nombre: 'Crecimiento', para: 'Para el negocio que ya vende y quiere más.', mes: 44990, creditos: 15, creditosAnual: 22,
+    recursos: [['Hosting, seguridad y respaldo diario', 1], ['Dominio .cl incluido', 1], ['3 correos con tu dominio', 1], ['8 tickets de soporte al mes', 1], ['Panel para editar tus contenidos', 1], ['Estadísticas de visitas', 0], ['Prioridad en la fila de trabajo', 0]] },
+  { id: 'empresa', nombre: 'Empresa', para: 'Nos hacemos cargo de todo.', mes: 54990, creditos: 40, creditosAnual: 60, destacado: true,
+    recursos: [['Hosting, seguridad y respaldo diario externo', 1], ['Dominio .cl incluido', 1], ['10 correos con tu dominio', 1], ['Soporte sin límite de tickets', 1], ['Panel para editar tus contenidos', 1], ['Estadísticas de visitas', 1], ['Prioridad en la fila de trabajo', 1]] },
+];
+const NIVEL = { inicial: 0, crecimiento: 1, empresa: 2 };
+
+const MODELOS = [
+  { id: 'contactar', nombre: 'Conocer y contactar', d: 'Servicios, oficios y profesionales' },
+  { id: 'local', nombre: 'Pedir en el local', d: 'Restaurantes, cafés y bares' },
+  { id: 'comprar', nombre: 'Comprar', d: 'Tiendas con productos' },
+  { id: 'agendar', nombre: 'Agendar', d: 'Consultas, salones, clases y espacios' },
+];
+
+// tipo: 'mes' | 'uno' | 'cot'. inc: { modelo: nivel desde el que viene incluido (0 Inicial, 1 Crecimiento, 2 Empresa) }
+const SERVICIOS = [
+  // conocer y contactar
+  { id: 'landing', n: 'Web de hasta 4 secciones', d: 'Tu página principal.', tipo: 'uno', p: 39990, para: ['contactar'], inc: { contactar: 0 } },
+  { id: 'wsp', n: 'WhatsApp y formulario de contacto', d: 'Te escriben directo.', tipo: 'uno', p: 9990, para: ['contactar', 'agendar'], inc: { contactar: 0, agendar: 0 } },
+  { id: 'mapa', n: 'Ubicación en mapa', d: 'Para que te encuentren.', tipo: 'uno', p: 4990, para: ['contactar', 'local', 'agendar'], inc: { contactar: 0, local: 0, agendar: 0 } },
+  { id: 'galeria', n: 'Galería de trabajos', d: 'Muestra tus proyectos con fotos.', tipo: 'uno', p: 14990, para: ['contactar'], inc: { contactar: 1 } },
+  { id: 'cotizfotos', n: 'Cotización con fotos', d: 'Tu cliente describe el trabajo y adjunta fotos.', tipo: 'uno', p: 9990, para: ['contactar'], inc: { contactar: 1 } },
+  { id: 'paginas', n: '3 páginas adicionales', d: 'Más espacio para contar lo que haces.', tipo: 'uno', p: 19990, para: ['contactar', 'agendar'], inc: { contactar: 2, agendar: 2 } },
+  { id: 'blog', n: 'Novedades o blog', d: 'Publica noticias y aparece más en Google.', tipo: 'mes', p: 3990, para: ['contactar', 'agendar'], inc: { contactar: 2 } },
+  // pedir en el local
+  { id: 'carta', n: 'Carta digital con fotos', d: 'Tu menú siempre actualizado.', tipo: 'uno', p: 39990, para: ['local'], inc: { local: 0 } },
+  { id: 'qr', n: '10 códigos QR para mesas', d: 'Listos para imprimir.', tipo: 'uno', p: 9990, para: ['local'], inc: { local: 0 } },
+  { id: 'bilingue', n: 'Carta en dos idiomas', d: 'Español e inglés.', tipo: 'uno', p: 14990, para: ['local'], inc: { local: 1 } },
+  { id: 'retiro', n: 'Pedidos para retiro', d: 'Piden desde la carta y te llega a WhatsApp.', tipo: 'mes', p: 4990, para: ['local'], inc: { local: 1 } },
+  { id: 'qrextra', n: '10 códigos QR adicionales', d: 'Para más mesas o espacios.', tipo: 'uno', p: 9990, para: ['local'], inc: { local: 2 } },
+  // comprar
+  { id: 'catalogo', n: 'Catálogo de 30 productos', d: 'Con tallas, colores y stock.', tipo: 'uno', p: 59990, para: ['comprar'], inc: { comprar: 0 } },
+  { id: 'pedidowsp', n: 'Pedido directo a tu WhatsApp', d: 'El carrito te llega ordenado.', tipo: 'uno', p: 9990, para: ['comprar'], inc: { comprar: 0 } },
+  { id: 'ofertas', n: 'Ofertas programadas', d: 'Descuentos que empiezan y terminan solos.', tipo: 'mes', p: 3990, para: ['comprar'], inc: { comprar: 1 } },
+  { id: 'despacho', n: 'Despacho por comuna', d: 'Costos de envío según zona.', tipo: 'uno', p: 19990, para: ['comprar'], inc: { comprar: 1 } },
+  { id: 'pago', n: 'Pago en línea', d: 'Mercado Pago o Webpay.', tipo: 'uno', p: 39990, para: ['comprar'], inc: { comprar: 2 } },
+  { id: 'carga', n: 'Carga de 30 productos más', d: 'Nosotros subimos tus productos.', tipo: 'uno', p: 30000, para: ['comprar'], inc: { comprar: 2 } },
+  { id: 'stats', n: 'Estadísticas de ventas', d: 'Qué vendes más y cuándo.', tipo: 'mes', p: 4990, para: ['comprar', 'local'], inc: { comprar: 2, local: 2 } },
+  // agendar
+  { id: 'agenda', n: 'Agenda de horas en línea', d: 'Con servicios, precios y confirmación por correo.', tipo: 'uno', p: 49990, para: ['agendar'], inc: { agendar: 0 } },
+  { id: 'profes', n: 'Varios profesionales', d: 'Cada uno con su propia agenda.', tipo: 'mes', p: 4990, para: ['agendar'], inc: { agendar: 1 } },
+  { id: 'espacios', n: 'Reserva de espacios', d: 'Canchas, cabañas, salas o equipos.', tipo: 'uno', p: 29990, para: ['agendar'], inc: { agendar: 1 } },
+  { id: 'recordatorio', n: 'Recordatorios por WhatsApp', d: 'Aviso automático antes de cada hora.', tipo: 'mes', p: 6990, para: ['agendar'], inc: { agendar: 2 } },
+  { id: 'adelanto', n: 'Pago anticipado de reservas', d: 'Cobra al reservar y evita ausencias.', tipo: 'uno', p: 39990, para: ['agendar'], inc: { agendar: 2 } },
+  // para todos
+  { id: 'logo', n: 'Logo y colores de marca', d: 'Diseñamos tu identidad básica.', tipo: 'uno', p: 49990, para: 'todos', inc: {} },
+  { id: 'textos', n: 'Redacción de textos', d: 'Escribimos los textos de tu web.', tipo: 'uno', p: 19990, para: 'todos', inc: {} },
+  { id: 'maps', n: 'Ficha en Google Maps', d: 'Creamos u ordenamos tu ficha.', tipo: 'uno', p: 14990, para: 'todos', inc: {} },
+  { id: 'resenas', n: 'Reseñas de clientes', d: 'Estrellas y comentarios que tú apruebas.', tipo: 'mes', p: 2990, para: 'todos', inc: {} },
+  { id: 'correo', n: 'Correo extra con tu dominio', d: 'Una casilla adicional.', tipo: 'mes', p: 1990, para: 'todos', inc: {} },
+  // a cotizar
+  { id: 'mesa', n: 'Pedido directo a la mesa', d: 'El pedido llega a cocina desde la mesa.', tipo: 'cot', para: ['local'], inc: {} },
+  { id: 'caja', n: 'Conexión con tu caja o inventario', d: 'Integración con tu sistema actual.', tipo: 'cot', para: ['comprar', 'local'], inc: {} },
+  { id: 'camaras', n: 'Cámaras de seguridad', d: 'Instalación y acceso desde el celular.', tipo: 'cot', para: 'todos', inc: {} },
+  { id: 'app', n: 'App propia', d: 'Tu negocio en una app.', tipo: 'cot', para: 'todos', inc: {} },
+];
+
+/* ============ LÓGICA ============ */
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const clp = (n) => '$' + Math.round(n).toLocaleString('es-CL');
+const est = { plan: 'empresa', modelo: '', extra: new Set(), ciclo: 'anual', logo: '', dominio: '' };
+const nombrePlanDesde = (n) => PLANES[n].nombre;
+const cred = (p) => est.ciclo === 'anual' ? p.creditosAnual : p.creditos;
+
+const disponible = (s) => est.modelo && (s.para === 'todos' || s.para.includes(est.modelo));
+const incluido = (s) => s.inc[est.modelo] !== undefined && NIVEL[est.plan] >= s.inc[est.modelo];
+const mejoraEn = (s) => s.inc[est.modelo] !== undefined && NIVEL[est.plan] < s.inc[est.modelo] ? nombrePlanDesde(s.inc[est.modelo]) : '';
+
+function pintaPlanes() {
+  const anual = est.ciclo === 'anual';
+  $('#planes').innerHTML = PLANES.map((p) => `<button type="button" class="plan ${p.destacado ? 'destacado' : ''}" data-plan="${p.id}" aria-pressed="${est.plan === p.id}">
+    ${p.destacado ? '<span class="sello">Recomendado</span>' : ''}<span class="marca">✓</span>
+    <div><h2>${p.nombre}</h2><p class="para">${p.para}</p></div>
+    <div class="precio"><b>${clp(anual ? p.mes * MESES_ANUAL / 12 : p.mes)}</b><span>/mes</span></div>
+    <span class="det">${anual ? `${clp(p.mes * MESES_ANUAL)} al año · ahorras ${clp(p.mes * (12 - MESES_ANUAL))}` : 'Sin permanencia · pago mes a mes'}</span>
+    <ul class="recursos">${p.recursos.map(([t, si]) => `<li class="${si ? '' : 'no'}">${t}</li>`).join('')}</ul>
+    <span class="creditos">+${cred(p)} créditos cada mes</span>${anual ? '' : `<span class="det" style="margin-top:-10px">Con pago anual: +${p.creditosAnual} créditos al mes</span>`}
+    <span class="cta-plan">${est.plan === p.id ? 'Plan elegido' : 'Elegir ' + p.nombre}</span></button>`).join('');
+  $$('[data-plan]').forEach((b) => b.addEventListener('click', () => { est.plan = b.dataset.plan; limpiar(); pinta(); }));
+}
+function pintaModelos() {
+  $('#modelos').innerHTML = MODELOS.map((m) => `<button type="button" class="modelo" data-mod="${m.id}" aria-pressed="${est.modelo === m.id}"><span class="gratis">Sin costo</span><b>${m.nombre}</b><span>${m.d}</span></button>`).join('');
+  $$('[data-mod]').forEach((b) => b.addEventListener('click', () => { est.modelo = b.dataset.mod; limpiar(); pinta(); $('#servicios').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+}
+function limpiar() { SERVICIOS.forEach((s) => { if (!disponible(s) || incluido(s)) est.extra.delete(s.id); }); }
+
+function pintaServicios() {
+  if (!est.modelo) { $('#servicios').innerHTML = ''; $('#subServ').textContent = 'Elige tu tipo de negocio para ver todo lo que trae tu plan.'; return; }
+  const plan = PLANES.find((p) => p.id === est.plan);
+  $('#subServ').textContent = `Lo marcado en gris ya viene en tu plan ${plan.nombre}. Lo demás es opcional.`;
+  const fila = (s) => {
+    if (incluido(s)) return `<label class="serv incl"><input type="checkbox" checked disabled><span class="t"><b>${s.n}</b><span>${s.d}</span></span><span class="p">Incluido</span></label>`;
+    const m = mejoraEn(s);
+    return `<label class="serv"><input type="checkbox" data-x="${s.id}" ${est.extra.has(s.id) ? 'checked' : ''}><span class="t"><b>${s.n}</b><span>${s.d}</span>${m ? `<span class="mejora">Incluido en el plan ${m}</span>` : ''}</span><span class="p">${s.tipo === 'cot' ? 'Cotizar' : clp(s.p) + (s.tipo === 'mes' ? '/mes' : '')}</span></label>`;
+  };
+  const grupo = (tipo, tit, eti, ayuda) => {
+    const l = SERVICIOS.filter((s) => s.tipo === tipo && disponible(s)).sort((a, b) => incluido(b) - incluido(a));
+    return `<div class="col"><h3><span class="tipo ${tipo}">${eti}</span>${tit}</h3><p class="ayuda">${ayuda}</p>${l.length ? l.map(fila).join('') : '<p class="vacio">Nada de este tipo para tu negocio.</p>'}</div>`;
+  };
+  $('#servicios').innerHTML = grupo('uno', 'Funciones', 'Una vez', 'Se construyen una vez. Las incluidas no tienen costo.') +
+    grupo('mes', 'Servicios mensuales', 'Cada mes', 'Se suman a tu plan si los agregas.') + grupo('cot', 'Proyectos especiales', 'A cotizar', 'Requieren conversar. Te enviamos el precio exacto.');
+  $$('[data-x]').forEach((c) => c.addEventListener('change', () => { c.checked ? est.extra.add(c.dataset.x) : est.extra.delete(c.dataset.x); pintaTotal(); }));
+}
+
+function calcular() {
+  const plan = PLANES.find((p) => p.id === est.plan), anual = est.ciclo === 'anual';
+  const x = SERVICIOS.filter((s) => est.extra.has(s.id));
+  const unicos = x.filter((s) => s.tipo === 'uno'), mensuales = x.filter((s) => s.tipo === 'mes'), cot = x.filter((s) => s.tipo === 'cot');
+  const extrasMes = mensuales.reduce((a, s) => a + s.p, 0), extrasUno = unicos.reduce((a, s) => a + s.p, 0);
+  const planHoy = anual ? plan.mes * MESES_ANUAL : plan.mes;
+  const hoy = planHoy + extrasUno + (anual ? extrasMes * 12 : extrasMes);
+  const luego = anual ? planHoy + extrasMes * 12 : plan.mes + extrasMes;
+  const inclLista = est.modelo ? SERVICIOS.filter((s) => disponible(s) && incluido(s)) : [];
+  return { plan, anual, unicos, mensuales, cot, hoy, luego, inclLista };
+}
+function pintaTotal() {
+  const r = calcular();
+  $('#hoy').textContent = clp(r.hoy) + (r.cot.length ? ' + cotización' : '');
+  $('#lblHoy').textContent = r.anual ? 'Pagas hoy (1 año de plan)' : 'Pagas hoy (primer mes)';
+  $('#lblLuego').textContent = r.anual ? 'Renovación, en 12 meses' : 'Luego, cada mes';
+  $('#luego').textContent = clp(r.luego);
+  const m = MODELOS.find((x) => x.id === est.modelo);
+  $('#resumen').textContent = `Plan ${r.plan.nombre}${m ? ' · ' + m.nombre + ' · ' + r.inclLista.length + ' funciones incluidas' : ''}${r.unicos.length + r.mensuales.length ? ' · ' + (r.unicos.length + r.mensuales.length) + ' extras' : ''} · ${cred(r.plan)} créditos/mes`;
+  $('#falta').textContent = '';
+}
+function pinta() { pintaPlanes(); pintaModelos(); pintaServicios(); pintaTotal(); }
+
+$$('[data-ciclo]').forEach((b) => b.addEventListener('click', () => { est.ciclo = b.dataset.ciclo; $$('[data-ciclo]').forEach((x) => x.setAttribute('aria-pressed', x === b)); pinta(); }));
+
+function fijar() {
+  if (!est.modelo) { $('#falta').textContent = 'Elige qué hacen tus clientes en tu web.'; $('#modelos').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const r = calcular(), m = MODELOS.find((x) => x.id === est.modelo);
+  $('#fijo').innerHTML = `<b class="t">Plan ${r.plan.nombre} · ${m.nombre} · pago ${r.anual ? 'anual' : 'mensual'}</b>
+    <span>Incluye: ${r.inclLista.map((s) => s.n).join(', ')}</span>
+    ${r.unicos.length ? `<span>Extras únicos: ${r.unicos.map((s) => s.n).join(', ')}</span>` : ''}
+    ${r.mensuales.length ? `<span>Extras mensuales: ${r.mensuales.map((s) => s.n).join(', ')}</span>` : ''}
+    ${r.cot.length ? `<span>A cotizar: ${r.cot.map((s) => s.n).join(', ')}</span>` : ''}
+    <span style="margin-top:6px">Pagas hoy <b>${clp(r.hoy)}</b> · ${r.anual ? 'renovación anual' : 'luego'} <b>${clp(r.luego)}${r.anual ? '' : '/mes'}</b> · ${cred(r.plan)} créditos al mes</span>`;
+  const soloCot = r.cot.length > 0;
+  $('#pagar').disabled = soloCot; $('#montoPago').textContent = soloCot ? '' : clp(r.hoy);
+  $('#notaPago').textContent = soloCot ? 'Elegiste proyectos a cotizar: envíanos la cotización y te respondemos con el total en 24 horas.' : 'También puedes enviarnos la cotización si prefieres conversar antes de pagar.';
+  $('#config').classList.add('oculto'); $('#barraTotal').classList.add('oculto'); $('#datos').classList.remove('oculto'); scrollTo(0, 0);
+}
+$('#fijar').addEventListener('click', fijar);
+$('#volver').addEventListener('click', () => { $('#datos').classList.add('oculto'); $('#config').classList.remove('oculto'); $('#barraTotal').classList.remove('oculto'); scrollTo(0, 0); });
+
+// formulario
+$$('[data-seg]').forEach((g) => g.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { est[g.dataset.seg] = b.textContent; g.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); const e = $('#e-' + g.dataset.seg); if (e) e.textContent = ''; })));
+const rut = $('#f-rut'), wsp = $('#f-wsp');
+rut.addEventListener('input', () => { const t = rut.value.toUpperCase().replace(/[^0-9K]/g, '').slice(0, 9); rut.value = t.length < 2 ? t : t.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '-' + t.slice(-1); });
+wsp.addEventListener('input', () => { let v = wsp.value.replace(/\D/g, ''); if (v.startsWith('569') && v.length > 9) v = v.slice(3); else if (v.length > 8 && v[0] === '9') v = v.slice(1); wsp.value = v.slice(0, 8); });
+['nombre', 'apellido', 'rut', 'local', 'wsp', 'correo', 'comuna'].forEach((k) => $('#f-' + k).addEventListener('input', () => { $('#e-' + k).textContent = ''; $('#f-' + k).removeAttribute('aria-invalid'); }));
+$('#f-acepto').addEventListener('change', () => { $('#e-acepto').textContent = ''; });
+function rutOk(r) { const t = r.toUpperCase().replace(/[^0-9K]/g, ''); if (t.length < 8) return false; const c = t.slice(0, -1), dv = t.slice(-1); let s = 0, m = 2; for (let i = c.length - 1; i >= 0; i--) { s += +c[i] * m; m = m === 7 ? 2 : m + 1; } const x = 11 - (s % 11); return dv === (x === 11 ? '0' : x === 10 ? 'K' : String(x)); }
+function validar() {
+  const v = (id) => $('#f-' + id).value.trim();
+  const E = { nombre: v('nombre') ? '' : 'Escribe tu nombre.', apellido: v('apellido') ? '' : 'Escribe tu apellido.', rut: rutOk(v('rut')) ? '' : 'Revisa el RUT: el dígito verificador no calza.',
+    local: v('local') ? '' : 'Escribe el nombre de tu negocio.', wsp: v('wsp').length === 8 ? '' : 'Escribe los 8 números después del +56 9.',
+    correo: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('correo')) ? '' : 'Revisa tu correo.', comuna: v('comuna') ? '' : 'Escribe tu comuna.',
+    logo: est.logo ? '' : 'Elige una opción.', acepto: $('#f-acepto').checked ? '' : 'Marca la casilla para continuar.' };
+  Object.entries(E).forEach(([k, m]) => { $('#e-' + k).textContent = m; const i = $('#f-' + k); if (i && i.type !== 'checkbox') i.toggleAttribute('aria-invalid', !!m); });
+  const p = Object.keys(E).find((k) => E[k]); if (p) { $('#e-' + p).scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; } return true;
+}
+function mensaje() {
+  const r = calcular(), v = (id) => $('#f-' + id).value.trim(), m = MODELOS.find((x) => x.id === est.modelo), l = [];
+  l.push('Hola Pragui, quiero cotizar mi web.', '');
+  l.push(`*Cliente:* ${v('nombre')} ${v('apellido')} · RUT ${v('rut')}`, `*Negocio:* ${v('local')} · ${v('comuna')}`, `*Contacto:* +56 9 ${v('wsp')} · ${v('correo')}`, `*Logo:* ${est.logo} · *Dominio:* ${est.dominio || 'no indicado'}`);
+  if (v('ig')) l.push(`*Instagram/web:* ${v('ig')}`);
+  l.push('', `*Plan:* ${r.plan.nombre} · pago ${r.anual ? 'anual' : 'mensual'} (${cred(r.plan)} créditos/mes)`, `*Tipo de negocio:* ${m.nombre}`, `*Incluye:* ${r.inclLista.map((s) => s.n).join(', ')}`);
+  if (r.unicos.length) l.push(`*Extras únicos:* ${r.unicos.map((s) => `${s.n} (${clp(s.p)})`).join(', ')}`);
+  if (r.mensuales.length) l.push(`*Extras mensuales:* ${r.mensuales.map((s) => `${s.n} (${clp(s.p)}/mes)`).join(', ')}`);
+  if (r.cot.length) l.push(`*A cotizar:* ${r.cot.map((s) => s.n).join(', ')}`);
+  l.push('', `*Pago inicial:* ${clp(r.hoy)}${r.cot.length ? ' + lo que se cotice' : ''}`, r.anual ? `*Renovación anual:* ${clp(r.luego)}` : `*Luego:* ${clp(r.luego)}/mes`);
+  if (v('nota')) l.push('', `*Nota:* ${v('nota')}`);
+  return l.join('\n');
+}
+$('#cotizar').addEventListener('click', () => { if (validar()) window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensaje()), '_blank', 'noopener'); });
+$('#pagar').addEventListener('click', () => { if (!validar()) return; const r = calcular(); location.href = URL_PAGO + '?' + new URLSearchParams({ plan: r.plan.id, ciclo: est.ciclo, modelo: est.modelo, extras: [...est.extra].join(','), total: r.hoy }); });
+
+pinta();
+</script>
+</body>
+</html>

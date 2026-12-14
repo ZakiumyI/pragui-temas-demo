@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda de créditos · PRAGUI</title>
+<style>
+:root{--marino:#0f2342;--marino-2:#1b3358;--verde:#0b8f6f;--verde-2:#0aa27e;--verde-suave:#e3f4ee;--fondo:#f3f6fa;--panel:#fff;--linea:#d9e1ea;--gris:#5a6577;--gris-2:#8b95a5;--amarillo:#ffc94d;--sobre-am:#1d1500;--azul-suave:#e2ebf9;--ambar-suave:#fff1cf;--err:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fondo);color:var(--marino);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--verde-2);outline-offset:2px}
+.oculto{display:none!important}
+
+header{background:#eaf1f8;border-bottom:1px solid var(--linea)}
+.barra{max-width:1240px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo i{width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid var(--linea);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:var(--verde)}
+.logo b{display:block;font-size:19px;font-weight:800;line-height:1}.logo span{font-size:12px;color:var(--gris)}
+.usuario{display:flex;align-items:center;gap:10px;font-size:14px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--marino);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.usuario small{display:block;color:var(--gris);font-size:12px;line-height:1.2}
+
+main{max-width:1240px;margin:0 auto;padding:28px 22px 80px}
+
+/* tarjeta del negocio y saldo */
+.negocio{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:stretch;margin-bottom:22px}
+@media (max-width:860px){.negocio{grid-template-columns:1fr}}
+.ficha{background:var(--panel);border:1px solid var(--linea);border-radius:18px;padding:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ficha .ico{width:56px;height:56px;border-radius:14px;background:var(--verde-suave);color:var(--verde);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;flex:none}
+.ficha h1{margin:0;font-size:24px;font-weight:800;line-height:1.1}
+.ficha .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:10px;background:#eef3f8}
+.pill.v{background:var(--verde-suave);color:var(--verde)}
+.saldo{background:var(--marino);color:#fff;border-radius:18px;padding:22px 26px;display:flex;flex-direction:column;gap:4px;min-width:300px}
+.saldo small{color:#b8c6db;font-size:13px}
+.saldo b{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.saldo b span{font-size:18px;font-weight:600;color:#7fe0c0;margin-left:6px}
+.saldo .prox{font-size:13px;color:#b8c6db}
+.saldo .barrita{height:6px;border-radius:3px;background:#1d3a63;margin-top:8px;overflow:hidden}
+.saldo .barrita i{display:block;height:100%;background:#7fe0c0}
+
+/* pestañas */
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--linea);margin:6px 0 22px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:12px 16px;font-weight:600;color:var(--gris);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--marino);border-bottom-color:var(--verde)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--verde-suave);color:var(--verde);font-size:12px}
+
+/* filtros */
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filtros button{min-height:40px;padding:0 14px;border:1.5px solid var(--linea);background:#fff;border-radius:20px;cursor:pointer;font-size:14px}
+.filtros button[aria-pressed=true]{background:var(--marino);border-color:var(--marino);color:#fff}
+
+/* catálogo */
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.item{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.item .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.item h3{margin:0;font-size:16px;line-height:1.3}
+.item p{margin:0;font-size:13px;color:var(--gris);flex:1}
+.tipo{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:8px;white-space:nowrap}
+.tipo.f{background:var(--verde-suave);color:var(--verde)}.tipo.m{background:var(--azul-suave);color:var(--marino-2)}.tipo.s{background:var(--ambar-suave);color:#6a4b00}.tipo.g{background:#fff;color:var(--verde);border:1.5px solid var(--verde)}
+.item.gratis{border-style:dashed;background:#fbfdfc}
+.item .como{font-size:13px;background:var(--fondo);border-radius:10px;padding:8px 10px;color:var(--marino)}
+.item .gratis-tag{font-size:20px;font-weight:800;color:var(--verde)}
+.btn-link{background:none;border:0;padding:0;font:inherit;font-size:13px;font-weight:600;color:var(--marino-2);text-decoration:underline;cursor:pointer;align-self:flex-start}
+.incluido{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--verde-suave);border-radius:16px;padding:16px 20px;margin-bottom:16px}
+.incluido a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.incluido h2{margin:0 0 2px;font-size:17px}.incluido p{margin:0;font-size:14px;color:#24533f}
+.costo{display:flex;align-items:baseline;gap:6px}
+.costo b{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.costo span{font-size:13px;color:var(--gris)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;border:0;font-weight:700;cursor:pointer;padding:0 16px}
+.btn.verde{background:var(--verde);color:#fff}
+.btn.borde{background:#fff;border:1.5px solid var(--linea);color:var(--marino)}
+.btn.am{background:var(--amarillo);color:var(--sobre-am);box-shadow:0 4px 0 #d8a326}
+.btn:disabled{background:#eef1f5;color:var(--gris-2);cursor:not-allowed;box-shadow:none}
+.estado-item{font-size:12px;font-weight:600;color:var(--gris)}
+.item.tengo{background:#f7f9fb}
+.item.tengo h3{color:var(--gris)}
+
+/* a medida */
+.medida{background:linear-gradient(135deg,#0f2342,#173a62);color:#fff;border-radius:18px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;margin-top:22px}
+@media (max-width:860px){.medida{grid-template-columns:1fr}}
+.medida h2{margin:0 0 6px;font-size:22px}
+.medida p{margin:0;color:#b8c6db;font-size:14px}
+.medida label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.medida input,.medida textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #2e4a72;background:#13294b;color:#fff}
+.medida input::placeholder,.medida textarea::placeholder{color:#7f92b0}
+
+/* listas */
+.tabla{background:var(--panel);border:1px solid var(--linea);border-radius:16px;overflow:hidden}
+.fila{display:grid;grid-template-columns:110px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--linea);font-size:14px}
+.fila:first-child{border-top:0}
+.fila .f{color:var(--gris);font-size:13px}
+.fila .d b{display:block}.fila .d span{color:var(--gris);font-size:13px}
+.mas{color:var(--verde);font-weight:800}.menos{color:var(--marino);font-weight:800}
+.estado{font-size:12px;font-weight:700;padding:4px 10px;border-radius:10px;white-space:nowrap}
+.estado.cola{background:#eef1f5;color:var(--gris)}.estado.dev{background:var(--azul-suave);color:var(--marino-2)}.estado.listo{background:var(--verde-suave);color:var(--verde)}.estado.est{background:var(--ambar-suave);color:#6a4b00}
+@media (max-width:640px){.fila{grid-template-columns:1fr auto}.fila .f{grid-column:1/-1}}
+
+/* reglas e invitación */
+.lado{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px}
+.caja{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:20px}
+.caja h3{margin:0 0 10px;font-size:16px}
+.caja ul{margin:0;padding-left:18px;font-size:14px;color:var(--gris);display:flex;flex-direction:column;gap:6px}
+.codigo{display:flex;gap:8px;align-items:center;margin-top:10px}
+.codigo code{flex:1;font-size:18px;font-weight:800;letter-spacing:.08em;background:#eef3f8;border-radius:10px;padding:10px 14px}
+
+/* modal */
+.velo{position:fixed;inset:0;background:rgba(15,35,66,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.modal h2{margin:0;font-size:20px}
+.cuenta{background:#f3f6fa;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.cuenta div{display:flex;justify-content:space-between}
+.cuenta .tot{border-top:1px solid var(--linea);padding-top:6px;font-weight:800}
+.modal .acc{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.verej{background:none;border:0;padding:0;color:var(--verde);font-weight:700;font-size:13px;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.velo-ej{position:fixed;inset:0;background:rgba(15,35,66,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:55}
+.ej{background:#fff;border-radius:18px;width:min(980px,100%);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.ej-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--linea)}
+.ej-cab h2{margin:0;font-size:18px}
+.ej-cab small{display:block;color:var(--gris);font-size:13px;font-weight:400}
+.cerrar{width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);background:#fff;font-size:20px;cursor:pointer;flex:none}
+.ej-var{display:flex;gap:8px;padding:12px 20px;flex-wrap:wrap;background:#f7f9fb;border-bottom:1px solid var(--linea)}
+.ej-var button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--linea);background:#fff;cursor:pointer;font-size:14px;font-weight:600}
+.ej-var button[aria-pressed=true]{background:var(--marino);border-color:var(--marino);color:#fff}
+.ej-var button em{font-style:normal;font-weight:700;color:var(--verde);margin-left:4px}
+.ej-var button[aria-pressed=true] em{color:#7fe0c0}
+.ej-vista{flex:1;min-height:360px;background:#e9eef4;padding:14px;display:flex}
+.ej-vista iframe{flex:1;width:100%;min-height:360px;border:0;border-radius:12px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.ej-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid var(--linea);flex-wrap:wrap}
+.ej-pie span{font-size:14px;color:var(--gris)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--marino);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.proto{font-size:12px;color:var(--gris);text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <div class="logo"><i>p</i><span><b>PRAGUI</b><span>Pragmatic tech, clear UI</span></span></div>
+    <div class="usuario"><span class="avatar" id="iniciales"></span><span><b id="usuarioNombre"></b><small id="usuarioRol"></small></span></div>
+  </div>
+</header>
+
+<main>
+  <section class="negocio">
+    <div class="ficha">
+      <span class="ico" id="negIni"></span>
+      <div>
+        <h1 id="negNombre"></h1>
+        <div class="meta" id="negMeta"></div>
+      </div>
+    </div>
+    <div class="saldo" aria-live="polite">
+      <small>Créditos de <span id="negNombre2"></span></small>
+      <b id="saldo">0<span>créditos</span></b>
+      <span class="prox" id="prox"></span>
+      <div class="barrita" title="Saldo respecto del tope"><i id="barraTope"></i></div>
+      <span class="prox" id="tope"></span>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="tienda" aria-selected="true">Tienda</button>
+    <button type="button" role="tab" data-tab="canjes" aria-selected="false">Mis canjes <span class="cnt" id="cntCanjes">0</span></button>
+    <button type="button" role="tab" data-tab="movs" aria-selected="false">Movimientos</button>
+  </div>
+
+  <!-- TIENDA -->
+  <section data-panel="tienda">
+    <div class="incluido">
+      <div><h2>Tu contenido lo cambias tú, gratis y sin límite</h2><p>Textos, precios, fotos, horario y secciones nuevas se cambian desde tu panel. Los créditos son para funciones nuevas y para el trabajo que hacemos nosotros.</p></div>
+      <a class="btn verde" id="irPanel" href="#" target="_blank" rel="noopener">Abrir mi panel</a>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar">
+      <button type="button" data-f="todo" aria-pressed="true">Todo</button>
+      <button type="button" data-f="f" aria-pressed="false">Funciones nuevas</button>
+      <button type="button" data-f="m" aria-pressed="false">Servicios mensuales</button>
+      <button type="button" data-f="s" aria-pressed="false">Lo hacemos por ti</button>
+      <button type="button" data-f="g" aria-pressed="false">Gratis en tu panel</button>
+      <button type="button" data-f="alcance" aria-pressed="false">Me alcanza</button>
+    </div>
+    <div class="cat" id="catalogo"></div>
+
+    <div class="medida">
+      <div><h2>¿Necesitas algo que no está aquí?</h2><p>Cuéntanos qué quieres y te respondemos en 24 horas con cuántos créditos cuesta. Los desarrollos a medida se pagan con créditos: 1 hora de trabajo = 20 créditos.</p></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <label>¿Qué necesitas?<input id="mTitulo" placeholder="Ej.: una sección de preguntas frecuentes"></label>
+        <label>Cuéntanos más <textarea id="mDesc" rows="3" placeholder="Para qué lo quieres, cómo te imaginas que funcione, si tienes un ejemplo..."></textarea></label>
+        <span id="mErr" style="font-size:13px;color:#ffb4ab"></span>
+        <button type="button" class="btn am" id="mEnviar" style="align-self:flex-start">Pedir estimación</button>
+      </div>
+    </div>
+
+    <div class="lado">
+      <div class="caja">
+        <h3>Cómo funcionan tus créditos</h3>
+        <ul>
+          <li>Cambiar textos, precios, fotos y agregar secciones desde tu panel no gasta créditos.</li>
+          <li>Son de tu negocio, no de una persona. Si más adelante sumas usuarios, todos usan el mismo saldo.</li>
+          <li>Recibes créditos cada mes según tu plan. Con pago anual recibes más.</li>
+          <li>No vencen mientras tu plan esté activo. Puedes acumular hasta <b id="topeTxt"></b>.</li>
+          <li>Se canjean por servicios, nunca por dinero, y no se transfieren a otro negocio.</li>
+          <li>¿No te alcanza? Completas la diferencia pagando $1.000 por crédito.</li>
+          <li>Puedes canjear un mes gratis de tu plan como máximo cada 6 meses.</li>
+          <li>Los trabajos canjeados entran a nuestra fila y te avisamos por WhatsApp en cada etapa.</li>
+        </ul>
+      </div>
+      <div class="caja">
+        <h3>Invita a otro negocio</h3>
+        <p style="margin:0;font-size:14px;color:var(--gris)">Si un negocio contrata con tu código, los dos reciben <b>30 créditos</b>.</p>
+        <div class="codigo"><code id="codigoInv"></code><button type="button" class="btn borde" id="copiar">Copiar</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MIS CANJES -->
+  <section data-panel="canjes" class="oculto"><div class="tabla" id="tablaCanjes"></div></section>
+
+  <!-- MOVIMIENTOS -->
+  <section data-panel="movs" class="oculto"><div class="tabla" id="tablaMovs"></div></section>
+
+  <p class="proto">Prototipo: los datos son de ejemplo y los canjes se guardan solo mientras la página esté abierta.</p>
+</main>
+
+<div class="velo-ej oculto" id="veloEj" role="dialog" aria-modal="true" aria-labelledby="ejTit">
+  <div class="ej">
+    <div class="ej-cab"><h2 id="ejTit"></h2><button type="button" class="cerrar" id="ejCerrar" aria-label="Cerrar">×</button></div>
+    <div class="ej-var" id="ejVar" role="group" aria-label="Versiones"></div>
+    <div class="ej-vista"><iframe id="ejFrame" title="Vista de ejemplo" sandbox="allow-scripts"></iframe></div>
+    <div class="ej-pie"><span id="ejInfo"></span><button type="button" class="btn verde" id="ejElegir">Elegir esta versión</button></div>
+  </div>
+</div>
+
+<div class="velo oculto" id="velo" role="dialog" aria-modal="true" aria-labelledby="mdTit">
+  <div class="modal">
+    <h2 id="mdTit"></h2>
+    <p id="mdDesc" style="margin:0;font-size:14px;color:var(--gris)"></p>
+    <div id="mdOpc"></div>
+    <div class="cuenta" id="mdCuenta"></div>
+    <p id="mdNota" style="margin:0;font-size:13px;color:var(--gris)"></p>
+    <div class="acc"><button type="button" class="btn borde" id="mdNo">Cancelar</button><button type="button" class="btn verde" id="mdSi">Confirmar canje</button></div>
+  </div>
+</div>
+
+<script>
+/* ============ DATOS (en producción vienen del servidor) ============ */
+// Los créditos pertenecen al NEGOCIO. Hoy: 1 negocio ↔ 1 usuario. Mañana: usuarios[] con varios.
+const negocio = {
+  id: 'neg_0042', nombre: 'Café Andén', modelo: 'local', modeloNombre: 'Pedir en el local',
+  plan: 'crecimiento', planNombre: 'Crecimiento', ciclo: 'anual', creditosMes: 22, proximoAbono: '1 de enero',
+  creditos: 32, tope: 300, codigoInvitacion: 'ANDEN-7K2M', ultimoMesGratis: null,
+  tiene: ['carta', 'qr', 'bilingue', 'retiro', 'mapa'],          // funciones activas (incluidas o canjeadas)
+  usuarios: [{ nombre: 'Camila Rojas', rol: 'Dueña' }],
+};
+
+// costo en créditos (1 crédito ≈ $1.000).
+// tipo: f = función nueva (plugin o configuración técnica, una vez), m = servicio mensual,
+//       s = lo hacemos por ti (trabajo de Pragui), g = gratis: el dueño lo hace solo desde su panel (no se canjea)
+const URL_PANEL = 'https://cafeanden.cl/wp-admin'; // en producción: el panel del negocio
+const CATALOGO = [
+  { id: 'pago', n: 'Pago en línea', d: 'Mercado Pago o Webpay en tus pedidos. Conectamos tu cuenta y probamos pagos reales.', tipo: 'f', c: 40, para: ['local', 'comprar', 'agendar'] },
+  { id: 'reservas', n: 'Reserva de mesas', d: 'Tus clientes reservan desde la web y te llega el aviso.', tipo: 'f', c: 30, para: ['local'] },
+  { id: 'bilingue', n: 'Carta en dos idiomas', d: 'Español e inglés, con la traducción hecha por nosotros.', tipo: 'f', c: 15, para: ['local'] },
+  { id: 'qrextra', n: '10 códigos QR para imprimir', d: 'Diseñados con tu marca, para más mesas, la terraza o la barra.', tipo: 'f', c: 10, para: ['local'] },
+  { id: 'resenas', n: 'Reseñas de Google en tu web', d: 'Tus reseñas de Google Maps aparecen solas en tu web y se actualizan.', tipo: 'm', c: 3, para: 'todos' },
+  { id: 'stats', n: 'Estadísticas de visitas', d: 'Cuánta gente entra, desde dónde y qué mira más. Resumen cada mes.', tipo: 'm', c: 5, para: 'todos' },
+  { id: 'correo', n: 'Correo extra con tu dominio', d: 'Una casilla adicional, por ejemplo pedidos@tunegocio.cl.', tipo: 'm', c: 2, para: 'todos' },
+  { id: 'porti', n: 'Cambio rápido por WhatsApp', d: 'Nos mandas la foto, el precio o el texto y lo cambiamos nosotros. Cada cambio de hasta 15 minutos.', tipo: 's', c: 5, para: 'todos', cant: true, unidad: ['cambio', 'cambios'] },
+  { id: 'hora', n: '1 hora de desarrollo', d: 'Un ajuste o una mejora a medida que no puedes hacer desde el panel.', tipo: 's', c: 20, para: 'todos', cant: true, unidad: ['hora', 'horas'] },
+  { id: 'pagina', n: 'Página nueva armada por nosotros', d: 'Diseño y textos listos, por ejemplo "Eventos" o "Quiénes somos".', tipo: 's', c: 25, para: 'todos' },
+  { id: 'carga', n: 'Carga de 30 productos o platos', d: 'Nosotros los subimos con fotos, descripciones y precios.', tipo: 's', c: 30, para: 'todos' },
+  { id: 'textos', n: 'Redacción de textos', d: 'Reescribimos los textos de tu web para que vendan más.', tipo: 's', c: 20, para: 'todos' },
+  { id: 'maps', n: 'Ficha en Google Maps', d: 'Creamos u ordenamos tu ficha de Google para que te encuentren.', tipo: 's', c: 15, para: 'todos' },
+  { id: 'logo', n: 'Logo y colores de marca', d: 'Diseñamos tu identidad básica.', tipo: 's', c: 50, para: 'todos' },
+  { id: 'mesgratis', n: '1 mes gratis de tu plan', d: 'Descontamos un mes de tu próxima renovación.', tipo: 's', c: 45, para: 'todos', mesGratis: true },
+  { id: 'contenido', n: 'Textos, precios y fotos', d: 'Cambia la carta, el horario o las fotos cuando quieras.', tipo: 'g', como: 'Panel → Páginas → elige la página → haz clic en lo que quieras cambiar.', para: 'todos' },
+  { id: 'galeria', n: 'Galería de fotos', d: 'En cuadrícula, mosaico o carrusel.', tipo: 'g', como: 'Panel → Páginas → editar → botón + → Patrones → "Pragui: galería".', para: 'todos' },
+  { id: 'resenasmanual', n: 'Sección de reseñas', d: 'Copias las reseñas que más te gustan y las muestras en tu web.', tipo: 'g', como: 'Panel → Páginas → editar → botón + → Patrones → "Pragui: reseñas".', para: 'todos' },
+  { id: 'paginas', n: 'Páginas nuevas', d: 'Las armas tú con nuestras secciones.', tipo: 'g', como: 'Panel → Páginas → Añadir nueva → usa las secciones "Pragui".', para: 'todos' },
+];
+
+let canjes = [
+  { fecha: '28 nov', n: 'Carta en dos idiomas', c: 15, estado: 'listo' },
+  { fecha: '5 dic', n: '1 hora de desarrollo', c: 20, estado: 'dev', nota: 'Botón para pedir por WhatsApp desde cada plato' },
+];
+let movs = [
+  { fecha: '1 dic', d: 'Abono mensual · plan Crecimiento anual', c: +22 },
+  { fecha: '5 dic', d: 'Canje · 1 hora de desarrollo', c: -20 },
+  { fecha: '20 nov', d: 'Bono por invitar a Panadería Sur', c: +30 },
+  { fecha: '28 nov', d: 'Canje · Carta en dos idiomas', c: -15 },
+  { fecha: '1 nov', d: 'Créditos de bienvenida', c: +70 },
+];
+
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+/* ============ EJEMPLOS ============
+   Prototipo: cada versión se dibuja aquí con HTML de muestra.
+   En producción: src apunta a la sección real de un molde, p. ej. https://demos.pragui.com/cafe-1/#galeria */
+const FOTO = (i) => `linear-gradient(${(i * 47) % 360}deg, hsl(${(i * 53) % 360} 45% 62%), hsl(${(i * 53 + 40) % 360} 50% 38%))`;
+const BASE_CSS = '<style>body{margin:0;font-family:system-ui,sans-serif;color:#0f2342;background:#fff}h2{margin:0 0 4px;font-size:22px}p{margin:0 0 16px;color:#5a6577;font-size:14px}.w{padding:24px}button{font:inherit;cursor:pointer}</style>';
+const fotos = (n) => Array.from({ length: n }, (_, i) => FOTO(i + 1));
+const EJEMPLOS = {
+  galeria: [
+    { n: 'Cuadrícula', html: () => `${BASE_CSS}<style>.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.g div{aspect-ratio:1;border-radius:8px;cursor:zoom-in}#lb{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center}#lb div{width:70%;aspect-ratio:4/3;border-radius:12px}</style><div class="w"><h2>Nuestro local</h2><p>Toca una foto para verla en grande.</p><div class="g">${fotos(8).map((f) => `<div style="background:${f}" onclick="lb.style.display='flex';lb.firstChild.style.background='${f}'"></div>`).join('')}</div></div><div id="lb" onclick="this.style.display='none'"><div></div></div>` },
+    { n: 'Mosaico', html: () => `${BASE_CSS}<style>.g{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:90px;gap:8px}.g div{border-radius:10px}.g div:nth-child(1){grid-column:span 2;grid-row:span 2}.g div:nth-child(4){grid-row:span 2}.g div:nth-child(6){grid-column:span 2}</style><div class="w"><h2>Nuestro local</h2><p>Fotos destacadas en distintos tamaños.</p><div class="g">${fotos(7).map((f) => `<div style="background:${f}"></div>`).join('')}</div></div>` },
+    { n: 'Carrusel', html: () => `${BASE_CSS}<style>.c{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/8}.s{position:absolute;inset:0;transition:opacity .4s}.c button{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:#fff}.pv{left:12px}.nx{right:12px}.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}.dots i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}.dots i.on{background:#0b8f6f}</style><div class="w"><h2>Nuestro local</h2><p>Usa las flechas.</p><div class="c">${fotos(5).map((f, i) => `<div class="s" style="background:${f};opacity:${i ? 0 : 1}"></div>`).join('')}<button class="pv" onclick="m(-1)">‹</button><button class="nx" onclick="m(1)">›</button></div><div class="dots">${fotos(5).map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></div><script>let k=0;function m(d){const s=document.querySelectorAll('.s'),t=document.querySelectorAll('.dots i');s[k].style.opacity=0;t[k].className='';k=(k+d+s.length)%s.length;s[k].style.opacity=1;t[k].className='on'}<\/script>` },
+  ],
+  qrextra: [
+    { n: 'Clásico', html: () => qrHtml('#0f2342', '#fff', 'Escanea para ver la carta') },
+    { n: 'Con tu logo', html: () => qrHtml('#0b8f6f', '#f4fbf8', 'Café Andén · Carta digital', true) },
+    { n: 'Tarjeta de mesa', html: () => qrHtml('#1d1500', '#ffc94d', 'Mesa 7 · Pide desde tu celular', true, true) },
+  ],
+  resenas: [
+    { n: 'Lista', html: () => `${BASE_CSS}<div class="w"><h2>Lo que dicen nuestros clientes</h2><p>4,8 de 5 · 126 reseñas</p>${RES.map(([a, t, e]) => `<div style="border-top:1px solid #e3e8ef;padding:12px 0"><b>${a}</b> <span style="color:#f2a900">${'★'.repeat(e)}${'☆'.repeat(5 - e)}</span><div style="color:#5a6577;font-size:14px">${t}</div></div>`).join('')}</div>` },
+    { n: 'Destacadas', html: () => `${BASE_CSS}<div class="w" style="background:#f3f6fa;min-height:100%"><h2 style="text-align:center">4,8 ★★★★★</h2><p style="text-align:center">Basado en 126 reseñas</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">${RES.map(([a, t]) => `<div style="background:#fff;border-radius:12px;padding:16px;font-size:14px"><div style="color:#f2a900">★★★★★</div><p style="color:#0f2342;margin:8px 0">"${t}"</p><b style="font-size:13px">${a}</b></div>`).join('')}</div></div>` },
+  ],
+  reservas: [
+    { n: 'Formulario simple', html: () => `${BASE_CSS}<style>label{display:block;font-size:13px;font-weight:600;margin-bottom:10px}input,select{display:block;width:100%;margin-top:4px;padding:10px;border:1.5px solid #d9e1ea;border-radius:8px;font:inherit}</style><div class="w" style="max-width:420px"><h2>Reserva tu mesa</h2><p>Te confirmamos por WhatsApp.</p><label>Fecha<input type="date"></label><label>Hora<select><option>13:00</option><option>13:30</option><option>20:00</option></select></label><label>Personas<select><option>2</option><option>4</option><option>6</option></select></label><button style="width:100%;padding:12px;border:0;border-radius:10px;background:#0b8f6f;color:#fff;font-weight:700" onclick="this.textContent='¡Listo! Te escribimos para confirmar'">Reservar</button></div>` },
+    { n: 'Calendario visual', extra: 10, html: () => `${BASE_CSS}<style>.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}.cal b{font-size:12px;color:#5a6577;text-align:center}.cal button{aspect-ratio:1;border:1.5px solid #d9e1ea;border-radius:8px;background:#fff}.cal button.x{background:#f1f3f6;color:#b6bdc8;cursor:not-allowed}.cal button.on,.hs button.on{background:#0f2342;color:#fff;border-color:#0f2342}.hs{display:flex;gap:6px;flex-wrap:wrap}.hs button{padding:8px 12px;border:1.5px solid #d9e1ea;border-radius:16px;background:#fff}</style><div class="w"><h2>Reserva tu mesa · diciembre</h2><p>Elige un día y una hora.</p><div class="cal">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d) => `<b>${d}</b>`).join('')}${Array.from({ length: 28 }, (_, i) => `<button class="${i % 6 === 2 ? 'x' : ''}" onclick="if(!this.classList.contains('x')){document.querySelectorAll('.cal button').forEach(b=>b.classList.remove('on'));this.classList.add('on')}">${i + 1}</button>`).join('')}</div><div class="hs">${['13:00', '13:30', '14:00', '20:00', '20:30', '21:00'].map((h) => `<button onclick="document.querySelectorAll('.hs button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${h}</button>`).join('')}</div></div>` },
+  ],
+  pago: [
+    { n: 'Mercado Pago', html: () => pagoHtml('Mercado Pago', '#00a6e0') },
+    { n: 'Webpay', html: () => pagoHtml('Webpay', '#d6006e') },
+  ],
+};
+EJEMPLOS.resenasmanual = EJEMPLOS.resenas;
+const RES = [['Fernanda M.', 'El mejor café de la zona, y la atención es muy buena.', 5], ['Jorge P.', 'Pedí desde la mesa con el QR y llegó rapidísimo.', 5], ['Valentina R.', 'Muy rico todo, volveré con amigos.', 4]];
+function qrHtml(c1, c2, txt, logo = false, mesa = false) {
+  const celdas = Array.from({ length: 121 }, (_, i) => { const x = i % 11, y = (i / 11) | 0, esq = (x < 3 && y < 3) || (x > 7 && y < 3) || (x < 3 && y > 7); return `<i style="background:${esq || ((x * 7 + y * 13 + x * y) % 3 === 0) ? c1 : 'transparent'}"></i>`; }).join('');
+  return `${BASE_CSS}<div style="min-height:100%;display:flex;align-items:center;justify-content:center;background:#e9eef4;padding:24px;box-sizing:border-box"><div style="background:${c2};border-radius:${mesa ? '18px 18px 4px 4px' : '16px'};padding:24px;text-align:center;width:230px;box-shadow:0 10px 30px rgba(0,0,0,.12)">${logo ? `<div style="font-weight:800;font-size:18px;color:${c1};margin-bottom:10px">Café Andén</div>` : ''}<div style="display:grid;grid-template-columns:repeat(11,1fr);gap:2px;background:#fff;padding:10px;border-radius:10px">${celdas.replace(/<i /g, '<i style="aspect-ratio:1;display:block;" ').replace(/style="aspect-ratio:1;display:block;" style="/g, 'style="aspect-ratio:1;display:block;')}</div><div style="margin-top:12px;font-weight:700;color:${c1};font-size:14px">${txt}</div></div></div>`;
+}
+function pagoHtml(nombre, color) {
+  return `${BASE_CSS}<div class="w" style="max-width:420px"><h2>Tu pedido</h2><p>2 × Capuccino · 1 × Torta de zanahoria</p><div style="display:flex;justify-content:space-between;font-weight:700;border-top:1px solid #e3e8ef;padding-top:12px;margin-bottom:14px"><span>Total</span><span>$9.400</span></div><button style="width:100%;padding:14px;border:0;border-radius:10px;background:${color};color:#fff;font-weight:800" onclick="this.textContent='Redirigiendo a ${nombre}…'">Pagar con ${nombre}</button><p style="margin-top:10px;font-size:12px">La plata llega directo a tu cuenta de ${nombre}.</p></div>`;
+}
+
+let ejItem = null, ejSel = 0;
+function verEjemplos(id) {
+  ejItem = CATALOGO.find((i) => i.id === id); ejSel = 0;
+  $('#ejTit').innerHTML = `${ejItem.n}<small>Prueba cada versión y elige la que te guste.</small>`;
+  pintaEj(); $('#veloEj').classList.remove('oculto'); $('#ejCerrar').focus();
+}
+function pintaEj() {
+  const vs = EJEMPLOS[ejItem.id], v = vs[ejSel], tiene = negocio.tiene.includes(ejItem.id);
+  $('#ejVar').innerHTML = vs.map((x, i) => `<button type="button" data-v="${i}" aria-pressed="${i === ejSel}">${x.n}${x.extra ? `<em>+${x.extra}</em>` : ''}</button>`).join('');
+  $$('[data-v]').forEach((b) => b.addEventListener('click', () => { ejSel = +b.dataset.v; pintaEj(); }));
+  $('#ejFrame').srcdoc = v.html();
+  const costo = ejItem.c + (v.extra || 0);
+  if (ejItem.tipo === 'g') {
+    $('#ejInfo').innerHTML = `<b>Gratis.</b> ${ejItem.como}`;
+    $('#ejElegir').disabled = false; $('#ejElegir').className = 'btn borde';
+    $('#ejElegir').textContent = 'Prefiero que lo hagan ustedes (5 créditos)';
+    return;
+  }
+  $('#ejElegir').className = 'btn verde'; $('#ejElegir').textContent = 'Elegir esta versión';
+  $('#ejInfo').textContent = tiene ? 'Ya tienes esta función. Si quieres cambiar de versión, pídelo como desarrollo a medida.' : `${v.n}: ${costo} créditos${ejItem.tipo === 'm' ? ' por mes' : ''}`;
+  $('#ejElegir').disabled = tiene;
+}
+function cerrarEj() { $('#veloEj').classList.add('oculto'); }
+$('#ejCerrar').addEventListener('click', cerrarEj);
+$('#veloEj').addEventListener('click', (e) => { if (e.target.id === 'veloEj') cerrarEj(); });
+$('#ejElegir').addEventListener('click', () => {
+  const v = EJEMPLOS[ejItem.id][ejSel]; cerrarEj();
+  if (ejItem.tipo === 'g') pedirPorTi(`Agregar ${ejItem.n.toLowerCase()} · versión ${v.n}`);
+  else abrir(ejItem, v);
+});
+function pedirPorTi(nota) { abrir(CATALOGO.find((i) => i.id === 'porti'), null, nota); }
+
+/* ============ LÓGICA ============ */
+const VALOR_CREDITO = 1000; // $ por crédito al completar con pago
+const URL_PAGO = 'https://pragui.com/checkout/creditos';
+const clp = (n) => '$' + Math.round(n).toLocaleString('es-CL');
+const hoy = () => new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'short' }).replace('.', '');
+let filtro = 'todo';
+
+function cabecera() {
+  const u = negocio.usuarios[0];
+  $('#iniciales').textContent = u.nombre.split(' ').map((x) => x[0]).join('').slice(0, 2);
+  $('#usuarioNombre').textContent = u.nombre; $('#usuarioRol').textContent = `${u.rol} · ${negocio.nombre}`;
+  $('#negIni').textContent = negocio.nombre[0];
+  $('#negNombre').textContent = negocio.nombre; $('#negNombre2').textContent = negocio.nombre;
+  $('#negMeta').innerHTML = `<span class="pill v">Plan ${negocio.planNombre} · ${negocio.ciclo}</span><span class="pill">${negocio.modeloNombre}</span><span class="pill">${negocio.usuarios.length} usuario</span>`;
+  $('#saldo').innerHTML = `${negocio.creditos}<span>créditos</span>`;
+  $('#prox').textContent = `+${negocio.creditosMes} créditos el ${negocio.proximoAbono}`;
+  $('#barraTope').style.width = Math.min(100, negocio.creditos / negocio.tope * 100) + '%';
+  $('#tope').textContent = `Tope de acumulación: ${negocio.tope} créditos`;
+  $('#topeTxt').textContent = negocio.tope + ' créditos';
+  $('#codigoInv').textContent = negocio.codigoInvitacion;
+  $('#cntCanjes').textContent = canjes.filter((c) => c.estado !== 'listo').length;
+}
+
+function pintaCatalogo() {
+  const lista = CATALOGO.filter((i) => (i.para === 'todos' || i.para.includes(negocio.modelo)))
+    .filter((i) => filtro === 'todo' || (filtro === 'alcance' ? i.tipo !== 'g' && i.c <= negocio.creditos : i.tipo === filtro))
+    .sort((a, b) => (a.tipo === 'g') - (b.tipo === 'g'));
+  const eti = { f: ['f', 'Función'], m: ['m', 'Mensual'], s: ['s', 'Por ti'], g: ['g', 'Gratis'] };
+  $('#catalogo').innerHTML = lista.map((i) => {
+    if (i.tipo === 'g') return `<article class="item gratis"><div class="top"><h3>${i.n}</h3><span class="tipo g">${eti.g[1]}</span></div>
+      <p>${i.d}</p><div class="como">${i.como}</div>${EJEMPLOS[i.id] ? `<button type="button" class="verej" data-ej="${i.id}">Ver ejemplos (${EJEMPLOS[i.id].length})</button>` : ''}<div class="gratis-tag">Incluido en tu plan</div><button type="button" class="btn-link" data-porti="Ayuda con: ${i.n.toLowerCase()}. ">¿Prefieres que lo hagamos? 5 créditos por cambio</button></article>`;
+    const tiene = negocio.tiene.includes(i.id);
+    const falta = i.c - negocio.creditos;
+    let boton;
+    if (tiene) boton = `<span class="estado-item">✓ Ya lo tienes</span>`;
+    else if (falta > 0 && i.mesGratis) boton = `<button type="button" class="btn" disabled>Te faltan ${falta} créditos</button>`;
+    else if (falta > 0) boton = `<button type="button" class="btn am" data-canje="${i.id}">Completar con ${clp(falta * VALOR_CREDITO)}</button>`;
+    else boton = `<button type="button" class="btn verde" data-canje="${i.id}">Canjear</button>`;
+    return `<article class="item ${tiene ? 'tengo' : ''}"><div class="top"><h3>${i.n}</h3><span class="tipo ${eti[i.tipo][0]}">${eti[i.tipo][1]}</span></div>
+      <p>${i.d}</p>${EJEMPLOS[i.id] ? `<button type="button" class="verej" data-ej="${i.id}">Ver ejemplos (${EJEMPLOS[i.id].length})</button>` : ''}<div class="costo"><b>${i.c}</b><span>créditos${i.tipo === 'm' ? ' por mes' : i.cant ? ' por ' + i.unidad[0] : ''}</span></div>${boton}</article>`;
+  }).join('') || '<p style="color:var(--gris)">No hay nada en este filtro.</p>';
+  $$('[data-canje]').forEach((b) => b.addEventListener('click', () => abrir(CATALOGO.find((i) => i.id === b.dataset.canje))));
+  $$('[data-ej]').forEach((b) => b.addEventListener('click', () => verEjemplos(b.dataset.ej)));
+  $$('[data-porti]').forEach((b) => b.addEventListener('click', () => pedirPorTi(b.dataset.porti)));
+}
+
+/* modal de canje */
+let actual = null, cantidad = 1, variante = null;
+function abrir(item, v = null, notaPre = '') {
+  variante = v; actual = v ? { ...item, n: `${item.n} · ${v.n}`, c: item.c + (v.extra || 0) } : item; item = actual; cantidad = item.tipo === 'm' ? 3 : 1;
+  $('#mdTit').textContent = item.n; $('#mdDesc').textContent = item.d;
+  if (item.tipo === 'm') $('#mdOpc').innerHTML = `<label style="font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:6px">¿Por cuántos meses?<select id="mdCant" style="min-height:44px;border:1.5px solid var(--linea);border-radius:10px;padding:0 10px">${[1, 3, 6, 12].map((m) => `<option value="${m}" ${m === 3 ? 'selected' : ''}>${m} ${m === 1 ? 'mes' : 'meses'}</option>`).join('')}</select></label>`;
+  else if (item.cant) $('#mdOpc').innerHTML = `<label style="font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:6px">¿Cuántos ${item.unidad[1]}?<select id="mdCant" style="min-height:44px;border:1.5px solid var(--linea);border-radius:10px;padding:0 10px">${[1, 2, 3, 4].map((h) => `<option value="${h}">${h} ${h === 1 ? item.unidad[0] : item.unidad[1]}</option>`).join('')}</select></label><label style="font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:6px;margin-top:10px">¿Qué quieres que hagamos?<textarea id="mdTxt" rows="2" style="border:1.5px solid var(--linea);border-radius:10px;padding:10px">${notaPre}</textarea></label>`;
+  else $('#mdOpc').innerHTML = '';
+  const sel = $('#mdCant'); if (sel) sel.addEventListener('change', () => { cantidad = +sel.value; cuenta(); });
+  cuenta(); $('#velo').classList.remove('oculto'); $('#mdSi').focus();
+}
+function cuenta() {
+  const total = actual.c * cantidad, falta = Math.max(0, total - negocio.creditos), usa = total - falta;
+  let bloqueo = '';
+  if (actual.mesGratis && falta > 0) bloqueo = `Te faltan ${falta} créditos. El mes gratis solo se canjea con créditos.`;
+  if (actual.mesGratis && negocio.ultimoMesGratis) bloqueo = 'Ya canjeaste un mes gratis en los últimos 6 meses.';
+  $('#mdCuenta').innerHTML = `<div><span>${actual.n}${cantidad > 1 ? ' × ' + cantidad : ''}</span><span>${total} créditos</span></div>
+    <div><span>Usas de tu saldo</span><span>−${usa}</span></div>
+    ${falta > 0 && !bloqueo ? `<div><span>Completas ${falta} créditos × ${clp(VALOR_CREDITO)}</span><span>${clp(falta * VALOR_CREDITO)}</span></div>` : ''}
+    <div class="tot"><span>${falta > 0 && !bloqueo ? 'Pagas ahora' : 'Te quedan'}</span><span>${falta > 0 && !bloqueo ? clp(falta * VALOR_CREDITO) : (negocio.creditos - usa) + ' créditos'}</span></div>`;
+  const base = actual.mesGratis ? 'Se descuenta de tu próxima renovación. No necesitas hacer nada más.' : actual.tipo === 'm' ? 'Se activa en tu web en menos de 24 horas.' : 'Entra a nuestra fila de trabajo. Te avisamos por WhatsApp cuando partamos y cuando esté listo.';
+  $('#mdNota').textContent = bloqueo || (falta > 0 ? `Usamos todo tu saldo y pagas solo la diferencia. ${base}` : base);
+  $('#mdNota').style.color = bloqueo ? 'var(--err)' : 'var(--gris)';
+  const si = $('#mdSi');
+  si.disabled = !!bloqueo;
+  si.className = 'btn ' + (falta > 0 && !bloqueo ? 'am' : 'verde');
+  si.textContent = falta > 0 && !bloqueo ? `Pagar ${clp(falta * VALOR_CREDITO)} y canjear` : 'Confirmar canje';
+}
+function cerrar() { $('#velo').classList.add('oculto'); actual = null; }
+$('#mdNo').addEventListener('click', cerrar);
+$('#velo').addEventListener('click', (e) => { if (e.target.id === 'velo') cerrar(); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('#velo').classList.contains('oculto')) cerrar(); else if (!$('#veloEj').classList.contains('oculto')) cerrarEj(); });
+$('#mdSi').addEventListener('click', () => {
+  const total = actual.c * cantidad, falta = Math.max(0, total - negocio.creditos), nota = $('#mdTxt') ? $('#mdTxt').value.trim() : '';
+  const nombre = actual.n + (cantidad > 1 ? (actual.tipo === 'm' ? ` (${cantidad} meses)` : ` × ${cantidad}`) : '');
+  const aplicar = () => {
+    if (falta > 0) { negocio.creditos += falta; movs.unshift({ fecha: hoy(), d: `Compra de ${falta} créditos · ${clp(falta * VALOR_CREDITO)}`, c: +falta }); }
+    negocio.creditos -= total;
+    canjes.unshift({ fecha: hoy(), n: nombre, c: total, estado: actual.tipo === 'm' || actual.mesGratis ? 'listo' : 'cola', nota });
+    movs.unshift({ fecha: hoy(), d: 'Canje · ' + nombre, c: -total });
+    if (actual.tipo === 'f') negocio.tiene.push(actual.id);
+    if (variante) actual = CATALOGO.find((i) => i.id === actual.id);
+    if (actual.mesGratis) negocio.ultimoMesGratis = hoy();
+    aviso(falta > 0 ? `Pago recibido. Canjeaste ${nombre}.` : `Canjeaste ${nombre}. Te quedan ${negocio.creditos} créditos.`);
+    cerrar(); todo();
+  };
+  if (falta > 0) {
+    // En producción: ir a URL_PAGO con ?negocio=…&creditos=falta&canje=… y aplicar el canje cuando el pago se confirme.
+    const si = $('#mdSi'); si.disabled = true; si.textContent = 'Procesando pago…';
+    setTimeout(aplicar, 900);
+  } else aplicar();
+});
+
+/* a medida */
+$('#mEnviar').addEventListener('click', () => {
+  const t = $('#mTitulo').value.trim();
+  if (!t) { $('#mErr').textContent = 'Escribe qué necesitas.'; return; }
+  $('#mErr').textContent = '';
+  canjes.unshift({ fecha: hoy(), n: t, c: null, estado: 'est', nota: $('#mDesc').value.trim() });
+  $('#mTitulo').value = ''; $('#mDesc').value = '';
+  aviso('Recibimos tu pedido. Te respondemos en 24 horas con el costo en créditos.'); todo();
+});
+
+/* listas */
+const ESTADOS = { cola: ['cola', 'En fila'], dev: ['dev', 'En desarrollo'], listo: ['listo', 'Listo'], est: ['est', 'Esperando estimación'] };
+function pintaListas() {
+  $('#tablaCanjes').innerHTML = canjes.map((c) => `<div class="fila"><span class="f">${c.fecha}</span><span class="d"><b>${c.n}</b>${c.nota ? `<span>${c.nota}</span>` : ''}</span><span class="menos">${c.c === null ? '—' : '−' + c.c}</span><span class="estado ${ESTADOS[c.estado][0]}">${ESTADOS[c.estado][1]}</span></div>`).join('') || '<div class="fila">Aún no has canjeado nada.</div>';
+  $('#tablaMovs').innerHTML = movs.map((m) => `<div class="fila"><span class="f">${m.fecha}</span><span class="d"><b>${m.d}</b></span><span class="${m.c > 0 ? 'mas' : 'menos'}">${m.c > 0 ? '+' : '−'}${Math.abs(m.c)}</span><span></span></div>`).join('');
+}
+
+/* pestañas y filtros */
+$$('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+  $$('[data-tab]').forEach((x) => x.setAttribute('aria-selected', x === b));
+  $$('[data-panel]').forEach((p) => p.classList.toggle('oculto', p.dataset.panel !== b.dataset.tab));
+}));
+$$('[data-f]').forEach((b) => b.addEventListener('click', () => { filtro = b.dataset.f; $$('[data-f]').forEach((x) => x.setAttribute('aria-pressed', x === b)); pintaCatalogo(); }));
+$('#copiar').addEventListener('click', () => { navigator.clipboard?.writeText(negocio.codigoInvitacion); aviso('Código copiado.'); });
+
+function aviso(t) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); }
+function todo() { cabecera(); pintaCatalogo(); pintaListas(); }
+$('#irPanel').href = URL_PANEL;
+todo();
+</script>
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- temas: el misterio baja fase a fase ---------- */
+body{--rojo:#ff2b1c;--apagado:rgba(255,43,28,.07);
+  --fondo:#000;--tinta:#e6e1dc;--gris:#9a948f;--acento:#e6e1dc;--sobre:#000;--linea:#242222;--panel:#060606;
+  --titular:'Major Mono Display',monospace;--texto:'IBM Plex Mono',monospace}
+body[data-tema=f2]{--fondo:#070707;--acento:#f2efe9;--linea:#2a2a2a;--panel:#0c0c0c}
+body[data-tema=f3],body[data-tema=plan]{--fondo:#121316;--tinta:#ecebe8;--gris:#a7a5a0;--acento:#ffc857;--sobre:#1a1300;--linea:#2d2e33;--panel:#1a1b1f;--titular:'Sora',sans-serif;--texto:'Sora',sans-serif}
+body[data-tema=f4]{--fondo:#f3f2ee;--tinta:#161616;--gris:#57554f;--acento:#ffc857;--sobre:#1a1300;--linea:#d8d5ce;--panel:#fff;--titular:'Sora',sans-serif;--texto:'Sora',sans-serif}
+body[data-tema=planes]{--fondo:#f3f2ee;--tinta:#161616;--gris:#57554f;--acento:#ffc857;--sobre:#1a1300;--linea:#d8d5ce;--panel:#fff;--titular:'Sora',sans-serif;--texto:'Sora',sans-serif}
+body[data-tema=claro]{--fondo:#f6f6f3;--tinta:#1a1a1a;--gris:#545250;--acento:#ffc857;--sobre:#1a1300;--linea:#cfccc5;--panel:#fff;--titular:'Atkinson Hyperlegible',sans-serif;--texto:'Atkinson Hyperlegible',sans-serif}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fondo);color:var(--tinta);font-family:var(--texto);transition:background .6s,color .6s;padding-bottom:64px}
+a{color:var(--tinta);text-underline-offset:3px}
+body[data-tema=f4] a,body[data-tema=claro] a,body[data-tema=planes] a{color:#7a4f00}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+body[data-tema=claro] :focus-visible,body[data-tema=f4] :focus-visible{outline-color:#1a1a1a}
+.titular{font-family:var(--titular);font-weight:400}
+body[data-tema=f3] .titular,body[data-tema=f4] .titular,body[data-tema=planes] .titular,body[data-tema=plan] .titular,body[data-tema=claro] .titular{font-weight:700;letter-spacing:-.02em}
+.oculto{display:none!important}
+
+/* atmósfera solo mientras hay misterio */
+body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;transition:opacity .6s}
+body::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+body::after{background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.85) 100%)}
+body[data-tema=f2]::before{opacity:.5}
+body:not([data-tema=f1]):not([data-tema=f2])::before,body:not([data-tema=f1]):not([data-tema=f2])::after{opacity:0}
+
+/* ---------- reloj de 7 segmentos (siempre rojo) ---------- */
+.reloj{display:flex;align-items:flex-start;gap:clamp(6px,1.6vw,18px);filter:drop-shadow(0 0 6px rgba(255,43,28,.75)) drop-shadow(0 0 22px rgba(255,43,28,.35))}
+.grupo{display:flex;flex-direction:column;align-items:center;gap:14px}
+.digitos{display:flex;gap:calc(var(--w)*.22)}
+.dig{--t:calc(var(--w)*.17);position:relative;width:var(--w);height:calc(var(--w)*1.85);transform:skewX(-6deg)}
+.seg{position:absolute;background:var(--apagado)}
+.seg.on{background:var(--rojo)}
+.h{left:calc(var(--t)*.55);right:calc(var(--t)*.55);height:var(--t);clip-path:polygon(0 50%,18% 0,82% 0,100% 50%,82% 100%,18% 100%)}
+.v{width:var(--t);height:calc(50% - var(--t)*.75);clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%)}
+.sa{top:0}.sg{top:calc(50% - var(--t)/2)}.sd{bottom:0}
+.sf{left:0;top:calc(var(--t)*.55)}.sb{right:0;top:calc(var(--t)*.55)}
+.se{left:0;bottom:calc(var(--t)*.55)}.sc{right:0;bottom:calc(var(--t)*.55)}
+.dos{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--w)*.5);height:calc(var(--w)*1.85);padding:0 2px}
+.dos i{width:calc(var(--w)*.17);height:calc(var(--w)*.17);background:var(--rojo);display:block}
+.parpadeo .dos i{background:var(--apagado)}
+.etq{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.3em;color:#c4524a}
+.etq:empty{display:none}
+.carcasa{position:relative;display:inline-block;padding:clamp(20px,4vw,44px) clamp(18px,4vw,52px) 26px;background:linear-gradient(#0d0a09,#050404);border:1px solid #1d1311;border-radius:6px;box-shadow:inset 0 0 0 6px #070505,inset 0 0 40px rgba(0,0,0,.9),0 30px 80px rgba(0,0,0,.6)}
+.carcasa.chica{padding:12px 16px;border-radius:8px;box-shadow:inset 0 0 0 3px #070505}
+.tornillo{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3a3330,#0f0c0b)}
+.led{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.25em;color:#c4524a}
+.led i{width:8px;height:8px;border-radius:50%;background:var(--rojo);box-shadow:0 0 10px var(--rojo);animation:led 1s steps(2) infinite}
+@keyframes led{50%{opacity:.15}}
+
+/* ---------- prisma de preguntas ---------- */
+.prisma{--h:112px;width:min(880px,92vw);height:var(--h);perspective:1100px}
+.cubo{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:translateZ(calc(var(--h)/-2)) rotateX(0)}
+.cubo.gira{transition:transform 1.6s cubic-bezier(.75,0,.2,1);transform:translateZ(calc(var(--h)/-2)) rotateX(90deg)}
+.cara{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 28px;text-align:center;backface-visibility:hidden;background:linear-gradient(#111,#070707);border-top:1px solid #2e2e2e;border-bottom:1px solid #141414;font-family:'Major Mono Display',monospace;font-size:clamp(18px,2.6vw,30px);line-height:1.25;color:#e6e1dc}
+.cara.frente{transform:rotateX(0) translateZ(calc(var(--h)/2))}
+.cara.abajo{transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
+
+/* ---------- maquetación general ---------- */
+.centro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;padding:72px 20px;text-align:center}
+.cont{max-width:1120px;margin:0 auto;padding:64px 22px 100px;display:flex;flex-direction:column;gap:48px}
+.marca{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.titulo{margin:0;font-size:clamp(38px,6.2vw,80px);line-height:1.04}
+.sub{margin:0;font-size:17px;line-height:1.7;color:var(--gris);max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:1.5px solid var(--acento);color:var(--acento);background:transparent;text-decoration:none;font-size:15px;font-weight:600;cursor:pointer;border-radius:4px;transition:background .2s,color .2s}
+.btn:hover,.btn.lleno{background:var(--acento);color:var(--sobre)}
+body[data-tema=f4] .btn:not(.lleno),body[data-tema=claro] .btn:not(.lleno),body[data-tema=planes] .btn:not(.lleno){border-color:var(--tinta);color:var(--tinta)}
+body[data-tema=f4] .btn:not(.lleno):hover,body[data-tema=claro] .btn:not(.lleno):hover,body[data-tema=planes] .btn:not(.lleno):hover{background:var(--tinta);color:var(--fondo)}
+body[data-tema=f2] .btn{border-radius:0;letter-spacing:.12em;text-transform:uppercase;font-weight:500;font-size:13px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--linea);border:1px solid var(--linea)}
+.celda{background:var(--fondo);padding:30px;display:flex;flex-direction:column;gap:12px}
+.num{font-family:'Major Mono Display',monospace;font-size:40px;line-height:1}
+.pie{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:13px;color:var(--gris);border-top:1px solid var(--linea);padding-top:22px}
+.fila{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-top:1px solid var(--linea);font-size:15px}
+
+/* ---------- fase 3: mapa y niveles ---------- */
+.mapa{position:relative;height:340px;border:1px solid var(--linea);background:var(--panel);overflow:hidden;border-radius:10px}
+.mapa::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,var(--linea) 1px,transparent 1px);background-size:36px 36px;opacity:.6}
+.mapa::after{content:'';position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,rgba(255,200,87,.16),transparent 12%);border-radius:50%;animation:radar 6s linear infinite}
+@keyframes radar{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.pt{position:absolute;z-index:2;width:14px;height:14px;padding:0;border:0;border-radius:50%;background:var(--acento);transform:translate(-50%,-50%);cursor:pointer;box-shadow:0 0 0 0 rgba(255,200,87,.6);animation:pulso 2.4s infinite}
+.pt.sel{background:#fff;box-shadow:0 0 14px #fff}
+@keyframes pulso{70%{box-shadow:0 0 0 14px rgba(255,200,87,0)}}
+.niveles{border:1px solid var(--linea);background:var(--panel);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:22px}
+.barra{position:relative;height:12px;border-radius:6px;background:var(--linea);margin:18px 0 26px}
+.barra .lleno{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--acento);transition:width .5s}
+.marcador{position:absolute;top:-6px;width:2px;height:24px;background:var(--tinta);opacity:.5}
+.marcador span{position:absolute;top:28px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--gris);white-space:nowrap}
+.nivel{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--linea)}
+.nivel svg{flex:none}
+.nivel .q{flex:1;display:flex;flex-direction:column;gap:2px}
+.nivel .q b{font-size:16px}.nivel .q span{font-size:13px;color:var(--gris)}
+.nivel .p{font-weight:600;color:var(--acento);text-align:right}
+.nivel.bloq .p{color:var(--gris);font-weight:400}
+.nivel.bloq .q b{color:var(--gris)}
+.simular{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--gris);border:1px dashed var(--linea);padding:10px 14px;border-radius:8px}
+.simular input{flex:1;accent-color:var(--acento)}
+
+/* ---------- fase 4 ---------- */
+.podio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.bloque{width:100%;border-radius:10px 10px 0 0;background:#0b0b0b;color:#f3f2ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.bloque.oro{background:#1a1300;box-shadow:inset 0 0 0 2px var(--acento)}
+.bloque .dig{--w:28px}
+
+/* ---------- inscripción (clara y simple) ---------- */
+.vertical{min-height:calc(100vh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:48px 20px}
+.opcion{width:min(460px,100%);display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:24px;border:2px solid var(--linea);background:var(--panel);color:var(--tinta);text-decoration:none;text-align:left;cursor:pointer;border-radius:12px;transition:border-color .2s}
+.opcion:hover{border-color:var(--tinta)}
+.opcion b{font-size:22px}
+.opcion span{font-size:17px;line-height:1.5;color:var(--gris)}
+.opcion.principal{border-color:var(--acento);background:#fff7e3}
+.form{width:min(640px,100%);display:flex;flex-direction:column;gap:22px}
+.paso-txt{font-size:15px;color:var(--gris);font-weight:700}
+.pasos{display:flex;gap:6px}.pasos i{flex:1;height:6px;border-radius:3px;background:var(--linea)}.pasos i.on{background:var(--acento)}
+label.c,.grupo-c{display:flex;flex-direction:column;gap:8px;font-size:18px;font-weight:700}
+.ayuda{font-size:15px;font-weight:400;color:var(--gris);line-height:1.45}
+input,select,textarea{font:inherit;font-size:18px;font-weight:400;color:var(--tinta);background:#fff;border:2px solid var(--linea);padding:12px 14px;min-height:54px;width:100%;border-radius:8px}
+input:focus,textarea:focus{outline:none;border-color:var(--tinta)}
+input[aria-invalid=true]{border-color:#b3261e}
+.err{font-size:15px;font-weight:400;color:#b3261e}
+.err:empty{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:48px;padding:0 18px;border:2px solid var(--linea);background:#fff;color:var(--tinta);border-radius:24px;cursor:pointer;font-size:17px}
+.chips button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.prefijo{display:flex;align-items:stretch}.prefijo span{display:flex;align-items:center;padding:0 12px;border:2px solid var(--linea);border-right:0;border-radius:8px 0 0 8px;background:#eceae4;font-size:18px;font-weight:400;white-space:nowrap}
+.prefijo input{border-radius:0 8px 8px 0}
+.codigo{font-size:32px;text-align:center;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.ok{background:#e7f4ea;border:2px solid #2e7d4f;color:#1d5a37;border-radius:10px;padding:14px 16px;font-size:17px}
+.modelos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.modelo{border:2px solid var(--linea);background:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.modelo.sel{border-color:var(--tinta);box-shadow:0 0 0 3px var(--acento)}
+.modelo h3{margin:0;font-size:21px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:17px;font-weight:400;line-height:1.5;cursor:pointer}
+.check input{width:24px;height:24px;min-height:0;margin:2px 0 0;flex:none;accent-color:#1a1a1a}
+.ayudawsp{position:fixed;right:14px;bottom:14px;z-index:55;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:24px;background:#1f7a45;color:#fff!important;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+
+/* ---------- planes ---------- */
+.modo{display:inline-flex;padding:4px;border-radius:26px;background:#e6e3dc;gap:4px;align-self:flex-start}
+.modo button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:transparent;color:var(--tinta);font-weight:600;cursor:pointer}
+.modo button[aria-pressed=true]{background:#161616;color:#fff}
+.modo small{font-weight:600;color:#1d6b3f;margin-left:6px}
+.modo button[aria-pressed=true] small{color:#b6f0c9}
+.total{font-size:13px;color:var(--gris)}
+.planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;align-items:stretch}
+.plan-c{position:relative;background:#fff;border:1.5px solid var(--linea);border-radius:16px;padding:30px 26px;display:flex;flex-direction:column;gap:18px}
+.plan-c.estrella{border:2px solid #161616;box-shadow:0 18px 50px rgba(0,0,0,.12)}
+@media (min-width:900px){.plan-c.estrella{transform:translateY(-12px)}}
+.sello{position:absolute;top:-14px;left:26px;background:var(--acento);color:var(--sobre);font-size:13px;font-weight:700;padding:5px 12px;border-radius:14px}
+.plan-c h2{margin:0;font-size:26px;font-family:'Sora',sans-serif}
+.plan-c .para{margin:0;font-size:15px;color:var(--gris);line-height:1.5;min-height:45px}
+.precio{display:flex;flex-direction:column;gap:2px}
+.precio b{font-size:40px;letter-spacing:-.03em;line-height:1}
+.precio span{font-size:13px;color:var(--gris)}
+.incluye{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.4;flex:1}
+.incluye li{display:flex;gap:10px;align-items:flex-start}
+.incluye li svg{flex:none;margin-top:2px}
+.incluye li.extra{font-weight:600}
+.renueva{font-size:14px;color:var(--gris);border-top:1px solid var(--linea);padding-top:14px}
+.notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;font-size:14px;color:var(--gris);line-height:1.6}
+.notas div{border-top:1px solid var(--linea);padding-top:12px}
+.notas b{color:var(--tinta)}
+
+/* ---------- plan ---------- */
+.hito{display:grid;grid-template-columns:150px 22px minmax(0,1fr);gap:0 18px}
+.hito .f{padding:20px 0;text-align:right}
+.hito .f b{display:block;font-size:19px;font-weight:600}
+.hito .f span{font-size:13px;color:var(--gris)}
+.hito .eje{position:relative;display:flex;justify-content:center}
+.hito .eje::before{content:'';position:absolute;top:0;bottom:0;width:1px;background:var(--linea)}
+.hito .eje i{position:relative;margin-top:26px;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.hito .cuerpo{padding:18px 0 24px;border-bottom:1px solid var(--linea);display:flex;flex-direction:column;gap:9px}
+.hito h3{margin:0;font-size:18px;font-weight:600;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.chip{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);padding:2px 8px;border-radius:10px}
+.tarea{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;cursor:pointer}
+.tarea input{width:18px;height:18px;min-height:0;margin:3px 0 0;padding:0;flex:none;accent-color:var(--acento)}
+.tarea em{font-style:normal;color:var(--gris);font-size:13px}
+@media (max-width:620px){.hito{grid-template-columns:86px 16px minmax(0,1fr);gap:0 10px}.hito .f b{font-size:15px}}
+
+/* ---------- barra de prototipo ---------- */
+.proto{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 24px);padding:8px;background:rgba(14,14,14,.94);border:1px solid #333;font-family:'IBM Plex Mono',monospace;font-size:12px;border-radius:6px}
+.proto button,.proto a{min-height:36px;padding:0 12px;border:1px solid #333;background:transparent;color:#bbb;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;border-radius:4px}
+.proto .on{color:#000;background:#ffc857;border-color:#ffc857}
+.proto:not(.abierta) > :not(.abrir){display:none}
+
+@media (prefers-reduced-motion:reduce){.cubo.gira{transition:none}.led i,.pt,.mapa::after{animation:none}}
+</style>
+</head>
+<body data-tema="f1">
+
+<!-- ================= WEB PÚBLICA ================= -->
+<main id="web">
+
+<!-- FASE 1 · INTRIGA: solo el reloj y las preguntas -->
+<section data-fase="1" class="centro">
+  <span class="led"><i></i>en curso</span>
+  <div class="carcasa">
+    <span class="tornillo" style="left:10px;top:10px"></span><span class="tornillo" style="right:10px;top:10px"></span>
+    <span class="tornillo" style="left:10px;bottom:10px"></span><span class="tornillo" style="right:10px;bottom:10px"></span>
+    <div class="reloj" data-reloj style="--w:clamp(22px,4.6vw,58px)" role="timer"></div>
+  </div>
+  <div class="prisma" aria-live="polite">
+    <div class="cubo"><div class="cara frente"></div><div class="cara abajo"></div></div>
+  </div>
+  <p class="titular" style="margin:0;font-size:15px;color:var(--gris)">algo llega a cero.</p>
+</section>
+
+<!-- FASE 2 · REVELACIÓN: todavía oscuro, ya sin rojo -->
+<section data-fase="2" class="cont oculto">
+  <div class="marca">
+    <span class="titular" style="font-size:22px">cero <span style="color:var(--gris)">/ pragui</span></span>
+    <div class="carcasa chica"><div class="reloj" data-reloj style="--w:14px"></div></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:26px">
+    <h1 class="titulo titular">cuando llegue a cero, un negocio gana su web. gratis.</h1>
+    <p class="sub">Tu tienda online gratis, con hasta un año de hosting y soporte incluido: con tu logo, tus colores y tus productos, hecha por Pragui. El sorteo es en vivo el jueves 25 de marzo y cualquiera puede verificar el resultado.</p>
+    <p class="sub" style="color:var(--tinta)">Y mientras más negocios se sumen, más premios se desbloquean.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a class="btn lleno" href="#inscripcion">Tengo una invitación</a>
+      <a class="btn" href="https://wa.me/56935593285?text=Hola%2C%20quiero%20participar%20en%20Cero">Quiero participar</a>
+    </div>
+    <a href="#planes" style="font-size:14px;color:var(--gris)">Ver los planes de Pragui</a>
+  </div>
+  <div class="rejilla">
+    <div class="celda"><span class="num">1</span><b>Recibe tu invitación</b><span class="sub" style="font-size:15px">Te la entregamos en tu local, o la pides por WhatsApp si tu negocio es de Santiago o Concepción.</span></div>
+    <div class="celda"><span class="num">2</span><b>Inscríbete y elige tu web</b><span class="sub" style="font-size:15px">Escaneas el QR de la tarjeta, completas tus datos y eliges el modelo que más te gusta.</span></div>
+    <div class="celda"><span class="num">3</span><b>Mira el sorteo en vivo</b><span class="sub" style="font-size:15px">Jueves 25 de marzo. Usamos un número público al azar que cualquiera puede revisar.</span></div>
+  </div>
+  <div class="pie"><span>Solo Santiago y Concepción</span><span>Participación por invitación</span><span>Sorteo con el Faro de Aleatoriedad de la U. de Chile</span><a href="#">Bases del concurso</a></div>
+</section>
+
+<!-- FASE 3 · PARTICIPANTES: gris carbón y ámbar -->
+<section data-fase="3" class="cont oculto">
+  <div class="marca">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="carcasa chica" style="align-self:flex-start"><div class="reloj" data-reloj style="--w:14px"></div></div>
+      <h1 class="titulo titular" style="font-size:clamp(34px,5vw,60px)"><span data-inscritos>23</span> negocios esperan el cero</h1>
+    </div>
+    <a class="btn lleno" href="#inscripcion">Tengo una invitación</a>
+  </div>
+
+  <div class="niveles">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline">
+      <h2 class="titular" style="margin:0;font-size:26px">Más negocios, más premios</h2>
+      <span id="faltan" style="font-size:15px;color:var(--gris)"></span>
+    </div>
+    <div class="barra" role="progressbar" aria-label="Inscritos" aria-valuemin="0" aria-valuemax="50" id="barra"><div class="lleno"></div></div>
+    <div id="niveles"></div>
+    <p style="margin:0;font-size:14px;color:var(--gris)">Todos los inscritos tienen 10% de descuento por participar. Los descuentos se usan hasta el 24 de abril de 2027: en pago anual se aplican a todo el primer año; en pago mensual, a la instalación y a los 3 primeros meses. Ver <a href="#planes">planes</a>. ¿Conoces otro negocio? Pídenos una invitación para él: si llegamos al siguiente nivel, ganan más.</p>
+  </div>
+  <label class="simular">Prototipo · simular inscritos <input type="range" min="0" max="60" value="23" id="simular"> <b data-inscritos style="color:var(--tinta)">23</b></label>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div id="mapas" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px"></div>
+    <p id="detalle" style="margin:0;font-size:14px;min-height:20px">Toca un punto para ver el negocio.</p>
+    <p style="margin:0;font-size:12px;color:var(--gris)">Ubicaciones aproximadas, por barrio. Datos de ejemplo.</p>
+  </div>
+</section>
+
+<!-- FASE 4 · RESULTADOS: claro, sin misterio -->
+<section data-fase="4" class="cont oculto">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
+    <div class="carcasa chica"><div class="reloj" data-cero style="--w:18px"></div></div>
+    <h1 class="titulo titular">Llegamos a cero.</h1>
+    <p class="sub">Sorteo del jueves 25 de marzo de 2027 entre 38 negocios. Se desbloquearon los 10 premios. Datos de ejemplo.</p>
+  </div>
+  <div class="podio" id="podio"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px">
+    <div id="resto"></div>
+    <div style="border:1px solid var(--linea);background:var(--panel);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:14px;font-size:14px;line-height:1.6;color:var(--gris)">
+      <h2 class="titular" style="margin:0;font-size:24px;color:var(--tinta)">Compruébalo tú</h2>
+      <span>Pulso del Faro de Aleatoriedad U. de Chile: <b style="color:var(--tinta)">[N.º de pulso · 25-03-2027 19:00]</b></span>
+      <span>Huella de la lista de participantes, publicada el 24 de marzo: <b style="color:var(--tinta);word-break:break-all">[SHA-256]</b></span>
+      <a href="https://github.com/">Algoritmo del sorteo en GitHub</a>
+      <span>Los descuentos se usan hasta el 24 de abril de 2027 en cualquier <a href="#planes">plan</a>: en pago anual cubren todo el primer año; en pago mensual, la instalación y los 3 primeros meses. Te contactamos por WhatsApp.</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= INSCRIPCIÓN ================= -->
+<main id="inscripcion" class="oculto">
+  <section data-paso="inicio" class="vertical">
+    <div class="carcasa chica" style="margin-bottom:12px"><div class="reloj" data-reloj style="--w:12px"></div></div>
+    <h1 class="titular" style="margin:0 0 8px;font-size:30px;text-align:center">Inscribe tu negocio</h1>
+    <button type="button" class="opcion principal" data-ir="codigo"><b>Tengo una invitación</b><span>Escribe el código que aparece en tu tarjeta.</span></button>
+    <a class="opcion" href="https://wa.me/56935593285?text=Hola%2C%20quiero%20participar%20en%20Cero"><b>No tengo invitación</b><span>Escríbenos por WhatsApp y te ayudamos a inscribirte.</span></a>
+  </section>
+
+  <section data-paso="codigo" class="vertical oculto">
+    <div class="form" style="width:min(460px,100%)">
+      <span class="paso-txt">Paso 1 de 3</span>
+      <div class="pasos"><i class="on"></i><i></i><i></i></div>
+      <h1 class="titular" style="margin:0;font-size:30px">Escribe tu código</h1>
+      <label class="c">Código de la tarjeta
+        <span class="ayuda">Está al reverso, debajo del QR. Son 8 letras y números; no importa si usas mayúsculas o minúsculas.</span>
+        <input id="codigo" class="codigo" placeholder="ABCD-EFGH" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </label>
+      <p id="errCodigo" class="err" role="alert" style="margin:0"></p>
+      <button type="button" class="btn lleno" id="validarCodigo">Continuar</button>
+      <button type="button" class="btn" data-ir="inicio">Volver</button>
+      <p style="margin:0;font-size:13px;line-height:1.6;color:var(--gris)">Prototipo: K7MX-Q4TP es válido, H3RW-8ZNA ya se usó y B2DC-9FGE venció. Para probar el QR, abre la dirección con <b>#inscripcion?c=K7MXQ4TP</b> al final.</p>
+    </div>
+  </section>
+
+  <section data-paso="datos" class="vertical oculto">
+    <div class="form">
+      <span class="paso-txt">Paso 2 de 3</span>
+      <div class="pasos"><i class="on"></i><i class="on"></i><i></i></div>
+      <div class="ok" id="codOk"></div>
+      <h1 class="titular" style="margin:0;font-size:30px">Cuéntanos de tu negocio</h1>
+      <label class="c">Nombre del negocio<input id="f-negocio" autocomplete="organization" placeholder="Ej.: Panadería La Espiga"><span class="err" id="err-negocio"></span></label>
+      <label class="c">Tu nombre<input id="f-contacto" autocomplete="name" placeholder="Ej.: Camila Rojas"><span class="err" id="err-contacto"></span></label>
+      <div class="grupo-c">¿Qué haces en el negocio?<div class="chips" data-chips="cargo"></div><span class="err" id="err-cargo"></span></div>
+      <label class="c">Tu WhatsApp<span class="ayuda">Por aquí te avisamos del sorteo.</span><span class="prefijo"><span>+56 9</span><input id="f-wsp" inputmode="numeric" autocomplete="tel-national" placeholder="1234 5678" maxlength="12"></span><span class="err" id="err-wsp"></span></label>
+      <label class="c">RUT<span class="ayuda">El tuyo o el del negocio. Solo lo usamos para que cada negocio participe una vez.</span><input id="f-rut" autocomplete="off" placeholder="12.345.678-5" maxlength="12"><span class="err" id="err-rut"></span></label>
+      <div class="grupo-c">¿Dónde está tu negocio?<div class="chips" data-chips="ciudad"></div><span class="err" id="err-ciudad"></span></div>
+      <label class="c">Comuna<input id="f-comuna" autocomplete="address-level2" placeholder="Ej.: Ñuñoa"><span class="err" id="err-comuna"></span></label>
+      <div class="grupo-c">¿Qué vendes?<div class="chips" data-chips="rubro"></div><span class="err" id="err-rubro"></span></div>
+      <label class="c">Instagram o página del negocio <span class="ayuda">Opcional. Nos ayuda a conocerte.</span><input id="f-ig" placeholder="@tunegocio"></label>
+      <label class="check"><input type="checkbox" id="acepta"><span>Acepto las <a href="#">bases del concurso</a>. Mis datos se usan solo para el concurso y para contactarme, y el nombre de mi negocio puede aparecer en el mapa.</span></label>
+      <span class="err" id="err-acepta"></span>
+      <button type="button" class="btn lleno" id="validarDatos">Continuar</button>
+    </div>
+  </section>
+
+  <section data-paso="modelo" class="vertical oculto">
+    <div class="form" style="width:min(900px,100%)">
+      <span class="paso-txt">Paso 3 de 3</span>
+      <div class="pasos"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      <h1 class="titular" style="margin:0;font-size:30px">¿Qué web te gustaría?</h1>
+      <p class="sub" style="margin:0;font-size:17px">Elige la que más se parece a lo que necesitas. Puedes ver un ejemplo de cada una: se abre en otra pestaña y después vuelves aquí.</p>
+      <div class="modelos" id="modelos"></div>
+      <label class="c">¿Algo que te gustaría agregar? <span class="ayuda">Opcional. Por ejemplo: agendar horas, vender por kilo, mostrar tu local.</span><textarea id="comentario" rows="3"></textarea></label>
+      <span class="err" id="err-modelo"></span>
+      <button type="button" class="btn lleno" id="enviar">Inscribir mi negocio</button>
+    </div>
+  </section>
+
+  <section data-paso="listo" class="vertical oculto" style="text-align:center">
+    <div class="carcasa chica"><div class="reloj" id="numPart" style="--w:34px"></div></div>
+    <span style="font-size:15px;color:var(--gris);font-weight:700">Tu número de participante</span>
+    <h1 class="titular" id="listoTitulo" style="margin:8px 0 0;font-size:clamp(28px,4vw,40px);max-width:700px"></h1>
+    <p class="sub" id="listoTexto" style="text-align:center;font-size:18px"></p>
+    <a class="btn lleno" href="#web">Ver la cuenta regresiva</a>
+  </section>
+  <a class="ayudawsp" href="https://wa.me/56935593285?text=Hola%2C%20necesito%20ayuda%20para%20inscribirme%20en%20Cero">¿Necesitas ayuda?</a>
+</main>
+
+<!-- ================= PLANES ================= -->
+<main id="planes" class="oculto">
+  <div class="cont" style="gap:40px">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:720px">
+      <h1 class="titulo titular" style="font-size:clamp(34px,5vw,58px)">Tu web lista, con todo incluido</h1>
+      <p class="sub">El diseño, el hosting, el certificado de seguridad, los respaldos y el soporte, en un solo plan. Paga una vez al año, que conviene, o mes a mes. Precios con IVA incluido.</p>
+    </div>
+    <div class="modo" role="group" aria-label="Forma de pago"><button type="button" data-modo="anual" aria-pressed="true">Pago anual<small>conviene</small></button><button type="button" data-modo="mensual" aria-pressed="false">Pago mensual</button></div>
+    <div class="planes" id="tarjetasPlanes"></div>
+    <div class="notas">
+      <div><b>¿No puedes pagar el año de una vez?</b><br>Págalo en 3 cuotas sin interés, o elige el pago mensual: una instalación más una cuota al mes, sin permanencia (avisas con 30 días).</div>
+      <div><b>Dos años por adelantado</b><br>15% de descuento sobre el total.</div>
+      <div><b>Extras</b><br>Más productos, pago con tarjeta en línea, dominio propio (.cl) o funciones a medida: se cotizan aparte.</div>
+      <div><b>¿Participas en Cero?</b><br>Tu descuento se usa hasta el 24 de abril de 2027. En pago anual cubre todo el primer año; en pago mensual, la instalación y los 3 primeros meses.</div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= PLAN ================= -->
+<main id="plan" class="oculto">
+  <div class="cont" style="max-width:1000px;gap:34px">
+    <div class="marca" style="align-items:flex-end">
+      <div style="display:flex;flex-direction:column;gap:10px;max-width:600px">
+        <h1 class="titulo titular" style="font-size:clamp(34px,5vw,56px)">Plan del concurso</h1>
+        <p class="sub" style="font-size:15px">De la construcción al sorteo en vivo. Las fechas cuentan hacia atrás desde el jueves 25 de marzo de 2027 a las 19:00.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+        <div class="carcasa chica"><div class="reloj" id="diasPlan" style="--w:26px"></div></div><span class="etq">días al sorteo</span>
+      </div>
+    </div>
+    <div id="leyenda" style="display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:var(--gris)"></div>
+    <div id="hitos"></div>
+  </div>
+</main>
+
+<nav class="proto" aria-label="Navegación del prototipo">
+  <button type="button" class="abrir" aria-expanded="false">Prototipo</button>
+  <button type="button" data-fase-btn="1">Fase 1</button>
+  <button type="button" data-fase-btn="2">Fase 2</button>
+  <button type="button" data-fase-btn="3">Fase 3</button>
+  <button type="button" data-fase-btn="4">Fase 4</button>
+  <a href="#inscripcion" data-ruta="inscripcion">Inscripción</a>
+  <a href="#planes" data-ruta="planes">Planes</a>
+  <a href="#plan" data-ruta="plan">Plan</a>
+  <button type="button" id="sonido" aria-pressed="false">Sonido: no</button>
+</nav>
+
+<script>
+const FIN = Date.parse('2027-03-25T19:00:00-03:00');
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- reloj de 7 segmentos ---------- */
+const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
+function digito() {
+  const d = document.createElement('span'); d.className = 'dig';
+  d.innerHTML = ['a h sa', 'b v sb', 'c v sc', 'd h sd', 'e v se', 'f v sf', 'g h sg'].map((x) => { const [k, t, c] = x.split(' '); return `<span class="seg ${t} ${c}" data-s="${k}"></span>`; }).join('');
+  return d;
+}
+function display(el, grupos) {
+  el.innerHTML = '';
+  const refs = grupos.map((g, i) => {
+    if (i) { const p = document.createElement('span'); p.className = 'dos'; p.innerHTML = '<i></i><i></i>'; el.appendChild(p); }
+    const box = document.createElement('div'); box.className = 'grupo';
+    const ds = document.createElement('div'); ds.className = 'digitos';
+    const digs = Array.from({ length: g.n }, () => { const d = digito(); ds.appendChild(d); return d; });
+    box.appendChild(ds);
+    if (g.etq) { const e = document.createElement('span'); e.className = 'etq'; e.textContent = g.etq; box.appendChild(e); }
+    el.appendChild(box); return digs;
+  });
+  return (vals) => vals.forEach((v, i) => { const s = String(v).padStart(refs[i].length, '0'); refs[i].forEach((d, j) => { const on = SEG[s[j]] || ''; d.querySelectorAll('.seg').forEach((x) => x.classList.toggle('on', on.includes(x.dataset.s))); }); });
+}
+const numero = (el, n, c) => display(el, [{ n: c }])([n]);
+const relojes = $$('[data-reloj]').map((el) => { const chico = !!el.closest('.chica'); return display(el, [{ n: 3, etq: chico ? '' : 'días' }, { n: 2, etq: chico ? '' : 'horas' }, { n: 2, etq: chico ? '' : 'min' }, { n: 2, etq: chico ? '' : 'seg' }]); });
+display($('[data-cero]'), [{ n: 3 }, { n: 2 }, { n: 2 }, { n: 2 }])([0, 0, 0, 0]);
+
+let audio = null, sonido = false;
+function tic(alto) {
+  if (!audio || !sonido) return;
+  const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain(), f = audio.createBiquadFilter();
+  o.type = 'square'; o.frequency.value = alto ? 1650 : 1250; f.type = 'bandpass'; f.frequency.value = 2400;
+  g.gain.setValueAtTime(0.07, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+  o.connect(f); f.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + 0.05);
+}
+$('#sonido').addEventListener('click', (e) => {
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  sonido = !sonido; e.currentTarget.textContent = 'Sonido: ' + (sonido ? 'sí' : 'no'); e.currentTarget.setAttribute('aria-pressed', sonido); e.currentTarget.classList.toggle('on', sonido);
+});
+function actualizar() {
+  let r = Math.max(0, Math.floor((FIN - Date.now()) / 1000));
+  const d = Math.floor(r / 86400); r %= 86400; const h = Math.floor(r / 3600); r %= 3600; const m = Math.floor(r / 60), s = r % 60;
+  relojes.forEach((f) => f([d, h, m, s]));
+  $$('[data-reloj]').forEach((el) => el.classList.toggle('parpadeo', s % 2 === 1));
+  if (document.body.dataset.tema === 'f1') tic(s % 2 === 0);
+}
+actualizar(); setInterval(actualizar, 1000);
+
+/* ---------- prisma de preguntas ---------- */
+const preguntas = ['¿has pensado en vender por internet?', '¿sientes que tu negocio no crece?', '¿te falta visibilidad?', '¿cuántas veces te preguntaron «precio?» hoy?', '¿qué harías con tu propia web?', '¿y si tu negocio estuviera abierto toda la noche?'];
+let qi = 0; const cubo = $('.cubo'), frente = $('.cara.frente'), abajo = $('.cara.abajo');
+frente.textContent = preguntas[0];
+setInterval(() => {
+  if (document.hidden || document.body.dataset.tema !== 'f1') return;
+  abajo.textContent = preguntas[(qi + 1) % preguntas.length]; cubo.classList.add('gira');
+  setTimeout(() => { qi = (qi + 1) % preguntas.length; frente.textContent = preguntas[qi]; cubo.style.transition = 'none'; cubo.classList.remove('gira'); void cubo.offsetWidth; cubo.style.transition = ''; },
+    matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1650);
+}, 7000);
+
+/* ---------- inscripción: pasos y código (antes de las rutas) ---------- */
+const ins = { cargo: '', ciudad: '', rubro: '', modelo: '' };
+function paso(p) { $$('#inscripcion [data-paso]').forEach((s) => s.classList.toggle('oculto', s.dataset.paso !== p)); window.scrollTo(0, 0); }
+const cod = $('#codigo');
+function formatearCodigo() { const l = cod.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8); cod.value = l.length > 4 ? l.slice(0, 4) + '-' + l.slice(4) : l; }
+function validarCodigo() {
+  const l = cod.value.replace('-', ''); let e = '';
+  if (l.length < 8) e = 'Al código le faltan caracteres. Son 8 en total.';
+  else if (l === 'H3RW8ZNA') e = 'Este código ya se usó. Si no fuiste tú, escríbenos por WhatsApp y lo revisamos.';
+  else if (l === 'B2DC9FGE') e = 'Este código ya venció. Escríbenos por WhatsApp y vemos tu caso.';
+  else if (l !== 'K7MXQ4TP') e = 'No encontramos ese código. Revisa que esté bien escrito o escríbenos por WhatsApp.';
+  if (e) { paso('codigo'); $('#errCodigo').textContent = e; cod.setAttribute('aria-invalid', 'true'); return; }
+  $('#codOk').textContent = '✓ Tu invitación ' + cod.value + ' es válida.'; paso('datos');
+}
+
+/* ---------- rutas y fases ---------- */
+let faseActual = 1;
+function ruta() {
+  const [r, q] = location.hash.replace('#', '').split('?');
+  const id = ['inscripcion', 'plan', 'planes'].includes(r) ? r : 'web';
+  $$('body > main').forEach((m) => m.classList.toggle('oculto', m.id !== id));
+  document.body.dataset.tema = id === 'inscripcion' ? 'claro' : id === 'web' ? 'f' + faseActual : id;
+  $$('#web [data-fase]').forEach((s) => s.classList.toggle('oculto', s.dataset.fase !== String(faseActual)));
+  $$('[data-ruta]').forEach((a) => a.classList.toggle('on', a.dataset.ruta === id));
+  $$('[data-fase-btn]').forEach((b) => b.classList.toggle('on', id === 'web' && b.dataset.faseBtn === String(faseActual)));
+  if (id === 'inscripcion') {
+    const c = new URLSearchParams(q || '').get('c');
+    if (c) { cod.value = c; formatearCodigo(); validarCodigo(); } else paso('inicio');
+  }
+  window.scrollTo(0, 0);
+}
+$$('[data-fase-btn]').forEach((b) => b.addEventListener('click', () => { faseActual = +b.dataset.faseBtn; if (location.hash && location.hash !== '#web') location.hash = 'web'; else ruta(); }));
+$('.proto .abrir').addEventListener('click', (e) => { const n = $('.proto').classList.toggle('abierta'); e.currentTarget.setAttribute('aria-expanded', n); e.currentTarget.textContent = n ? 'Cerrar' : 'Prototipo'; });
+window.addEventListener('hashchange', ruta);
+
+/* ---------- fase 3: niveles que se desbloquean ---------- */
+// cada puesto mejora a medida que suben los inscritos: [umbral, premio]
+const PUESTOS = [
+  ['1.er lugar', [[0, 'Plan Tienda gratis + 6 meses de servicio'], [50, 'Plan Tienda gratis + 1 año de servicio']]],
+  ['2.º lugar', [[0, '15% de descuento'], [15, '30% de descuento'], [25, '50% de descuento'], [35, 'Plan Presencia gratis + 3 meses de servicio']]],
+  ['3.er lugar', [[15, '15% de descuento'], [25, '30% de descuento'], [35, '50% de descuento']]],
+  ['4.º y 5.º lugar', [[15, '15% de descuento'], [35, '30% de descuento']]],
+  ['6.º al 10.º lugar', [[25, '15% de descuento']]],
+];
+const METAS = [[15, 'el 2.º sube a 30% y se abren del 3.º al 5.º'], [25, 'el 2.º sube a 50% y se abren del 6.º al 10.º'], [35, 'el 2.º gana una web gratis'], [50, 'el 1.er lugar gana 1 año completo']];
+const candado = (abierto) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:${abierto ? 'var(--acento)' : 'var(--gris)'}"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="${abierto ? 'M8 11V7a4 4 0 0 1 7.5-2' : 'M8 11V7a4 4 0 0 1 8 0v4'}"/></svg>`;
+function pintaNiveles(n) {
+  $$('[data-inscritos]').forEach((e) => e.textContent = n);
+  const max = 50, barra = $('#barra');
+  barra.querySelector('.lleno').style.width = Math.min(100, n / max * 100) + '%'; barra.setAttribute('aria-valuenow', n);
+  barra.querySelectorAll('.marcador').forEach((m) => m.remove());
+  METAS.forEach(([u]) => { const m = document.createElement('span'); m.className = 'marcador'; m.style.left = (u / max * 100) + '%'; m.innerHTML = `<span>${u}</span>`; barra.appendChild(m); });
+  const sig = METAS.find(([u]) => u > n);
+  $('#faltan').textContent = sig ? `Faltan ${sig[0] - n} inscritos: ${sig[1]}` : 'Todos los premios al máximo';
+  $('#niveles').innerHTML = PUESTOS.map(([q, escala]) => {
+    const actual = escala.filter(([u]) => n >= u).pop(), prox = escala.find(([u]) => u > n);
+    const det = !actual ? `Se desbloquea con ${prox[0]} inscritos` : prox ? `Con ${prox[0]} inscritos sube a: ${prox[1]}` : 'Premio máximo';
+    return `<div class="nivel ${actual ? '' : 'bloq'}">${candado(!!actual)}<div class="q"><b>${q}</b><span>${det}</span></div><span class="p">${actual ? actual[1] : 'Bloqueado'}</span></div>`;
+  }).join('');
+}
+$('#simular').addEventListener('input', (e) => pintaNiveles(+e.target.value)); pintaNiveles(23);
+
+const datos = {
+  Santiago: [['Panadería La Espiga', 'Ñuñoa', 62, 52], ['Taller Hilo Azul', 'Providencia', 55, 40], ['Café Andén', 'Santiago Centro', 44, 44], ['Ferretería Don Lucho', 'Maipú', 18, 58], ['Florería Pétalo', 'Las Condes', 78, 30], ['Barbería Norte', 'Independencia', 42, 26], ['Botillería El Roble', 'La Florida', 60, 74], ['Tienda Ámbar', 'Estación Central', 30, 46], ['Repostería Mila', 'Macul', 64, 62], ['Óptica Visión', 'San Miguel', 44, 64], ['Vivero Raíz', 'Peñalolén', 76, 60], ['Bicicletería Ruta', 'Quinta Normal', 32, 36], ['Minimarket Doña Rosa', 'Puente Alto', 62, 88], ['Librería Papel', 'Providencia', 58, 44], ['Cerámica Barro', 'Ñuñoa', 66, 48], ['Ropa Lunar', 'Recoleta', 48, 32]],
+  'Concepción': [['Cafetería Bío', 'Concepción Centro', 50, 46], ['Taller Austral', 'San Pedro de la Paz', 30, 66], ['Panadería Sur', 'Talcahuano', 40, 18], ['Tienda Lluvia', 'Chiguayante', 66, 72], ['Pastelería Andalué', 'San Pedro de la Paz', 22, 58], ['Ferretería Caupolicán', 'Hualpén', 34, 30], ['Mascotas Pehuén', 'Concepción', 58, 38]],
+};
+$('#mapas').innerHTML = Object.entries(datos).map(([c, ps]) => `<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:600;color:var(--gris)">${c} · ${ps.length}</span><div class="mapa">${ps.map(([n, co, x, y]) => `<button type="button" class="pt" style="left:${x}%;top:${y}%;animation-delay:${(x * y) % 24 / 10}s" aria-label="${n}, ${co}" data-n="${n} · ${co}"></button>`).join('')}</div></div>`).join('');
+$$('.pt').forEach((b) => b.addEventListener('click', () => { $$('.pt').forEach((x) => x.classList.remove('sel')); b.classList.add('sel'); $('#detalle').textContent = b.dataset.n; }));
+
+/* ---------- fase 4 ---------- */
+$('#podio').innerHTML = [['2', 'Taller Hilo Azul', 'Providencia', 'Plan Presencia gratis + 3 meses', 190, ''], ['1', 'Cafetería Bío', 'Concepción', 'Plan Tienda gratis + 6 meses', 250, 'oro'], ['3', 'Repostería Mila', 'Macul', '50% de descuento', 150, '']]
+  .map(([n, ne, co, pr, h, k]) => `<div class="col"><b style="font-size:17px">${ne}</b><span style="font-size:14px;color:var(--gris)">${co}</span><div class="bloque ${k}" style="height:${h}px"><div class="reloj" data-n="${n}"></div><span style="font-size:14px;font-weight:600">${pr}</span></div></div>`).join('');
+$$('#podio [data-n]').forEach((el) => numero(el, el.dataset.n, 1));
+$('#resto').innerHTML = [['4', 'Café Andén', 'Santiago Centro', '30%'], ['5', 'Tienda Lluvia', 'Chiguayante', '30%'], ['6', 'Florería Pétalo', 'Las Condes', '15%'], ['7', 'Vivero Raíz', 'Peñalolén', '15%'], ['8', 'Ferretería Caupolicán', 'Hualpén', '15%'], ['9', 'Barbería Norte', 'Independencia', '15%'], ['10', 'Librería Papel', 'Providencia', '15%']]
+  .map(([n, ne, co, pr]) => `<div class="fila"><span><b style="display:inline-block;width:34px">${n}</b>${ne} <span style="color:var(--gris)">· ${co}</span></span><span style="color:var(--gris)">${pr} de descuento</span></div>`).join('');
+
+/* ---------- inscripción: formulario ---------- */
+$$('[data-ir]').forEach((b) => b.addEventListener('click', () => paso(b.dataset.ir)));
+cod.addEventListener('input', () => { formatearCodigo(); $('#errCodigo').textContent = ''; cod.removeAttribute('aria-invalid'); });
+cod.addEventListener('keydown', (e) => { if (e.key === 'Enter') validarCodigo(); });
+$('#validarCodigo').addEventListener('click', validarCodigo);
+
+const CHIPS = { cargo: ['Dueño o dueña', 'Socio o socia', 'Encargado o encargada', 'Otro'], ciudad: ['Santiago', 'Concepción', 'Otra ciudad'], rubro: ['Ropa y accesorios', 'Comida', 'Belleza', 'Hogar', 'Servicios', 'Otro'] };
+$$('[data-chips]').forEach((box) => {
+  const k = box.dataset.chips;
+  box.innerHTML = CHIPS[k].map((o) => `<button type="button" aria-pressed="false">${o}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { ins[k] = b.textContent; box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); $('#err-' + k).textContent = ''; }));
+});
+const wsp = $('#f-wsp'); wsp.addEventListener('input', () => { let v = wsp.value.replace(/\D/g, ''); if (v.startsWith('569') && v.length > 9) v = v.slice(3); else if (v.length > 8 && v[0] === '9') v = v.slice(1); wsp.value = v.slice(0, 8); });
+const rut = $('#f-rut');
+rut.addEventListener('input', () => { const t = rut.value.toUpperCase().replace(/[^0-9K]/g, '').slice(0, 9); if (t.length < 2) { rut.value = t; return; } rut.value = t.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '-' + t.slice(-1); });
+function rutOk(r) {
+  const t = r.toUpperCase().replace(/[^0-9K]/g, ''); if (t.length < 8) return false;
+  const c = t.slice(0, -1), dv = t.slice(-1); let s = 0, m = 2;
+  for (let i = c.length - 1; i >= 0; i--) { s += +c[i] * m; m = m === 7 ? 2 : m + 1; }
+  const x = 11 - (s % 11); return dv === (x === 11 ? '0' : x === 10 ? 'K' : String(x));
+}
+$('#validarDatos').addEventListener('click', () => {
+  const E = {
+    negocio: $('#f-negocio').value.trim() ? '' : 'Escribe el nombre de tu negocio.',
+    contacto: $('#f-contacto').value.trim() ? '' : 'Escribe tu nombre.',
+    cargo: ins.cargo ? '' : 'Elige una opción.',
+    wsp: wsp.value.length === 8 ? '' : 'Escribe los 8 números que van después del +56 9.',
+    rut: rutOk(rut.value) ? '' : 'Revisa el RUT: parece que un número no calza. El último dígito va después del guion.',
+    ciudad: !ins.ciudad ? 'Elige dónde está tu negocio.' : ins.ciudad === 'Otra ciudad' ? 'Por ahora el concurso es solo para Santiago y Concepción. Escríbenos y te avisamos cuando llegue a tu ciudad.' : '',
+    comuna: $('#f-comuna').value.trim() ? '' : 'Escribe la comuna.',
+    rubro: ins.rubro ? '' : 'Elige una opción.',
+    acepta: $('#acepta').checked ? '' : 'Marca la casilla para aceptar las bases.',
+  };
+  Object.entries(E).forEach(([k, m]) => { $('#err-' + k).textContent = m; const i = $('#f-' + k); if (i) i.toggleAttribute('aria-invalid', !!m); });
+  const primero = Object.keys(E).find((k) => E[k]);
+  if (primero) { $('#err-' + primero).closest('label, .grupo-c, .form').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+  paso('modelo');
+});
+const catalogo = [
+  ['tienda', 'Tienda con pedidos', 'Tus clientes ven tus productos, tallas y precios, y el pedido te llega a WhatsApp.', 'https://pymes.zakiumy.com'],
+  ['cafe', 'Cafetería o restaurante', 'Tu carta con fotos, horarios, ubicación y pedidos para retirar.', 'https://zakiumy.com/catalogo-web'],
+  ['estrella', 'Un producto estrella', 'Una página para mostrar un producto o servicio y recibir consultas.', 'https://zakiumy.com/catalogo-web'],
+  ['propiedades', 'Propiedades', 'Fichas de casas o departamentos con fotos y contacto directo.', 'https://zakiumy.com/catalogo-web'],
+];
+function pintaModelos() {
+  $('#modelos').innerHTML = catalogo.map(([id, n, d, u]) => { const s = ins.modelo === id; return `<div class="modelo ${s ? 'sel' : ''}"><h3>${n}</h3><span style="font-size:16px;line-height:1.5;color:var(--gris);flex:1">${d}</span><a href="${u}" target="_blank" rel="noopener" style="font-size:16px">Ver ejemplo (se abre en otra pestaña)</a><button type="button" class="btn ${s ? 'lleno' : ''}" data-m="${id}" aria-pressed="${s}">${s ? '✓ Elegida' : 'Elegir esta'}</button></div>`; }).join('');
+  $$('[data-m]').forEach((b) => b.addEventListener('click', () => { ins.modelo = b.dataset.m; $('#err-modelo').textContent = ''; pintaModelos(); }));
+}
+pintaModelos();
+$('#enviar').addEventListener('click', () => {
+  if (!ins.modelo) { $('#err-modelo').textContent = 'Elige una de las webs para terminar.'; return; }
+  numero($('#numPart'), 24, 3);
+  $('#listoTitulo').textContent = '¡Listo! ' + $('#f-negocio').value.trim() + ' ya está participando.';
+  $('#listoTexto').textContent = 'Elegiste: ' + catalogo.find((c) => c[0] === ins.modelo)[1] + '. Vamos a revisar tus datos y te escribimos por WhatsApp. Te avisaremos antes del sorteo en vivo, el jueves 25 de marzo a las 19:00.';
+  paso('listo');
+});
+
+/* ---------- planes ---------- */
+const clp = (n) => '$' + n.toLocaleString('es-CL');
+const tic3 = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const PLANES = [
+  { n: 'Presencia', para: 'Para la pyme que recién parte y necesita que la encuentren.', p: 59990, r: 34990, inst: 29990, mes: 6990, dias: 5,
+    inc: ['1 página con hasta 4 secciones', 'Botón de WhatsApp', 'Preparada para aparecer en Google', '1 ronda de ajustes'] },
+  { n: 'Negocio', para: 'Para negocios de servicios con más que contar.', p: 149990, r: 59990, inst: 39990, mes: 14990, dias: 10,
+    inc: ['Hasta 5 páginas', 'Formulario de contacto y WhatsApp', 'Preparada para aparecer en Google', '2 rondas de ajustes'] },
+  { n: 'Tienda', para: 'Para el negocio que vende productos y quiere recibir pedidos.', p: 189990, r: 79990, inst: 49990, mes: 19990, dias: 10, estrella: true,
+    inc: ['Todo lo del plan Negocio', ['Catálogo con hasta 30 productos cargados por nosotros'], ['Carrito con pedido directo a tu WhatsApp'], ['Panel para subir y editar tus productos'], 'Preparada para aparecer en Google', '2 rondas de ajustes'] },
+];
+let modo = 'anual';
+function pintaPlanes() {
+  $('#tarjetasPlanes').innerHTML = PLANES.map((pl) => {
+    const anual = modo === 'anual';
+    const precio = anual
+      ? `<b>${clp(pl.p)}</b><span>primer año · o 3 cuotas de ${clp(Math.ceil(pl.p / 3))}</span>`
+      : `<b>${clp(pl.mes)}<span style="font-size:16px;font-weight:400;color:var(--gris)"> /mes</span></b><span>+ ${clp(pl.inst)} de instalación (una vez)</span><span class="total">Total primer año: ${clp(pl.inst + pl.mes * 12)} · en pago anual: ${clp(pl.p)}</span>`;
+    const pie = anual ? `Desde el segundo año: ${clp(pl.r)} al año` : `Sin permanencia: cancela avisando con 30 días`;
+    return `<article class="plan-c ${pl.estrella ? 'estrella' : ''}">
+  ${pl.estrella ? '<span class="sello">Recomendado</span>' : ''}
+  <div><h2>${pl.n}</h2><p class="para">${pl.para}</p></div>
+  <div class="precio">${precio}</div>
+  <ul class="incluye">${pl.inc.map((i) => Array.isArray(i) ? `<li class="extra">${tic3}<span>${i[0]}</span></li>` : `<li>${tic3}<span>${i}</span></li>`).join('')}
+    <li>${tic3}<span>Hosting, seguridad, respaldos y soporte ${anual ? 'por 1 año' : 'mientras esté activo'}</span></li>
+    <li>${tic3}<span>Lista en ${pl.dias} días hábiles</span></li></ul>
+  <a class="btn ${pl.estrella ? 'lleno' : ''}" href="https://wa.me/56935593285?text=${encodeURIComponent('Hola, me interesa el plan ' + pl.n + (anual ? ' (pago anual)' : ' (pago mensual)'))}">Quiero el plan ${pl.n}</a>
+  <span class="renueva">${pie}</span>
+</article>`; }).join('');
+}
+$$('[data-modo]').forEach((b) => b.addEventListener('click', () => { modo = b.dataset.modo; $$('[data-modo]').forEach((x) => x.setAttribute('aria-pressed', x === b)); pintaPlanes(); }));
+pintaPlanes();
+
+/* ---------- plan ---------- */
+const F = { prep: ['Preparación', '#a7a5a0'], piloto: ['Piloto', '#7fc8a9'], camp: ['Campaña', '#ffc857'], hito: ['Hito', '#ff8c42'], cierre: ['Cierre', '#ffffff'] };
+const C = 'Carlos', A = 'Alfonso', D = 'los dos';
+const plan = [
+  ['7–31 dic', 'Diciembre', 'Construir todo', 'prep', [['Definir el producto: WooCommerce o ZKShop', D], ['Costos y presupuesto de publicidad', A], ['Web del concurso: 4 fases', C], ['Inscripción con código, panel de códigos y app de terreno', C], ['Demos del catálogo listas', D], ['Bases con los niveles de premios por inscritos', D]]],
+  ['4–15 ene', 'Primeras 2 semanas', 'Prueba piloto', 'piloto', [['Imprimir 30 tarjetas de prueba', D], ['Repartir en un solo barrio', D], ['Medir: 8 o más inscritos de 30 = seguir', D], ['Ajustar discurso, premio y web', D]]],
+  ['Enero', 'Todo el mes', 'Preparar las redes', 'prep', [['Contenido útil para pymes, 3 veces por semana', C], ['Seguir cuentas comerciales de Santiago y Concepción', D], ['Grabar en bloque 10–15 videos', D]]],
+  ['25–31 ene', 'Última semana', 'Dejar todo listo', 'prep', [['Protocolizar las bases ante notario', A], ['Imprimir las tarjetas definitivas', D], ['Programar el contenido de las primeras semanas', C]]],
+  ['3 feb', 'Mié · día −50', 'Arranca la intriga', 'camp', [['Web solo con la cuenta regresiva', C], ['Reels cortos con el tic-tac', D], ['Historias todos los días', D]]],
+  ['10 feb', 'Mié · día −43', 'Revelación: regalamos una web', 'hito', [['Reel principal y post fijado', D], ['Se abre la inscripción con invitación', C], ['Empieza el terreno: días fijos y meta semanal de tarjetas', D]]],
+  ['10 feb–4 mar', 'Días −43 a −21', 'Inscripciones', 'camp', [['3 reels por semana: cómo funciona, el faro, terreno', D], ['Historia cada vez que se desbloquea un nivel', C], ['Revisar y aprobar inscripciones', D]]],
+  ['5 mar', 'Vie · día −20', 'Niveles de premios y el mapa', 'hito', [['Mostrar la barra de niveles y lo que falta', D], ['Publicar el mapa de participantes', C], ['Partir la publicidad pagada', A]]],
+  ['5–17 mar', 'Días −20 a −8', 'Empuje final', 'camp', [['Mostrar a los inscritos, con su permiso', D], ['Terreno fuerte', D]]],
+  ['18 mar', 'Jue · día −7', 'Primer aviso', 'cierre', [['Mensaje a cada participante', D]]],
+  ['20 mar', 'Sáb · día −5', 'Cuenta regresiva en todo', 'cierre', [['Historias varias veces al día', D], ['Anunciar el en vivo', D]]],
+  ['22 mar', 'Lun · día −3', 'Segundo aviso', 'cierre', [['Mensaje a cada participante', D], ['Probar el script del sorteo con un pulso pasado', C]]],
+  ['24 mar', 'Mié · día −1', 'Cerrar la lista', 'cierre', [['Último aviso a participantes', D], ['Publicar la lista cerrada y su huella (hash)', C], ['Fijar el pulso del faro que se usará', C]]],
+  ['25 mar', 'Jue · 19:00', 'Sorteo en vivo', 'hito', [['Introducción y cómo funciona el sorteo (5 min)', D], ['Del 10.º al 6.º, luego nosotros, luego 5.º y 4.º', D], ['Podio y cierre: contactamos a los ganadores', D]]],
+  ['26 mar–1 abr', 'Semana siguiente', 'Después del sorteo', 'camp', [['Reel con lo mejor del en vivo', C], ['Publicar resultados y verificación en la web', C], ['Empezar la web del ganador', D]]],
+  ['24 abr', 'Sáb', 'Vencen los descuentos', 'cierre', [['Recordatorio una semana antes a quienes no compraron', D]]],
+];
+$('#leyenda').innerHTML = Object.values(F).map(([n, c]) => `<span style="display:inline-flex;align-items:center;gap:8px"><i style="width:9px;height:9px;border-radius:50%;background:${c}"></i>${n}</span>`).join('');
+$('#hitos').innerHTML = plan.map(([fe, di, ti, f, ts]) => `<div class="hito" style="--c:${F[f][1]}"><div class="f"><b>${fe}</b><span>${di}</span></div><div class="eje"><i></i></div><div class="cuerpo"><h3>${ti}<span class="chip">${F[f][0]}</span></h3>${ts.map(([t, q]) => `<label class="tarea"><input type="checkbox"><span>${t} <em>(${q})</em></span></label>`).join('')}</div></div>`).join('');
+numero($('#diasPlan'), Math.max(0, Math.ceil((FIN - Date.now()) / 86400000)), 3);
+
+ruta();
+</script>
+</body>
+</html>
