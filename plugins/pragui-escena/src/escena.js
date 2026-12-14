@@ -892,7 +892,9 @@ export function montar( raiz ) {
 			if ( p.x !== x || p.y !== y ) {
 				p.x = x;
 				p.y = y;
-				p.el.style.transform = `translate(${ x }px, ${ y }px)`;
+				// Con left/top (no transform): así el efecto de crecer al presionar no desplaza la marca.
+				p.el.style.left = `${ x }px`;
+				p.el.style.top = `${ y }px`;
 			}
 			p.el.classList.toggle( 'oculto', detras || raiz.classList.contains( 'con-panel' ) );
 		}
