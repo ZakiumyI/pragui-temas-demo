@@ -33,12 +33,39 @@ foreach ( (array) $a['puntos'] as $p ) {
 	);
 }
 
+/**
+ * Limpia la configuración del local: fotos como URL, colores como hex, números y textos cortos.
+ */
+if ( ! function_exists( 'pragui_escena_limpiar' ) ) {
+	function pragui_escena_limpiar( $v, $clave = '' ) {
+		if ( is_array( $v ) ) {
+			$r = array();
+			foreach ( $v as $k => $x ) {
+				$r[ is_int( $k ) ? $k : sanitize_key( $k ) ] = pragui_escena_limpiar( $x, is_int( $k ) ? $clave : $k );
+			}
+			return $r;
+		}
+		if ( is_bool( $v ) || is_int( $v ) || is_float( $v ) ) {
+			return $v;
+		}
+		$v = (string) $v;
+		if ( in_array( $clave, array( 'foto', 'logo' ), true ) ) {
+			return esc_url_raw( $v );
+		}
+		if ( '#' === substr( $v, 0, 1 ) ) {
+			return (string) sanitize_hex_color( $v );
+		}
+		return sanitize_key( $v );
+	}
+}
+
 $config = array(
 	'nombre'        => $a['nombre'] ? $a['nombre'] : get_bloginfo( 'name' ),
 	'tituloPizarra' => $a['tituloPizarra'],
 	'pizarra'       => $pizarra,
 	'modo'          => $a['modo'],
 	'puntos'        => $puntos,
+	'local'         => pragui_escena_limpiar( (array) ( $a['local'] ?? array() ) ),
 );
 
 $imagen = $a['imagen'] ? $a['imagen'] : ( function_exists( 'pragui_img' ) ? pragui_img( 'hero.jpg' ) : '' );

@@ -23,6 +23,7 @@
 		"pizarra": { "type": "string", "default": "Espresso | $2.200\nCapuchino | $3.300\nLatte | $3.500\nCroissant | $2.400\nKuchen | $3.200" },
 		"modo": { "type": "string", "default": "auto", "enum": [ "auto", "dia", "noche" ] },
 		"imagen": { "type": "string", "default": "" },
+		"local": { "type": "object", "default": {} },
 		"puntos": {
 			"type": "array",
 			"default": [
