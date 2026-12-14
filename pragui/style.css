@@ -7,7 +7,7 @@ Description: Tema base de Pragui para pymes. Un solo tema con variaciones de est
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 0.4.1
+Version: 0.5.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: pragui
@@ -431,9 +431,9 @@ body.pragui-vista-patron .pragui-demo { display: none; }
 .psico-motivos .motivo { padding-top: 1rem; border-top: 1px solid var(--wp--preset--color--borde); }
 .psico-motivos .motivo h3 { font-size: 1.25rem; margin: 0 0 0.35rem; }
 .psico-motivos .motivo p { margin: 0; color: var(--wp--preset--color--apagado); }
-.psico-pasos .paso h3 { font-size: 1.25rem; margin: 0.9rem 0 0.35rem; }
-.psico-pasos .paso p { margin: 0; }
-.psico-pasos .paso-num {
+:is(.psico-pasos, .prop-pasos) .paso h3 { font-size: 1.25rem; margin: 0.9rem 0 0.35rem; }
+:is(.psico-pasos, .prop-pasos) .paso p { margin: 0; }
+:is(.psico-pasos, .prop-pasos) .paso-num {
 	display: inline-flex; align-items: center; justify-content: center;
 	width: 2.5rem; height: 2.5rem; margin: 0;
 	border: 1px solid var(--wp--preset--color--contraste); border-radius: 50%;

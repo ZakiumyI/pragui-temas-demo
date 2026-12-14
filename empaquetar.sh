@@ -10,12 +10,13 @@
 # Córrelo después de cada cambio y sube los zip en el mismo commit.
 set -euo pipefail
 cd "$(dirname "$0")"
-rm -f pragui.zip pragui-whatsapp.zip pragui-demos.zip pragui-escena.zip pragui-vitrina.zip pragui-agenda.zip pragui-calma.zip
+rm -f pragui-propiedades.zip pragui.zip pragui-whatsapp.zip pragui-demos.zip pragui-escena.zip pragui-vitrina.zip pragui-agenda.zip pragui-calma.zip
 zip -rq pragui.zip pragui -x '*.DS_Store'
 (cd plugins && zip -rq ../pragui-whatsapp.zip pragui-whatsapp -x '*.DS_Store')
 (cd plugins && zip -rq ../pragui-demos.zip pragui-demos -x '*.DS_Store')
 (cd plugins && zip -rq ../pragui-escena.zip pragui-escena -x '*.DS_Store' 'pragui-escena/node_modules/*' 'pragui-escena/package-lock.json')
 (cd plugins && zip -rq ../pragui-vitrina.zip pragui-vitrina -x '*.DS_Store')
 (cd plugins && zip -rq ../pragui-agenda.zip pragui-agenda -x '*.DS_Store')
+(cd plugins && zip -rq ../pragui-propiedades.zip pragui-propiedades -x '*.DS_Store' 'pragui-propiedades/node_modules' 'pragui-propiedades/node_modules/*' 'pragui-propiedades/package-lock.json')
 (cd plugins && zip -rq ../pragui-calma.zip pragui-calma -x '*.DS_Store' 'pragui-calma/node_modules' 'pragui-calma/node_modules/*' 'pragui-calma/package-lock.json')
 du -h pragui.zip pragui-whatsapp.zip pragui-demos.zip pragui-escena.zip pragui-vitrina.zip pragui-agenda.zip pragui-calma.zip

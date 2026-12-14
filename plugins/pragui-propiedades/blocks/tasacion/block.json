@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pragui/tasacion",
+	"title": "Tasar mi propiedad",
+	"category": "widgets",
+	"icon": "money-alt",
+	"description": "Sección para quien quiere vender: qué incluye el servicio y un formulario para pedir la tasación.",
+	"textdomain": "pragui-propiedades",
+	"supports": { "html": false, "align": [ "full", "wide" ] },
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"titulo": { "type": "string", "default": "¿Quieres vender tu propiedad?" },
+		"bajada": { "type": "string", "default": "Cuéntame de ella y te visito para tasarla, sin costo ni compromiso." },
+		"puntos": { "type": "string", "default": "Tasación sin costo, con precios reales de la zona.\nFotos profesionales y publicación en los principales portales.\nVisitas filtradas: solo personas con interés real.\nTe acompaño hasta la firma. Pagas mi comisión solo si se vende." }
+	},
+	"editorScript": "file:../../editor.js",
+	"style": "pragui-propiedades",
+	"viewScriptModule": "pragui-propiedades",
+	"render": "file:./render.php"
+}

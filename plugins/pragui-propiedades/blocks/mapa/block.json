@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pragui/propiedades-mapa",
+	"title": "Propiedades: mapa y lista",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "Las propiedades disponibles en una lista con filtros y en un mapa con su precio; las vendidas aparecen de fondo como respaldo.",
+	"textdomain": "pragui-propiedades",
+	"supports": { "html": false, "align": [ "full", "wide" ] },
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"titulo": { "type": "string", "default": "" },
+		"bajada": { "type": "string", "default": "" },
+		"nivel": { "type": "number", "default": 1 },
+		"mostrarVendidas": { "type": "boolean", "default": true }
+	},
+	"editorScript": "file:../../editor.js",
+	"style": "pragui-propiedades",
+	"viewScriptModule": "pragui-propiedades",
+	"render": "file:./render.php"
+}

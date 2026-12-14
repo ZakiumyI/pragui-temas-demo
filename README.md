@@ -14,6 +14,8 @@ Moldes:
 | Café Andén Premium | Pedir en el local, con portada 3D | `?blueprint-url=…/blueprint-cafe-premium.json` |
 | Trazo | Tienda premium: vitrina a pantalla completa con productos en 3D | `?blueprint-url=…/blueprint-vitrina.json` |
 | Valentina Soto, psicóloga | Agendar: web profesional con reserva de horas | `?blueprint-url=…/blueprint-psicologa.json` |
+| Carolina Méndez, corredora | Contactar: propiedades disponibles en lista y mapa, fichas con "Agendar una visita" y tasación | `?blueprint-url=…/blueprint-corredora.json` |
+| Carolina Méndez Premium | Además, recorrido 3D al atardecer por las propiedades disponibles | `?blueprint-url=…/blueprint-corredora-premium.json` |
 | Valentina Soto Premium | Agendar como película: la página es un recorrido por un paisaje 3D que se despeja, con la agenda al final del camino | `?blueprint-url=…/blueprint-psicologa-premium.json` |
 
 Además del tema hay dos plugins propios en `plugins/`:
@@ -25,6 +27,13 @@ Además del tema hay dos plugins propios en `plugins/`:
   - Código: `src/local.js` arma el local, `src/piezas.js` los muebles, `src/texturas.js` las texturas y `src/escena.js` la cámara, la luz y los puntos. Para compilar: `cd plugins/pragui-escena && npm install && npm run build`.
 - **pragui-vitrina** (plan premium, requiere WooCommerce): bloque "Vitrina de productos". Cada producto destacado ocupa la pantalla completa; al elegir color cambia el fondo y la foto o el modelo 3D; se elige talla y se agrega al carrito sin salir de la portada. Los modelos 3D (.glb) se cargan solo cuando el producto se acerca a la pantalla. En cada producto, el recuadro "Vitrina" define el modelo 3D y los colores (`Color | fondo | texto | variante 3D | muestra`). Usa model-viewer de Google (licencia Apache 2.0, en `vendor/`).
 - **pragui-agenda**: reserva de horas para profesionales (psicología, kinesiología, nutrición, estética...). Bloque "Agenda de horas": el paciente elige tipo de atención, presencial u online, día y hora, y reserva con nombre, correo y teléfono. Le llega un correo con su hora y un enlace para ver o cancelar; puede agregarla a su calendario (.ics). La profesional recibe un aviso y ve sus citas en el panel (Citas), donde las confirma o cancela. Horario semanal, servicios, precios, días sin atención y anticipación mínima se configuran en Citas → Horario y servicios. Bloque "Próxima hora disponible" para la portada. Protección básica contra robots (campo trampa y máximo 5 reservas por hora por conexión). Los datos de pacientes no salen por la API pública de WordPress.
+- **pragui-propiedades**: para corredores de propiedades. Menú "Propiedades" con precio en UF, comuna, tipo, dormitorios, baños, m², estado (disponible, reservada, vendida), etiqueta, fotos y ubicación (en el mapa se muestra a unos 100 m, para cuidar a los dueños, salvo que se marque la exacta).
+  - **Propiedades: mapa y lista**: las disponibles con filtros y un mapa con su precio (MapLibre + OpenFreeMap, gratis y sin clave, recoloreado con la paleta del sitio); las vendidas de fondo como respaldo. Si el mapa no carga, se dibuja un plano de respaldo.
+  - **Ficha** de cada propiedad (plantilla propia, sirve con cualquier tema de bloques): fotos, datos, ubicación aproximada, "Agendar una visita" y WhatsApp.
+  - **Tasar mi propiedad**: formulario para quien quiere vender. Las consultas llegan por correo y quedan en Propiedades → Consultas.
+  - **Premium · recorrido 3D**: el barrio al atardecer con los edificios reales; al bajar, la cámara vuela de propiedad en propiedad y aparece su ficha.
+  - Para compilar: `cd plugins/pragui-propiedades && npm install && npm run build`. El mapa (~1 MB) se carga solo cuando está por aparecer en pantalla.
+  - Las fotos de la demo son ilustraciones; reemplazar por fotos reales.
 - **pragui-calma** (plan premium para consultas): dos bloques que toman los colores de la paleta activa.
   - **Respira conmigo**: portada con una burbuja 3D que respira lento. Con el botón guía una respiración de un minuto (inhala, sostén, exhala, con anillo de progreso) y al terminar invita a agendar. Ritmos 4-4-6, 4-7-8 o caja. Sin 3D se ve un círculo que respira igual.
   - **Camino**: los pasos para empezar sobre un paisaje con niebla; al bajar por la página se avanza por el sendero, la niebla se despeja y amanece, y aparece cada paso. Con "reducir movimiento" o sin 3D se ve como una lista normal de pasos.

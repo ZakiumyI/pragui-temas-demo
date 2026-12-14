@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pragui/ficha",
+	"title": "Ficha de propiedad",
+	"category": "widgets",
+	"icon": "admin-home",
+	"description": "Fotos, datos, ubicación y \"Agendar una visita\" de la propiedad actual. Va en la plantilla de cada propiedad.",
+	"textdomain": "pragui-propiedades",
+	"usesContext": [ "postId" ],
+	"supports": { "html": false, "inserter": false },
+	"editorScript": "file:../../editor.js",
+	"style": "pragui-propiedades",
+	"viewScriptModule": "pragui-propiedades",
+	"render": "file:./render.php"
+}

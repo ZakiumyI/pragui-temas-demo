@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pragui/propiedades-recorrido",
+	"title": "Propiedades: recorrido 3D (premium)",
+	"category": "widgets",
+	"icon": "video-alt3",
+	"description": "El barrio en 3D al atardecer: al bajar, la cámara vuela de propiedad en propiedad disponible y aparece su ficha. Termina invitando a tasar.",
+	"textdomain": "pragui-propiedades",
+	"supports": { "html": false, "multiple": false, "align": [ "full" ] },
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"titulo": { "type": "string", "default": "" },
+		"bajada": { "type": "string", "default": "" },
+		"cierre": { "type": "string", "default": "¿Y la tuya? Si quieres vender, te ayudo a encontrar a su comprador." }
+	},
+	"editorScript": "file:../../editor.js",
+	"style": "pragui-propiedades",
+	"viewScriptModule": "pragui-propiedades",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,12 @@
+{
+	"name": "pragui-propiedades",
+	"private": true,
+	"description": "Mapa de propiedades (MapLibre + OpenFreeMap). Compila src/ a build/ con carga diferida del mapa.",
+	"scripts": {
+		"build": "rm -f build/*.js && esbuild src/propiedades.js --bundle --minify --splitting --format=esm --target=es2020 --outdir=build --chunk-names=mapa-[hash] && cp node_modules/maplibre-gl/dist/maplibre-gl.css build/maplibre-gl.css"
+	},
+	"devDependencies": {
+		"esbuild": "^0.25.0",
+		"maplibre-gl": "^5.0.0"
+	}
+}
