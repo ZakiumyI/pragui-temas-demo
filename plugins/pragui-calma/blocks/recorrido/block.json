@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pragui/recorrido",
+	"title": "Recorrido (la página como película)",
+	"category": "design",
+	"icon": "video-alt3",
+	"description": "Un paisaje 3D de fondo que avanza mientras se baja: cada capítulo es un tramo del sendero, la niebla se despeja, amanece y al final aparece la consulta. Los capítulos son grupos con la clase \"capitulo\" y su contenido en un grupo \"capitulo-panel\".",
+	"keywords": [ "película", "paisaje", "niebla", "capítulos", "3d", "psicología" ],
+	"textdomain": "pragui-calma",
+	"supports": { "html": false, "multiple": false, "align": [ "full" ] },
+	"attributes": {
+		"align": { "type": "string", "default": "full" }
+	},
+	"style": "pragui-calma",
+	"viewScriptModule": "pragui-calma",
+	"render": "file:./render.php"
+}

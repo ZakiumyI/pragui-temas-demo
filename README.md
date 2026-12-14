@@ -14,7 +14,7 @@ Moldes:
 | Café Andén Premium | Pedir en el local, con portada 3D | `?blueprint-url=…/blueprint-cafe-premium.json` |
 | Trazo | Tienda premium: vitrina a pantalla completa con productos en 3D | `?blueprint-url=…/blueprint-vitrina.json` |
 | Valentina Soto, psicóloga | Agendar: web profesional con reserva de horas | `?blueprint-url=…/blueprint-psicologa.json` |
-| Valentina Soto Premium | Agendar, con portada "Respira conmigo" y pasos sobre un paisaje 3D | `?blueprint-url=…/blueprint-psicologa-premium.json` |
+| Valentina Soto Premium | Agendar como película: la página es un recorrido por un paisaje 3D que se despeja, con la agenda al final del camino | `?blueprint-url=…/blueprint-psicologa-premium.json` |
 
 Además del tema hay dos plugins propios en `plugins/`:
 
@@ -28,6 +28,7 @@ Además del tema hay dos plugins propios en `plugins/`:
 - **pragui-calma** (plan premium para consultas): dos bloques que toman los colores de la paleta activa.
   - **Respira conmigo**: portada con una burbuja 3D que respira lento. Con el botón guía una respiración de un minuto (inhala, sostén, exhala, con anillo de progreso) y al terminar invita a agendar. Ritmos 4-4-6, 4-7-8 o caja. Sin 3D se ve un círculo que respira igual.
   - **Camino**: los pasos para empezar sobre un paisaje con niebla; al bajar por la página se avanza por el sendero, la niebla se despeja y amanece, y aparece cada paso. Con "reducir movimiento" o sin 3D se ve como una lista normal de pasos.
+  - **Recorrido**: la página completa como película. El paisaje queda fijo de fondo y cada capítulo (un grupo con la clase `capitulo` y su contenido en un grupo `capitulo-panel`) es un tramo del sendero: se parte antes del amanecer en la niebla, va aclarando, aparece el bosque y al final del camino está la consulta, una casita con la ventana encendida, donde se agenda. Mapa de capítulos a la derecha. Los capítulos se editan como bloques normales (patrón "Recorrido de la consulta"). Con "reducir movimiento" o sin 3D se ve como secciones normales.
   - Código en `src/` (three.js, shaders propios). Para compilar: `cd plugins/pragui-calma && npm install && npm run build`.
 - **pragui-demos**: crea el contenido de las demos (productos, fotos, ajustes). No se instala en sitios de clientes.
 

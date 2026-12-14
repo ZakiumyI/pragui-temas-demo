@@ -73,4 +73,29 @@
 		},
 		save: () => null,
 	} );
+
+	const { InnerBlocks, useInnerBlocksProps } = wp.blockEditor;
+	const capitulo = ( clase, internos ) => [ 'core/group', { className: ( 'capitulo ' + clase ).trim(), layout: { type: 'default' } }, [ [ 'core/group', { className: 'capitulo-panel', layout: { type: 'default' } }, internos ] ] ];
+	registerBlockType( 'pragui/recorrido', {
+		edit() {
+			const props = useBlockProps( { className: 'pragui-recorrido en-editor' } );
+			const internos = useInnerBlocksProps(
+				{ className: 'pragui-recorrido__capitulos' },
+				{
+					template: [
+						capitulo( 'capitulo--portada', [ [ 'core/heading', { level: 1, content: 'Tu título' } ], [ 'core/paragraph', { content: 'Una frase que invite a bajar.' } ] ] ),
+						capitulo( '', [ [ 'core/heading', { content: 'Primer capítulo' } ], [ 'core/paragraph', { content: 'Texto del capítulo.' } ] ] ),
+						capitulo( 'capitulo--ancho', [ [ 'core/heading', { content: 'Agenda tu hora' } ], [ 'pragui/agenda' ] ] ),
+					],
+				}
+			);
+			return el(
+				Fragment,
+				null,
+				el( InspectorControls, null, el( PanelBody, { title: 'Recorrido' }, el( Notice, { status: 'info', isDismissible: false }, 'Cada capítulo es un grupo con la clase "capitulo" y, dentro, un grupo "capitulo-panel" con el contenido. Para la tarjeta a la derecha agrega "capitulo--derecha"; para una tarjeta ancha, "capitulo--ancho". El paisaje 3D se ve en el sitio publicado.' ) ) ),
+				el( 'div', props, el( 'div', internos ) )
+			);
+		},
+		save: () => el( InnerBlocks.Content ),
+	} );
 } )( window.wp );

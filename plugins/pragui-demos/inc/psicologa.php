@@ -116,28 +116,39 @@ function pragui_demo_psicologa() {
 }
 
 /**
- * Versión premium: portada "Respira conmigo" y pasos sobre el paisaje con niebla (plugin pragui-calma).
- * La foto de la psicóloga pasa a "Sobre mí".
+ * Versión premium: la página es un recorrido por un paisaje 3D (bloque Recorrido del plugin pragui-calma).
+ * Se agenda al final del camino; después quedan las preguntas frecuentes y el contacto.
  */
 function pragui_demo_psicologa_premium() {
 	$inicio = pragui_demo_psicologa();
 	if ( is_wp_error( $inicio ) ) {
 		return $inicio;
 	}
-	if ( ! WP_Block_Type_Registry::get_instance()->is_registered( 'pragui/respira' ) ) {
+	if ( ! WP_Block_Type_Registry::get_instance()->is_registered( 'pragui/recorrido' ) ) {
 		return new WP_Error( 'sin_calma', 'Falta activar el plugin Pragui · Calma.' );
 	}
-	$sobre = pragui_demo_patrones( array( 'psico-sobre-mi' ) );
-	$sobre = str_replace(
-		array( '<!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->' . "\n" . '<figure class="wp-block-image size-large">', 'psicologa-notas.webp', 'Cuaderno de notas sobre las rodillas, durante una sesión' ),
-		array( '<!-- wp:image {"sizeSlug":"large","linkDestination":"none","className":"foto-retrato"} -->' . "\n" . '<figure class="wp-block-image size-large foto-retrato">', 'psicologa.webp', 'Valentina Soto en su consulta' ),
-		$sobre
-	);
-	$contenido = '<!-- wp:pragui/respira /-->' . "\n\n" . $sobre
-		. pragui_demo_patrones( array( 'psico-motivos' ) )
-		. '<!-- wp:pragui/camino /-->' . "\n\n"
-		. pragui_demo_patrones( array( 'psico-valores', 'psico-agenda', 'psico-preguntas', 'psico-contacto' ) );
+	$contenido = pragui_demo_patrones( array( 'psico-recorrido', 'psico-preguntas', 'psico-contacto' ) );
 	pragui_demo_pagina( 'inicio', 'Inicio', $contenido );
-	update_option( 'blogdescription', 'Psicóloga clínica de adultos' );
+
+	// En la película se agenda al final del camino: el menú no tiene botón "Agendar".
+	$menu = pragui_demo_menu(
+		'Menú consulta',
+		array(
+			'Sobre mí'      => '#sobre-mi',
+			'Atención'      => '#atencion',
+			'Cómo empezar'  => '#como-trabajo',
+			'Valores'       => '#valores',
+			'Preguntas'     => '#preguntas',
+		)
+	);
+	pragui_demo_encabezado(
+		'<!-- wp:group {"align":"full","className":"encabezado","style":{"spacing":{"padding":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull encabezado" style="padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)"><!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group alignwide"><!-- wp:site-title {"level":0} /-->
+
+<!-- wp:navigation {"ref":' . (int) $menu . ',"overlayMenu":"mobile","layout":{"type":"flex","justifyContent":"right"}} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->'
+	);
 	return $inicio;
 }

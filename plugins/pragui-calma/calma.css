@@ -1,6 +1,7 @@
 /* Pragui · Calma. Toma los colores y tipografías del tema. */
 .pragui-respira,
-.pragui-camino {
+.pragui-camino,
+.pragui-recorrido {
 	--pc-base: var(--wp--preset--color--base, #f3f4ef);
 	--pc-texto: var(--wp--preset--color--contraste, #1f2a24);
 	--pc-acento: var(--wp--preset--color--acento, #3d5a4c);
@@ -226,3 +227,131 @@
 /* Botón de contorno (los bloques arman su propio HTML de botones) */
 .pragui-respira .is-style-outline .wp-block-button__link,
 .pragui-camino .is-style-outline .wp-block-button__link { background: transparent; color: var(--pc-texto); border: 1px solid currentColor; }
+
+/* ---------- Recorrido: la página como película ---------- */
+.pragui-recorrido { position: relative; }
+.wp-site-blocks .pragui-recorrido { margin-block-start: 0; }
+.pragui-recorrido__fondo { display: none; }
+.pragui-recorrido.activo .pragui-recorrido__fondo {
+	display: block;
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	overflow: hidden;
+	z-index: 0;
+}
+.pragui-recorrido__lienzo { position: absolute; inset: 0; }
+.pragui-recorrido__lienzo canvas { display: block; width: 100% !important; height: 100% !important; }
+.pragui-recorrido.activo .pragui-recorrido__capitulos {
+	position: relative;
+	z-index: 1;
+	margin-top: -100vh;
+	margin-top: -100svh;
+}
+
+/* Cada capítulo ocupa la pantalla; su contenido va en una tarjeta */
+.pragui-recorrido .capitulo {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	margin: 0;
+	padding: var(--wp--preset--spacing--60, 4rem) max(var(--wp--style--root--padding-right, 1.5rem), calc((100% - var(--wp--style--global--wide-size, 1200px)) / 2));
+}
+.pragui-recorrido.activo .capitulo { min-height: 105vh; min-height: 105svh; padding-top: 6.5rem; }
+.pragui-recorrido .capitulo--derecha { justify-content: flex-end; }
+.pragui-recorrido .capitulo-panel {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 34rem;
+	margin: 0;
+	padding: clamp(1.4rem, 3vw, 2.2rem);
+	border-radius: 20px;
+	background: color-mix(in srgb, var(--pc-base, #fff) 86%, transparent);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	box-shadow: 0 18px 50px -26px color-mix(in srgb, var(--pc-texto, #222) 55%, transparent);
+}
+.pragui-recorrido .capitulo-panel > :first-child { margin-top: 0; }
+.pragui-recorrido .capitulo-panel > :last-child { margin-bottom: 0; }
+.pragui-recorrido .capitulo--ancho .capitulo-panel { max-width: var(--wp--style--global--wide-size, 1200px); }
+
+/* Portada: sin tarjeta, el título sobre la niebla */
+.pragui-recorrido .capitulo--portada { justify-content: center; text-align: center; }
+.pragui-recorrido .capitulo--portada .capitulo-panel { max-width: 46rem; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.pragui-recorrido .capitulo--portada h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
+.pragui-recorrido .capitulo-seguir { margin-top: 2.5rem; font-size: 0.9rem; opacity: 0.75; }
+.pragui-recorrido .capitulo-seguir::after { content: ""; display: block; width: 1px; height: 2.6rem; margin: 0.7rem auto 0; background: currentColor; }
+.pragui-recorrido.estatico .capitulo-seguir { display: none; }
+
+/* Contenido habitual dentro de las tarjetas */
+.pragui-recorrido .capitulo-foto { margin: 0 0 1rem; }
+.pragui-recorrido .capitulo-foto img { width: 7.5rem; height: 7.5rem; object-fit: cover; object-position: 50% 22%; border-radius: 50%; }
+.pragui-recorrido .capitulo-panel ul,
+.pragui-recorrido .capitulo-panel ol { padding-left: 1.2rem; }
+.pragui-recorrido .capitulo-panel li + li { margin-top: 0.55rem; }
+.pragui-recorrido .capitulo-panel .valor { padding: 0.85rem 0; }
+.pragui-recorrido .capitulo-panel .valor h3 { font-size: 1.1rem; }
+.pragui-recorrido .capitulo-panel .valor-precio { font-size: 1.15rem; }
+.pragui-recorrido .capitulo-panel .pragui-agenda__datos { background: var(--pc-base, #fff); }
+
+/* Aparecen al llegar */
+.pragui-recorrido.activo .capitulo-panel { opacity: 0; transform: translateY(2.5rem); transition: opacity 0.9s ease, transform 0.9s ease; }
+.pragui-recorrido.activo .capitulo.visto .capitulo-panel { opacity: 1; transform: none; }
+
+/* Versión estática: secciones normales sobre un fondo suave */
+.pragui-recorrido.estatico { background: linear-gradient(var(--pc-suave, #eee), var(--pc-base, #fff)); }
+.pragui-recorrido.en-editor { background: linear-gradient(color-mix(in srgb, var(--pc-suave, #eee) 70%, #8a9a90), var(--pc-suave, #eee)); }
+.pragui-recorrido.en-editor .capitulo { min-height: 0; }
+
+/* Mapa del recorrido (puntos a la derecha) */
+.pragui-recorrido__mapa {
+	position: fixed;
+	right: clamp(0.6rem, 2vw, 1.6rem);
+	top: 50%;
+	z-index: 15;
+	transform: translateY(-50%);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.5s;
+}
+.pragui-recorrido.en-pantalla .pragui-recorrido__mapa { opacity: 1; pointer-events: auto; }
+.pragui-recorrido__mapa ol { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.35rem; }
+.pragui-recorrido__mapa ol::before { content: ""; position: absolute; right: 5px; top: 6px; bottom: 6px; width: 1px; background: color-mix(in srgb, var(--pc-texto, #222) 30%, transparent); }
+.pragui-recorrido__mapa li { display: flex; justify-content: flex-end; margin: 0; }
+.pragui-recorrido__mapa a { position: relative; display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 0.6rem; color: var(--pc-texto, #222); text-decoration: none; font-size: 0.82rem; }
+.pragui-recorrido__punto { width: 11px; height: 11px; flex: none; border-radius: 50%; border: 1px solid var(--pc-texto, #222); background: var(--pc-base, #fff); transition: background-color 0.3s, transform 0.3s; }
+.pragui-recorrido__mapa a.pasado .pragui-recorrido__punto { background: color-mix(in srgb, var(--pc-acento, #333) 55%, var(--pc-base, #fff)); border-color: var(--pc-acento, #333); }
+.pragui-recorrido__mapa a[aria-current] .pragui-recorrido__punto { background: var(--pc-acento, #333); border-color: var(--pc-acento, #333); transform: scale(1.35); }
+.pragui-recorrido__nombre {
+	padding: 0.2rem 0.6rem;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--pc-base, #fff) 85%, transparent);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	opacity: 0;
+	transform: translateX(0.4rem);
+	transition: opacity 0.3s, transform 0.3s;
+	white-space: nowrap;
+}
+.pragui-recorrido__mapa a[aria-current] .pragui-recorrido__nombre,
+.pragui-recorrido__mapa a:hover .pragui-recorrido__nombre,
+.pragui-recorrido__mapa a:focus-visible .pragui-recorrido__nombre { opacity: 1; transform: none; }
+.pragui-recorrido__mapa a:focus-visible { outline: none; }
+.pragui-recorrido__mapa a:focus-visible .pragui-recorrido__punto { outline: 2px solid var(--pc-acento, #333); outline-offset: 2px; }
+
+@media (max-width: 781px) {
+	.pragui-recorrido.activo .capitulo { align-items: flex-end; padding: 5.5rem 1.9rem 2.5rem 1rem; }
+	.pragui-recorrido.activo .capitulo--portada { align-items: center; }
+	.pragui-recorrido__mapa { right: 0.35rem; }
+	.pragui-recorrido__mapa ol { gap: 0.9rem; }
+	.pragui-recorrido__nombre { display: none; }
+	.pragui-recorrido__punto { width: 8px; height: 8px; }
+	.pragui-recorrido__mapa ol::before { right: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.pragui-recorrido .capitulo-panel { transition: none !important; }
+}
+/* Capítulo de llegada: texto arriba, la consulta a la vista */
+.pragui-recorrido.activo .capitulo--llegada { align-items: flex-start; padding-top: 18vh; }
+.pragui-recorrido .capitulo--llegada h2 { font-size: clamp(2rem, 4.5vw, 3.4rem); }
