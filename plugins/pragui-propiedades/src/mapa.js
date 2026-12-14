@@ -19,14 +19,14 @@ export function hayWebGL() {
 /** Recolorea cualquier estilo (OpenFreeMap u otro) según la paleta. modo: 'claro' | 'oscuro' | 'atardecer' */
 export function recolorear( map, p, modo ) {
 	const oscuro = modo !== 'claro';
-	const fondo = modo === 'atardecer' ? mezcla( p.oscuro ? p.base : p.texto, '#1b2230', 0.45 ) : oscuro ? mezcla( p.base, p.texto, 0.04 ) : mezcla( p.base, p.texto, 0.025 );
+	const fondo = modo === 'atardecer' ? mezcla( p.oscuro ? p.base : p.texto, '#1b2230', 0.45 ) : oscuro ? mezcla( p.base, p.texto, 0.04 ) : mezcla( p.base, p.texto, 0.07 );
 	const c = {
 		fondo,
 		agua: oscuro ? mezcla( fondo, '#4f7ea8', 0.4 ) : mezcla( p.base, '#8fb6d6', 0.5 ),
 		parque: oscuro ? mezcla( fondo, '#3f7d5a', 0.35 ) : mezcla( p.base, '#5f9d74', 0.22 ),
 		calle: oscuro ? mezcla( fondo, '#ffffff', modo === 'atardecer' ? 0.16 : 0.12 ) : '#ffffff',
-		calleBorde: oscuro ? mezcla( fondo, '#000000', 0.2 ) : mezcla( p.base, p.texto, 0.12 ),
-		edificio: oscuro ? mezcla( fondo, '#ffffff', 0.07 ) : mezcla( p.base, p.texto, 0.07 ),
+		calleBorde: oscuro ? mezcla( fondo, '#000000', 0.2 ) : mezcla( p.base, p.texto, 0.2 ),
+		edificio: oscuro ? mezcla( fondo, '#ffffff', 0.07 ) : mezcla( p.base, p.texto, 0.13 ),
 		etiqueta: oscuro ? mezcla( fondo, '#ffffff', 0.55 ) : p.apagado,
 	};
 	const capas = map.getStyle().layers || [];
