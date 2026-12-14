@@ -2,7 +2,7 @@
 
 Moldes de sitios web de Pragui, hechos con WordPress. Un solo tema (`pragui/`) con:
 
-- **Variaciones de estilo**: Clásico, Moderno y Nocturno. Cambian colores, tipografías y bordes; el contenido es el mismo.
+- **Variaciones de estilo**: Clásico, Moderno, Nocturno y Minimal (comercio), y Salvia, Bruma y Marea (salud y consultas). Cambian colores, tipografías, bordes y la forma de las fotos; el contenido es el mismo. Cada demo elige cuáles muestra en su barra de estilos (opción `pragui_estilos_demo`).
 - **Secciones intercambiables (patrones)**: portada, carta, galería, reseñas, ubicación. Cada una tiene versiones (por ejemplo, galería en cuadrícula, mosaico o carrusel).
 
 Moldes:
@@ -13,6 +13,7 @@ Moldes:
 | Nébula Ropa | Tienda por WhatsApp (WooCommerce) | `?blueprint-url=…/blueprint-tienda.json` |
 | Café Andén Premium | Pedir en el local, con portada 3D | `?blueprint-url=…/blueprint-cafe-premium.json` |
 | Trazo | Tienda premium: vitrina a pantalla completa con productos en 3D | `?blueprint-url=…/blueprint-vitrina.json` |
+| Valentina Soto, psicóloga | Agendar: web profesional con reserva de horas | `?blueprint-url=…/blueprint-psicologa.json` |
 
 Además del tema hay dos plugins propios en `plugins/`:
 
@@ -22,6 +23,7 @@ Además del tema hay dos plugins propios en `plugins/`:
   - La demo trae dos locales de ejemplo hechos con el mismo bloque: *Otro local: panadería* y *Otro local: brunch*.
   - Código: `src/local.js` arma el local, `src/piezas.js` los muebles, `src/texturas.js` las texturas y `src/escena.js` la cámara, la luz y los puntos. Para compilar: `cd plugins/pragui-escena && npm install && npm run build`.
 - **pragui-vitrina** (plan premium, requiere WooCommerce): bloque "Vitrina de productos". Cada producto destacado ocupa la pantalla completa; al elegir color cambia el fondo y la foto o el modelo 3D; se elige talla y se agrega al carrito sin salir de la portada. Los modelos 3D (.glb) se cargan solo cuando el producto se acerca a la pantalla. En cada producto, el recuadro "Vitrina" define el modelo 3D y los colores (`Color | fondo | texto | variante 3D | muestra`). Usa model-viewer de Google (licencia Apache 2.0, en `vendor/`).
+- **pragui-agenda**: reserva de horas para profesionales (psicología, kinesiología, nutrición, estética...). Bloque "Agenda de horas": el paciente elige tipo de atención, presencial u online, día y hora, y reserva con nombre, correo y teléfono. Le llega un correo con su hora y un enlace para ver o cancelar; puede agregarla a su calendario (.ics). La profesional recibe un aviso y ve sus citas en el panel (Citas), donde las confirma o cancela. Horario semanal, servicios, precios, días sin atención y anticipación mínima se configuran en Citas → Horario y servicios. Bloque "Próxima hora disponible" para la portada. Protección básica contra robots (campo trampa y máximo 5 reservas por hora por conexión). Los datos de pacientes no salen por la API pública de WordPress.
 - **pragui-demos**: crea el contenido de las demos (productos, fotos, ajustes). No se instala en sitios de clientes.
 
 ## Verlo sin instalar nada

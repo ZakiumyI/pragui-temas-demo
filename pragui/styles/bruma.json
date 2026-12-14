@@ -1,0 +1,91 @@
+{
+	"version": 3,
+	"title": "Bruma",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Fondo",
+					"color": "#f6f4f8"
+				},
+				{
+					"slug": "contraste",
+					"name": "Texto",
+					"color": "#25212f"
+				},
+				{
+					"slug": "acento",
+					"name": "Acento",
+					"color": "#5a4d7c"
+				},
+				{
+					"slug": "acento-texto",
+					"name": "Texto sobre acento",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "destaque",
+					"name": "Destaque",
+					"color": "#9b4f63"
+				},
+				{
+					"slug": "suave",
+					"name": "Fondo suave",
+					"color": "#ebe7f1"
+				},
+				{
+					"slug": "borde",
+					"name": "Borde",
+					"color": "#d9d3e3"
+				},
+				{
+					"slug": "apagado",
+					"name": "Texto apagado",
+					"color": "#665f75"
+				}
+			]
+		},
+		"custom": {
+			"radio": "10px",
+			"radio-foto": "14px",
+			"titulos-peso": "400",
+			"titulos-espaciado": "0"
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|dm-serif",
+					"lineHeight": "1.1"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "clamp(2.4rem, 5vw, 4rem)"
+				}
+			},
+			"button": {
+				"typography": {
+					"fontWeight": "600"
+				},
+				":hover": {
+					"color": {
+						"background": "#463b63",
+						"text": "var:preset|color|acento-texto"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|dm-serif",
+					"fontWeight": "500"
+				}
+			}
+		},
+		"css": ".psico-portada .hero-foto img{border-radius:999px 999px 18px 18px;aspect-ratio:4/5}.psico-sobre .wp-block-image img{border-radius:999px 999px 14px 14px}"
+	}
+}

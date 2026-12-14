@@ -1,0 +1,91 @@
+{
+	"version": 3,
+	"title": "Salvia",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Fondo",
+					"color": "#f3f4ef"
+				},
+				{
+					"slug": "contraste",
+					"name": "Texto",
+					"color": "#1f2a24"
+				},
+				{
+					"slug": "acento",
+					"name": "Acento",
+					"color": "#3d5a4c"
+				},
+				{
+					"slug": "acento-texto",
+					"name": "Texto sobre acento",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "destaque",
+					"name": "Destaque",
+					"color": "#8a6a2f"
+				},
+				{
+					"slug": "suave",
+					"name": "Fondo suave",
+					"color": "#e5e9df"
+				},
+				{
+					"slug": "borde",
+					"name": "Borde",
+					"color": "#cfd6c8"
+				},
+				{
+					"slug": "apagado",
+					"name": "Texto apagado",
+					"color": "#58635c"
+				}
+			]
+		},
+		"custom": {
+			"radio": "999px",
+			"radio-foto": "20px",
+			"titulos-peso": "400",
+			"titulos-espaciado": "-0.01em"
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|newsreader",
+					"lineHeight": "1.08"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "clamp(2.6rem, 5.4vw, 4.4rem)"
+				}
+			},
+			"button": {
+				"typography": {
+					"fontWeight": "600"
+				},
+				":hover": {
+					"color": {
+						"background": "#2c4337",
+						"text": "var:preset|color|acento-texto"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|newsreader",
+					"fontWeight": "500"
+				}
+			}
+		},
+		"css": ".psico-portada .hero-foto{position:relative;isolation:isolate;padding:0 0 1.4rem 1.4rem}.psico-portada .hero-foto::before{content:\"\";position:absolute;inset:2.2rem 2.2rem 0 0;z-index:-1;border-radius:28px;background:var(--wp--preset--color--suave)}.psico-portada .hero-foto img{border-radius:28px;aspect-ratio:4/5}"
+	}
+}

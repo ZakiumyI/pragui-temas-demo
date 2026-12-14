@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/inc/tienda.php';
 require_once __DIR__ . '/inc/cafe.php';
 require_once __DIR__ . '/inc/vitrina.php';
+require_once __DIR__ . '/inc/psicologa.php';
 
 /** Sube una foto de este plugin a la biblioteca de medios (una sola vez) y devuelve su ID. */
 function pragui_demo_foto( $ruta_relativa, $titulo = '', $carpeta = 'fotos' ) {

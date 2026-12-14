@@ -7,7 +7,7 @@ Description: Tema base de Pragui para pymes. Un solo tema con variaciones de est
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 0.3.2
+Version: 0.4.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: pragui
@@ -386,3 +386,43 @@ body.pragui-vista-patron .pragui-demo { display: none; }
 	.tienda-categorias .wp-block-group.is-layout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.9rem; }
 	.tarjeta-categoria .nombre-categoria { font-size: 0.92rem; }
 }
+
+/* ---------- Consulta (psicología y salud) ---------- */
+.psico-portada .hero-foto img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+.psico-portada .pragui-proxima { margin-top: var(--wp--preset--spacing--40, 2rem); }
+.psico-intro { max-width: 42rem; color: var(--wp--preset--color--apagado); }
+.psico-sobre .wp-block-image img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+.psico-sobre .credenciales { list-style: none; padding: 0; margin-top: var(--wp--preset--spacing--40, 2rem); font-size: var(--wp--preset--font-size--small); }
+.psico-sobre .credenciales li { padding: 0.65rem 0; border-top: 1px solid var(--wp--preset--color--borde); }
+.psico-motivos .motivos { margin-top: var(--wp--preset--spacing--40, 2rem); row-gap: 2rem; }
+.psico-motivos .motivo { padding-top: 1rem; border-top: 1px solid var(--wp--preset--color--borde); }
+.psico-motivos .motivo h3 { font-size: 1.25rem; margin: 0 0 0.35rem; }
+.psico-motivos .motivo p { margin: 0; color: var(--wp--preset--color--apagado); }
+.psico-pasos .paso h3 { font-size: 1.25rem; margin: 0.9rem 0 0.35rem; }
+.psico-pasos .paso p { margin: 0; }
+.psico-pasos .paso-num {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 2.5rem; height: 2.5rem; margin: 0;
+	border: 1px solid var(--wp--preset--color--contraste); border-radius: 50%;
+	font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.psico-valores .valor { gap: 1.5rem; padding: 1.15rem 0; border-bottom: 1px solid var(--wp--preset--color--borde); }
+.psico-valores .valor:first-child { border-top: 1px solid var(--wp--preset--color--borde); }
+.psico-valores .valor h3 { font-size: 1.25rem; margin: 0; }
+.psico-valores .valor-desc { margin: 0.25rem 0 0; color: var(--wp--preset--color--apagado); font-size: var(--wp--preset--font-size--small); }
+.psico-valores .valor-precio { margin: 0; font-size: 1.3rem; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.psico-valores .modalidades { margin-top: var(--wp--preset--spacing--50, 3rem); }
+.psico-valores .modalidades h3 { font-size: 1.15rem; margin: 0 0 0.4rem; }
+.psico-agenda .pragui-agenda { margin-top: var(--wp--preset--spacing--40, 2rem); }
+.psico-preguntas .wp-block-details { padding: 1.1rem 0; border-bottom: 1px solid var(--wp--preset--color--borde); margin: 0; }
+.psico-preguntas .wp-block-details:first-of-type { border-top: 1px solid var(--wp--preset--color--borde); margin-top: var(--wp--preset--spacing--40, 2rem); }
+.psico-preguntas summary { display: flex; justify-content: space-between; gap: 1rem; cursor: pointer; font-weight: 600; font-size: 1.1rem; list-style: none; }
+.psico-preguntas summary::-webkit-details-marker { display: none; }
+.psico-preguntas summary::after { content: "+"; font-weight: 400; font-size: 1.4rem; line-height: 1; color: var(--wp--preset--color--apagado); transition: transform 0.2s; }
+.psico-preguntas details[open] summary::after { transform: rotate(45deg); }
+.psico-preguntas details p { margin: 0.7rem 0 0; color: var(--wp--preset--color--apagado); max-width: 40rem; }
+.encabezado .boton-agendar .wp-block-button__link { padding: 0.55rem 1.1rem; font-size: var(--wp--preset--font-size--small); }
+@media (prefers-reduced-motion: reduce) { .psico-preguntas summary::after { transition: none; } }
+/* Con el encabezado fijo, los enlaces internos (#agendar, #preguntas...) no quedan tapados. */
+html { scroll-padding-top: 5.5rem; }
+.psico-agenda .pragui-agenda { scroll-margin-top: 11rem; }

@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pragui/agenda",
+	"title": "Agenda de horas",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "El paciente elige tipo de atención, día y hora, y reserva. Las horas salen de Citas → Horario y servicios.",
+	"keywords": [ "agenda", "reserva", "hora", "cita" ],
+	"textdomain": "pragui-agenda",
+	"supports": { "html": false, "multiple": false, "align": [ "wide" ] },
+	"attributes": {
+		"align": { "type": "string", "default": "wide" },
+		"textoBoton": { "type": "string", "default": "Reservar hora" },
+		"pedirMotivo": { "type": "boolean", "default": true },
+		"textoMotivo": { "type": "string", "default": "Si quieres, cuéntame en pocas palabras qué te trae (opcional)" },
+		"textoPrivacidad": { "type": "string", "default": "Autorizo guardar estos datos solo para gestionar mi hora. Nadie más los ve." }
+	},
+	"editorScript": "file:./editor.js",
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

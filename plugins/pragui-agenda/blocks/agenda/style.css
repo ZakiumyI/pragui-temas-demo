@@ -1,0 +1,238 @@
+/* Agenda de horas · toma los colores y la tipografía del tema (con valores de respaldo si el tema no es Pragui). */
+.pragui-agenda,
+.pragui-proxima {
+	--pa-acento: var(--wp--preset--color--acento, #2f4a3f);
+	--pa-sobre-acento: var(--wp--preset--color--acento-texto, #fff);
+	--pa-base: var(--wp--preset--color--base, #fff);
+	--pa-texto: var(--wp--preset--color--contraste, #1d1d1f);
+	--pa-suave: var(--wp--preset--color--suave, #eef0ea);
+	--pa-borde: var(--wp--preset--color--borde, #d8dcd2);
+	--pa-apagado: var(--wp--preset--color--apagado, #5c5f57);
+	--pa-radio: min(var(--wp--custom--radio, 8px), 12px);
+	--pa-radio-boton: var(--wp--custom--radio, 999px);
+}
+.pragui-agenda { scroll-margin-top: 90px; }
+.pragui-agenda fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pragui-agenda legend {
+	padding: 0;
+	margin-bottom: 0.9rem;
+	font-family: var(--wp--preset--font-family--figtree, inherit);
+	font-weight: 650;
+	font-size: 1.05rem;
+}
+.pragui-agenda button { font: inherit; cursor: pointer; }
+.pragui-agenda :focus-visible { outline: 2px solid var(--pa-acento); outline-offset: 2px; }
+
+.pragui-agenda__form {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	align-items: start;
+}
+.pragui-agenda__eleccion { display: grid; gap: 2.2rem; }
+
+/* Tipo de atención */
+.pragui-agenda__servicios { display: grid; gap: 0.6rem; }
+.pragui-agenda__servicio {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 0.15rem 1rem;
+	padding: 0.95rem 1.1rem;
+	border: 1px solid var(--pa-borde);
+	border-radius: var(--pa-radio);
+	background: var(--pa-base);
+	cursor: pointer;
+	transition: border-color 0.15s, background-color 0.15s;
+}
+.pragui-agenda__servicio input { position: absolute; opacity: 0; pointer-events: none; }
+.pragui-agenda__servicio:has(input:checked) { border-color: var(--pa-acento); box-shadow: inset 0 0 0 1px var(--pa-acento); background: var(--pa-suave); }
+.pragui-agenda__servicio:has(input:focus-visible) { outline: 2px solid var(--pa-acento); outline-offset: 2px; }
+.pragui-agenda__servicio-nombre { font-weight: 600; }
+.pragui-agenda__servicio-datos { color: var(--pa-apagado); font-size: 0.92rem; white-space: nowrap; }
+.pragui-agenda__servicio-desc { grid-column: 1 / -1; color: var(--pa-apagado); font-size: 0.92rem; }
+
+.pragui-agenda__modalidad {
+	display: inline-flex;
+	margin-top: 0.9rem;
+	padding: 3px;
+	border: 1px solid var(--pa-borde);
+	border-radius: 999px;
+	background: var(--pa-base);
+}
+.pragui-agenda__modalidad[hidden] { display: none; }
+.pragui-agenda__modalidad label { position: relative; padding: 0.45rem 1.1rem; border-radius: 999px; cursor: pointer; font-size: 0.95rem; }
+.pragui-agenda__modalidad input { position: absolute; opacity: 0; pointer-events: none; }
+.pragui-agenda__modalidad label:has(input:checked) { background: var(--pa-acento); color: var(--pa-sobre-acento); }
+.pragui-agenda__modalidad label:has(input:disabled) { display: none; }
+.pragui-agenda__modalidad label:has(input:focus-visible) { outline: 2px solid var(--pa-acento); outline-offset: 2px; }
+
+/* Días */
+.pragui-agenda__dias-marco { display: flex; gap: 0.5rem; align-items: stretch; }
+.pragui-agenda__dias {
+	display: flex;
+	gap: 0.45rem;
+	overflow-x: auto;
+	scroll-snap-type: x proximity;
+	padding: 2px 2px 0.6rem;
+	scrollbar-width: thin;
+}
+.pragui-agenda__dia {
+	flex: 0 0 4.1rem;
+	scroll-snap-align: start;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.05rem;
+	padding: 0.55rem 0;
+	border: 1px solid var(--pa-borde);
+	border-radius: var(--pa-radio);
+	background: var(--pa-base);
+	color: var(--pa-texto);
+	line-height: 1.15;
+}
+.pragui-agenda__dia span { font-size: 0.78rem; color: var(--pa-apagado); }
+.pragui-agenda__dia strong { font-size: 1.35rem; font-weight: 600; }
+.pragui-agenda__dia:hover:not(:disabled) { border-color: var(--pa-acento); }
+.pragui-agenda__dia:disabled { opacity: 0.38; cursor: default; background: transparent; }
+.pragui-agenda__dia[aria-selected="true"] { background: var(--pa-acento); border-color: var(--pa-acento); color: var(--pa-sobre-acento); }
+.pragui-agenda__dia[aria-selected="true"] span { color: inherit; opacity: 0.85; }
+.pragui-agenda__mas {
+	flex: 0 0 auto;
+	margin-bottom: 0.6rem;
+	padding: 0 0.8rem;
+	border: 1px dashed var(--pa-borde);
+	border-radius: var(--pa-radio);
+	background: transparent;
+	color: var(--pa-apagado);
+	font-size: 0.85rem;
+	max-width: 6.5rem;
+}
+
+/* Horas */
+.pragui-agenda__horas { margin-top: 1rem; min-height: 5rem; transition: opacity 0.2s; }
+.pragui-agenda.cargando .pragui-agenda__horas,
+.pragui-agenda.cargando .pragui-agenda__dias { opacity: 0.45; }
+.pragui-agenda__grupo + .pragui-agenda__grupo { margin-top: 1rem; }
+.pragui-agenda__grupo > p { margin: 0 0 0.45rem; font-size: 0.85rem; color: var(--pa-apagado); }
+.pragui-agenda__lista-horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: 0.45rem; }
+.pragui-agenda__hora {
+	padding: 0.6rem 0;
+	border: 1px solid var(--pa-borde);
+	border-radius: var(--pa-radio);
+	background: var(--pa-base);
+	color: var(--pa-texto);
+	font-variant-numeric: tabular-nums;
+}
+.pragui-agenda__hora:hover { border-color: var(--pa-acento); }
+.pragui-agenda__hora[aria-pressed="true"] { background: var(--pa-acento); border-color: var(--pa-acento); color: var(--pa-sobre-acento); }
+.pragui-agenda__vacio { color: var(--pa-apagado); margin: 0; }
+
+/* Datos y resumen */
+.pragui-agenda__datos {
+	position: sticky;
+	top: 96px;
+	display: grid;
+	gap: 0.85rem;
+	padding: clamp(1.2rem, 3vw, 1.8rem);
+	border: 1px solid var(--pa-borde);
+	border-radius: calc(var(--pa-radio) * 1.5);
+	background: var(--pa-base);
+}
+.pragui-agenda__resumen {
+	margin: 0 0 0.3rem;
+	padding-bottom: 0.9rem;
+	border-bottom: 1px solid var(--pa-borde);
+	color: var(--pa-apagado);
+}
+.pragui-agenda__resumen.listo { color: var(--pa-texto); display: grid; gap: 0.2rem; }
+.pragui-agenda__resumen strong { font-size: 1.15rem; }
+.pragui-agenda__resumen span { color: var(--pa-apagado); font-size: 0.92rem; }
+.pragui-agenda__campo { display: grid; gap: 0.3rem; }
+.pragui-agenda__campo > span { font-size: 0.9rem; font-weight: 600; }
+.pragui-agenda__campo input,
+.pragui-agenda__campo textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0.7rem 0.8rem;
+	border: 1px solid var(--pa-borde);
+	border-radius: var(--pa-radio);
+	background: var(--pa-base);
+	color: var(--pa-texto);
+	font: inherit;
+}
+.pragui-agenda__campo textarea { resize: vertical; }
+.pragui-agenda__campo :focus { outline: 2px solid var(--pa-acento); outline-offset: 0; border-color: transparent; }
+.pragui-agenda [aria-invalid="true"] { border-color: #b3372b; box-shadow: inset 0 0 0 1px #b3372b; }
+.pragui-agenda__acepto { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.88rem; color: var(--pa-apagado); }
+.pragui-agenda__acepto input { margin-top: 0.2rem; accent-color: var(--pa-acento); width: 1rem; height: 1rem; flex: none; }
+.pragui-agenda__trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.pragui-agenda__error { margin: 0; padding: 0.7rem 0.9rem; border-radius: var(--pa-radio); background: #fbecea; color: #8c2a21; font-size: 0.92rem; }
+.pragui-agenda__error[hidden] { display: none; }
+.pragui-agenda__boton {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0.85rem 1.3rem;
+	border: 1px solid var(--pa-acento);
+	border-radius: var(--pa-radio-boton);
+	background: var(--pa-acento);
+	color: var(--pa-sobre-acento);
+	font-weight: 600;
+	text-decoration: none;
+}
+.pragui-agenda__datos .pragui-agenda__boton { width: 100%; }
+.pragui-agenda__boton:disabled { opacity: 0.4; cursor: not-allowed; }
+.pragui-agenda__boton--borde { background: transparent; color: var(--pa-acento); }
+.pragui-agenda__alternativa { margin: 0; font-size: 0.88rem; color: var(--pa-apagado); text-align: center; }
+.pragui-agenda__alternativa a { color: inherit; }
+.pragui-agenda__aviso { padding: 1rem; border: 1px dashed var(--pa-borde); }
+
+/* Confirmación y "tu hora" (desde el correo) */
+.pragui-agenda__listo,
+.pragui-agenda__tu-hora {
+	max-width: 36rem;
+	margin-inline: auto;
+	padding: clamp(1.5rem, 4vw, 2.5rem);
+	border: 1px solid var(--pa-borde);
+	border-radius: calc(var(--pa-radio) * 1.5);
+	background: var(--pa-base);
+	text-align: center;
+}
+.pragui-agenda__listo:focus { outline: none; }
+.pragui-agenda__listo h3,
+.pragui-agenda__tu-hora h3 { margin: 0 0 0.6rem; }
+.pragui-agenda__cuando { font-size: 1.4rem; font-weight: 600; margin: 0 0 0.3rem; }
+.pragui-agenda__detalle,
+.pragui-agenda__correo { color: var(--pa-apagado); margin: 0.3rem 0; }
+.pragui-agenda__acciones,
+.pragui-agenda__cancelar { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; align-items: center; margin-top: 1.4rem; }
+.pragui-agenda__cancelar a { color: var(--pa-apagado); font-size: 0.92rem; }
+
+@media (max-width: 781px) {
+	.pragui-agenda__form { grid-template-columns: 1fr; }
+	.pragui-agenda__datos { position: static; }
+}
+
+/* Próxima hora disponible */
+.pragui-proxima {
+	display: inline-grid;
+	grid-template-columns: auto 1fr;
+	column-gap: 0.65rem;
+	align-items: center;
+	padding: 0.7rem 1.1rem 0.75rem 0.95rem;
+	border: 1px solid var(--pa-borde);
+	border-radius: var(--pa-radio);
+	background: var(--pa-base);
+	color: var(--pa-texto);
+	text-decoration: none;
+	line-height: 1.25;
+}
+.pragui-proxima:hover { border-color: var(--pa-acento); }
+.pragui-proxima__punto { grid-row: span 2; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #3e9a62; box-shadow: 0 0 0 0 rgba(62, 154, 98, 0.5); animation: pa-latido 2.4s ease-out 3; }
+.pragui-proxima__etiqueta { font-size: 0.8rem; color: var(--pa-apagado); }
+.pragui-proxima__cuando { font-weight: 600; }
+@keyframes pa-latido { 70% { box-shadow: 0 0 0 9px rgba(62, 154, 98, 0); } 100% { box-shadow: 0 0 0 0 rgba(62, 154, 98, 0); } }
+@media (prefers-reduced-motion: reduce) { .pragui-proxima__punto { animation: none; } }
+.pragui-agenda__form[hidden],
+.pragui-agenda__listo[hidden] { display: none; }

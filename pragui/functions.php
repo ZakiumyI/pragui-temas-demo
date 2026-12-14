@@ -20,7 +20,22 @@ const PRAGUI_ESTILOS = array(
 	'moderno'  => 'Moderno',
 	'nocturno' => 'Nocturno',
 	'minimal'  => 'Minimal',
+	'salvia'   => 'Salvia',
+	'bruma'    => 'Bruma',
+	'marea'    => 'Marea',
 );
+
+/** Estilos que ofrece la barra de la demo (cada demo elige los suyos con la opción pragui_estilos_demo). */
+function pragui_estilos_demo() {
+	$elegidos = (array) get_option( 'pragui_estilos_demo', array( 'clasico', 'moderno', 'nocturno', 'minimal' ) );
+	$lista    = array();
+	foreach ( $elegidos as $slug ) {
+		if ( isset( PRAGUI_ESTILOS[ $slug ] ) ) {
+			$lista[ $slug ] = PRAGUI_ESTILOS[ $slug ];
+		}
+	}
+	return $lista;
+}
 
 add_action(
 	'after_setup_theme',
@@ -47,6 +62,7 @@ add_action(
 			'pragui-confianza' => 'Pragui: reseñas',
 			'pragui-contacto'  => 'Pragui: ubicación y contacto',
 			'pragui-tienda'    => 'Pragui: tienda',
+			'pragui-salud'     => 'Pragui: consulta y agenda',
 		);
 		foreach ( $categorias as $slug => $nombre ) {
 			register_block_pattern_category( $slug, array( 'label' => $nombre ) );
@@ -117,9 +133,10 @@ add_action(
 		if ( ! pragui_es_demo() || isset( $_GET['pragui_patron'] ) ) {
 			return;
 		}
-		$actual = pragui_estilo_activo() ? pragui_estilo_activo() : 'clasico';
+		$estilos = pragui_estilos_demo();
+		$actual  = pragui_estilo_activo() ? pragui_estilo_activo() : 'clasico';
 		echo '<nav class="pragui-demo" aria-label="Estilos de la demo"><span>Estilo</span>';
-		foreach ( PRAGUI_ESTILOS as $slug => $nombre ) {
+		foreach ( $estilos as $slug => $nombre ) {
 			printf(
 				'<a href="%s" aria-current="%s">%s</a>',
 				esc_url( add_query_arg( 'estilo', $slug ) ),
